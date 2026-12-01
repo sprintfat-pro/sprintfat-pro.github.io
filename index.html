@@ -5,7 +5,7 @@
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">v2.6</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">v2.7</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
 <div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div class="bar-w"><div id="bar" class="bar"></div><div class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="runGun()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="stopInterval()">停止間歇課表</button></div><div class="card"><div style="font-size:12px;color:#8b95a5">最新起跑時間戳 (ms)</div><div id="tsOut" class="ts" onclick="copyTs()">-------------</div><button class="btn out" onclick="shareUrl()">分享同步連結</button></div></div>
 <div id="v2" style="display:none"><div class="card"><div class="stage"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" controls playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="rec()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="singleAct" class="bgrid"><button class="btn mint" onclick="lock()">鎖定軀幹壓線</button><button class="btn out" onclick="stashFinish()">暫存本趟壓線</button></div><div id="intAct" style="display:none"><button id="markBtn" class="btn mint" onclick="markNextFinish()">標記第 1 次衝線 (1/3)</button><button id="undoMarkBtn" class="btn danger" onclick="undoMarkFinish()" disabled>刪除前一個標記</button></div></div></div><div class="card"><div style="display:grid;grid-template-columns:108px 1fr 64px;gap:6px"><div id="dd2" class="csel"></div><input type="number" id="tsIn" placeholder="貼上起點 13 位數" oninput="calc()"><button class="btn" style="margin:0;padding:10px 0" onclick="pasteTs()">貼上</button></div><div class="box"><div id="res" class="big">--.-- s</div><div id="meta" style="font-size:12px;color:#8b95a5;margin-top:4px;line-height:1.5">壓線時間戳：<span style="color:#f1f5f9">尚未鎖定</span></div></div><button id="sbtn" class="btn out" onclick="save()" disabled>儲存成績</button></div></div></div>
@@ -54,7 +54,7 @@ function updateIntUI(){
   const on=!!cfg.intEnabled,s=Math.max(2,+cfg.sets||3),r=Math.max(5,+cfg.rest||90);
   document.getElementById('intTag').innerText=on?`間歇 ${s} 組 · 休 ${r}s`:'單次發令';
   if(!gunBusy)document.getElementById('fbtn').innerText=on?`開始間歇發令 (共 ${s} 組)`:'開始倒數發令';
-  if(!mr||mr.state==='inactive')document.getElementById('rbtn').innerText=on?`開始間歇長錄影 (共 ${s} 組)`:'開始終點錄影';
+  if(!mr||mr.state==='inactive'){document.getElementById('rbtn').innerText=on?`開始間歇長錄影 (共 ${s} 組)`:'開始終點錄影';document.getElementById('rbtn').className='btn mint'}
   const ih=document.getElementById('intHint');
   if(ih)ih.innerText=on?`間歇模式已開啟：共 ${s} 組、組休 ${r} 秒（終點全程連續長錄影，不限走回起點時間）`:`目前為關閉狀態，起終點皆以單次模式運作`;
 }
@@ -145,6 +145,16 @@ async function shareVal(t,d){if(!/^\d+$/.test(t))return msg('請先發令');cons
 function shareUrl(){shareVal(document.getElementById('tsOut').innerText,cfg.dist)}
 async function initCam(){wake();if(cam&&camStream&&camStream.active)return;let s=null;for(const v of[{facingMode:'environment',width:{ideal:1280},height:{ideal:720},frameRate:{min:60,ideal:240}},{facingMode:'environment',frameRate:{ideal:120}},{facingMode:'environment'}]){try{s=await navigator.mediaDevices.getUserMedia({video:v,audio:false});if(s)break}catch(e){}}if(!s)return msg('請允許相機權限');camStream=s;const st=s.getVideoTracks()[0].getSettings();if(st&&st.frameRate)fps=Math.round(st.frameRate);document.getElementById('fpsTag').innerText=fps+' FPS';const pre=document.getElementById('pre');pre.srcObject=s;try{await pre.play()}catch(e){}cam=1}
 function calcVidTs(pb){const dur=pb.duration;if(isFinite(dur)&&dur>0&&realDur>0)return Math.round(rStart+(pb.currentTime/dur)*realDur);return Math.round(rStart+pb.currentTime*1000)}
+async function clearVidClip(){
+  const pb=document.getElementById('pb'),pre=document.getElementById('pre');
+  cks=[];realDur=0;ff=0;
+  pb.pause();pb.style.display='none';
+  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}
+  pb.removeAttribute('src');pb.load();
+  document.getElementById('scrub').style.display='none';
+  pre.style.display='block';try{await pre.play()}catch(e){}
+  updateIntUI();
+}
 function updateMarkUI(){
   const total=Math.max(2,+cfg.sets||3),done=markedTs.length,mb=document.getElementById('markBtn'),ub=document.getElementById('undoMarkBtn');
   ub.disabled=done===0;
@@ -168,10 +178,8 @@ async function rec(){
   await initCam();if(!camStream)return;
   const b=document.getElementById('rbtn'),pre=document.getElementById('pre'),pb=document.getElementById('pb'),rtag=document.getElementById('recTag');
   if(!mr||mr.state==='inactive'){
-    clearInterval(recTick);cks=[];fLock=null;realDur=0;ff=0;markedTs=[];curGid=cfg.intEnabled?('F'+Date.now()):'';
-    pb.pause();pb.style.display='none';if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}pb.removeAttribute('src');pb.load();
-    pre.style.display='block';try{await pre.play()}catch(e){}
-    document.getElementById('scrub').style.display='none';
+    clearInterval(recTick);fLock=null;markedTs=[];curGid=cfg.intEnabled?('F'+Date.now()):'';
+    await clearVidClip();
     const isInt=!!cfg.intEnabled,total=isInt?Math.max(2,+cfg.sets||3):1;
     mr=new MediaRecorder(camStream);
     mr.ondataavailable=e=>{if(e.data.size>0)cks.push(e.data)};
@@ -182,7 +190,8 @@ async function rec(){
       document.getElementById('scrub').style.display='block';
       document.getElementById('singleAct').style.display=isInt?'none':'grid';
       document.getElementById('intAct').style.display=isInt?'block':'none';
-      if(isInt)updateMarkUI();updateIntUI();
+      if(isInt){updateMarkUI();b.innerText='重新錄影';b.className='btn mint'}
+      else{b.innerText='放棄影片重新錄影';b.className='btn'}
     };
     mr.start();
     if(isInt){
@@ -193,8 +202,17 @@ async function rec(){
   }else{clearInterval(recTick);mr.stop()}
 }
 function step(d){const pb=document.getElementById('pb');pb.pause();pb.currentTime=Math.max(0,pb.currentTime+d/fps)}
-function lock(){const pb=document.getElementById('pb');fLock=calcVidTs(pb);document.getElementById('meta').innerHTML='壓線時間戳：<span style="color:#00f5d4;font-family:monospace">'+fLock+'</span>';msg('已鎖定壓線影格');calc()}
-function stashFinish(){if(!fLock)lock();const f=JSON.parse(localStorage.getItem('sp_fins')||'[]');f.unshift({t:nowStamp(),d:cfg.dist,ts:String(fLock),lbl:'單次',gid:''});if(f.length>100)f.pop();localStorage.setItem('sp_fins',JSON.stringify(f));msg('已存入起終暫存頁')}
+async function lock(){
+  const pb=document.getElementById('pb');fLock=calcVidTs(pb);
+  document.getElementById('meta').innerHTML='壓線時間戳：<span style="color:#00f5d4;font-family:monospace">'+fLock+'</span>';
+  calc();await clearVidClip();msg('已鎖定壓線並清除暫存影片');
+}
+async function stashFinish(){
+  const pb=document.getElementById('pb');fLock=calcVidTs(pb);
+  const f=JSON.parse(localStorage.getItem('sp_fins')||'[]');f.unshift({t:nowStamp(),d:cfg.dist,ts:String(fLock),lbl:'單次',gid:''});if(f.length>100)f.pop();localStorage.setItem('sp_fins',JSON.stringify(f));
+  document.getElementById('meta').innerHTML='壓線時間戳：<span style="color:#00f5d4;font-family:monospace">'+fLock+'</span>';
+  calc();await clearVidClip();msg('已暫存壓線並清除影片');
+}
 async function pasteTs(){try{document.getElementById('tsIn').value=(await navigator.clipboard.readText()).trim();calc();msg('已貼上起跑時間戳')}catch(e){msg('請長按輸入框貼上')}}
 function calc(){const s=+document.getElementById('tsIn').value;if(s>0&&fLock){net=(fLock-s)/1000;if(net<=0){document.getElementById('res').innerText='時間無效';document.getElementById('sbtn').disabled=true;return}const d=+cfg.dist||100,pc=fmtPace(net,d),sp=fmtSplit(net,d);document.getElementById('res').innerText=net.toFixed(2)+' s';document.getElementById('meta').innerHTML=`${d}m · <b style="color:#f1f5f9">每100m ${sp}</b> · 配速 ${pc}<br>${(d/net).toFixed(2)} m/s (${(d/net*3.6).toFixed(1)} km/h)`;document.getElementById('sbtn').disabled=false}}
 function save(){if(!net||net<=0)return;const d=cfg.dist+'m',m=+cfg.dist||100,pc=fmtPace(net,m),sp=fmtSplit(net,m),l=JSON.parse(localStorage.getItem('sp_logs')||'[]'),best=l.filter(x=>x.d===d).reduce((a,b)=>Math.min(a,b.s),Infinity),isPb=+net.toFixed(2)<=best;l.unshift({t:nowStamp(),d,s:+net.toFixed(2),p:pc,sp});localStorage.setItem('sp_logs',JSON.stringify(l));document.getElementById('sbtn').disabled=true;msg(isPb&&best<Infinity?'破紀錄 PB！成績已儲存':'成績已儲存')}
