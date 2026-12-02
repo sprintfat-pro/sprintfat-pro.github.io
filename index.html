@@ -1,279 +1,636 @@
 <!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0d12"><title>SprintFAT Pro</title><link id="ml" rel="manifest">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:0 0 82px;font-family:sans-serif;background:#0b0d12;color:#f1f5f9;user-select:none}
-.top{position:sticky;top:0;z-index:50;background:#0b0d12ee;border-bottom:1px solid #252b38;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.brand{display:flex;align-items:center;gap:8px;font-size:17px}
-.ver{font-size:10px;font-family:monospace;color:#00f5d4;background:#00f5d414;border:1px solid #00f5d433;padding:2px 6px;border-radius:4px}
-.pill{font-size:12px;padding:5px 10px;border-radius:20px;background:#ffffff14;color:#f1f5f9;border:1px solid #ffffff33;font-weight:700}
-.pill.ok{background:#00f5d422;color:#00f5d4;border-color:#00f5d455}
-.page{display:none;padding:14px;max-width:480px;margin:0 auto}
-.page.active{display:block}
-.card{background:#151922;border:1px solid #252b38;border-radius:14px;padding:14px;margin-bottom:12px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-.tab{background:#151922;border:1.5px solid #252b38;border-radius:12px;padding:12px;text-align:center;color:#8b95a5;font-weight:700;font-size:14px}
-.tab.on{border-color:#00f5d4;color:#fff;background:#00f5d41a}
-.btn{display:block;width:100%;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;color:#fff;background:#202634;margin-top:8px;cursor:pointer;text-align:center}
-.btn:disabled{opacity:.35;cursor:default}
-.mint{background:#00f5d4;color:#051614}
-.out{background:#00f5d418;color:#00f5d4;border:1px solid #00f5d455}
-.danger{background:#ef444422;color:#f87171;border:1px solid #ef444455}
-.biggun{min-height:94px;font-size:24px;font-weight:900;border-radius:16px;letter-spacing:1px;margin-top:14px;box-shadow:0 8px 28px #00f5d438}
-.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.bgrid .btn{margin-top:0}
-.box{text-align:center;padding:16px 8px;border-radius:10px;background:#0e1117;border:1px dashed #2e3646;margin:12px 0 6px}
-.bar-w{height:6px;background:#1e2430;border-radius:4px;overflow:hidden;margin-top:10px;position:relative}
-.bar{height:100%;width:0;background:#00f5d4}
-.thresh{position:absolute;top:0;bottom:0;left:62.5%;width:2px;background:#fff;box-shadow:0 0 6px #00f5d4}
-.ts{font-family:monospace;font-size:21px;font-weight:800;color:#00f5d4;text-align:center;margin:6px 0;cursor:pointer;word-break:break-all}
-.stage{position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/10}
-video{width:100%;height:100%;object-fit:cover;display:block}
-.line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#00f5d4;z-index:10;pointer-events:none;box-shadow:0 0 8px #00f5d4}
-.fps-tag{position:absolute;top:8px;right:8px;background:#000b;color:#00f5d4;font-family:monospace;font-size:11px;padding:3px 7px;border-radius:6px;z-index:10}
-.rec-tag{position:absolute;top:8px;left:8px;background:#000b;color:#00f5d4;font-family:monospace;font-size:11px;padding:3px 8px;border-radius:6px;z-index:10;display:none}
-.aplayer{background:#0e1117;border:1px solid #252b38;border-radius:10px;padding:12px 10px 14px;margin-top:8px}
-.aplayer-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.aplayer-play{background:#00f5d4;color:#051614;border:none;border-radius:7px;padding:5px 11px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0}
-.aplayer-time{font-family:monospace;font-size:11px;color:#cbd5e1;flex:1;text-align:right}
-.tl-wrap{position:relative;height:24px;background:#151922;border:1px solid #30384a;border-radius:8px;margin:10px 0 12px;cursor:pointer;overflow:visible;touch-action:none}
-.tl-fill{height:100%;width:0;background:#00f5d428;border-radius:7px;pointer-events:none}
-.tl-thumb{position:absolute;top:-3px;bottom:-3px;width:4px;background:#fff;border-radius:2px;box-shadow:0 0 8px #00f5d4;z-index:6;pointer-events:none;transform:translateX(-50%)}
-.gun-pin{position:absolute;top:0;bottom:0;width:3px;background:#fbbf24;box-shadow:0 0 6px #fbbf24;z-index:4;pointer-events:none;transform:translateX(-50%)}
-.gun-pin::after{content:'槍';position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;color:#141005;background:#fbbf24;padding:0 3px;border-radius:3px;line-height:1.2;white-space:nowrap}
-.mark-pin{position:absolute;top:0;bottom:0;width:2px;background:#00f5d4;z-index:5;pointer-events:none;transform:translateX(-50%)}
-.mark-pin::after{content:attr(data-idx);position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:800;color:#051614;background:#00f5d4;padding:0 4px;border-radius:3px;line-height:1.2}
-.mark-pin.alt::after{bottom:-25px;background:#38bdf8;color:#04121a}
-.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 6px}
-.fbtn{background:#202634;color:#fff;border:1px solid #30384a;padding:10px 0;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
-.fbtn.half{border-color:#00f5d455;color:#00f5d4}
-.fbtn.fast{color:#cbd5e1}
-.mchips{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
-.mchip{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:9px;border:1.5px solid #30384a;background:#151922;color:#e2e8f0;cursor:pointer;font-size:12px;font-weight:800;font-family:monospace;white-space:nowrap}
-.mchip.on{border-color:#00f5d4;background:#00f5d4;color:#051614;font-weight:900;box-shadow:0 0 14px #00f5d444}
-.mchip-tag{font-size:10px;padding:2px 6px;border-radius:4px;background:#ffffff14;color:#94a3b8}
-.mchip.on .mchip-tag{background:#05161426;color:#051614}
-.dt-live{font-family:monospace;font-size:12px;color:#fbbf24;background:#0e1117;border:1px solid #fbbf2444;border-radius:8px;padding:7px 10px;margin-top:6px;text-align:center;font-weight:700}
-input,textarea{background:#0e1117;border:1px solid #2e3646;color:#fff;padding:10px;border-radius:8px;font-size:15px;width:100%;font-family:monospace}
-input[type=range]{padding:6px 0 2px;accent-color:#00f5d4;background:transparent;border:none;margin:0}
-input:disabled{opacity:.45;color:#94a3b8}
-.trig-scale{position:relative;height:18px;margin:0 8px}
-.trig-mark80{position:absolute;left:27.27%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.trig-tick{width:2px;height:5px;background:#00f5d4;border-radius:1px}
-.trig-num{font-size:10px;font-family:monospace;font-weight:800;color:#00f5d4;background:#00f5d41a;border:1px solid #00f5d455;padding:0 4px;border-radius:4px;line-height:1.25}
-.lbl{font-size:11px;color:#8b95a5;margin-bottom:4px;display:block}
-.sec-hd{font-size:13px;font-weight:700;color:#00f5d4;margin-bottom:10px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#151922f2;border-top:1px solid #252b38;display:flex;padding:12px 0 14px;z-index:50}
-.nitem{flex:1;text-align:center;font-size:13px;color:#8b95a5;font-weight:700;cursor:pointer}
-.nitem.active{color:#00f5d4}
-.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #252b38}
-.row:last-child{border-bottom:none}
-.grp-box{background:#0e1117;border:1px solid #00f5d444;border-radius:12px;padding:10px 12px;margin:8px 0}
-.grp-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #252b38}
-.grp-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0 7px 10px;border-left:2px solid #00f5d455;margin-top:6px}
-.pbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
-.pbbox{background:#0e1117;border:1px solid #fbbf2444;border-radius:10px;padding:8px;text-align:center}
-.pbd{font-size:11px;color:#fbbf24cc;font-weight:700}
-.pbs{font-size:16px;font-weight:800;color:#fbbf24;font-family:monospace;margin-top:2px}
-.pbbadge{font-size:10px;font-family:monospace;font-weight:800;color:#141005;background:#fbbf24;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:middle}
-.tag{font-size:11px;font-family:monospace;font-weight:800;color:#00f5d4;background:#00f5d418;border:1px solid #00f5d444;padding:2px 6px;border-radius:5px;white-space:nowrap}
-.sbtn{display:inline-block;background:#202634;color:#cbd5e1;border:1px solid #30384a;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.sbtn.mint{background:#00f5d422;color:#00f5d4;border-color:#00f5d455}
-.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid #475569;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#051614;flex-shrink:0}
-.chk.on{background:#00f5d4;border-color:#00f5d4}
-.mbar{position:fixed;bottom:50px;left:0;right:0;background:#151922f8;border-top:1px solid #00f5d455;padding:10px 14px;display:none;grid-template-columns:1fr 1.25fr .85fr;gap:6px;z-index:55}
-.mbar .btn{margin:0;padding:10px 4px;font-size:12px}
-.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:90;align-items:center;justify-content:center;padding:20px}
-.modal-bg.open{display:flex}
-.modal{background:#151922;border:1px solid #00f5d466;border-radius:16px;padding:18px;width:100%;max-width:340px;box-shadow:0 12px 32px #000e}
-.csel{position:relative;width:100%}
-.csel-btn{background:#0e1117;border:1px solid #2e3646;color:#f1f5f9;padding:10px 12px;border-radius:8px;font-size:15px;font-family:monospace;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
-.csel.open .csel-btn{border-color:#00f5d4;box-shadow:0 0 0 1px #00f5d433}
-.csel-arr{color:#00f5d4;font-size:10px;transition:.15s}
-.csel.open .csel-arr{transform:rotate(180deg)}
-.csel-list{display:none;position:absolute;top:calc(100% + 5px);left:0;right:0;background:#151922;border:1px solid #00f5d466;border-radius:10px;box-shadow:0 10px 28px #000d;z-index:80;overflow:hidden;max-height:240px;overflow-y:auto}
-.csel.open .csel-list{display:block}
-.csel-opt{padding:11px 12px;font-size:14px;font-family:monospace;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b38;cursor:pointer}
-.csel-opt:last-child{border-bottom:none}
-.csel-opt.on{background:#00f5d41a;color:#00f5d4;font-weight:800}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0e1117;padding:4px;border-radius:10px;border:1px solid #2e3646}
-.seg-btn{padding:8px;text-align:center;border-radius:7px;font-size:13px;font-weight:700;color:#8b95a5;cursor:pointer}
-.seg-btn.on{background:#00f5d422;color:#00f5d4;border:1px solid #00f5d455}
-.dpick{display:inline-flex;gap:4px;margin-top:4px}
-.dpill{font-size:11px;font-family:monospace;padding:2px 7px;border-radius:5px;border:1px solid #30384a;background:#151922;color:#94a3b8;cursor:pointer}
-.dpill.on{border-color:#00f5d4;background:#00f5d422;color:#00f5d4;font-weight:800}
-.dcat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.dcat-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0e1117;border:1px solid #2e3646;border-radius:9px;padding:8px 9px;font-size:12px;font-weight:700;color:#cbd5e1;cursor:pointer}
-.dcat-btn.on{border-color:#00f5d466;background:#00f5d414;color:#fff}
-.dcat-box{width:16px;height:16px;border-radius:4px;border:1.5px solid #475569;background:#151922;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dcat-btn.on .dcat-box{border-color:#00f5d4;background:#00f5d422}
-.dcat-dot{width:8px;height:8px;border-radius:2px;background:#00f5d4}
-.int-sw-row{display:flex;justify-content:space-between;align-items:center;background:#0e1117;border:1px solid #2e3646;border-radius:10px;padding:9px 12px;margin-top:10px;cursor:pointer}
-.int-sw-row.on{border-color:#00f5d466;background:#00f5d412}
-.int-panel{display:none;background:#0e1117;border:1px solid #252b38;border-radius:10px;padding:10px;margin-top:8px}
-.int-panel.open{display:block}
-#toast{position:fixed;bottom:106px;left:50%;transform:translate(-50%,16px);background:#151922f2;color:#f1f5f9;border:1px solid #00f5d466;box-shadow:0 6px 20px #000a;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}
-#toast.on{opacity:1;transform:translate(-50%,0)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;padding:0 0 82px;font-family:sans-serif;background:#0b0d12;color:#f1f5f9;user-select:none}.top{position:sticky;top:0;z-index:50;background:#0b0d12ee;border-bottom:1px solid #252b38;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:8px;font-size:17px}.ver{font-size:10px;font-family:monospace;color:#00f5d4;background:#00f5d414;border:1px solid #00f5d433;padding:2px 6px;border-radius:4px}.pill{font-size:12px;padding:5px 10px;border-radius:20px;background:#ffffff14;color:#f1f5f9;border:1px solid #ffffff33;font-weight:700}.pill.ok{background:#00f5d422;color:#00f5d4;border-color:#00f5d455}.page{display:none;padding:14px;max-width:480px;margin:0 auto}.page.active{display:block}.card{background:#151922;border:1px solid #252b38;border-radius:14px;padding:14px;margin-bottom:12px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tab{background:#151922;border:1.5px solid #252b38;border-radius:12px;padding:12px;text-align:center;color:#8b95a5;font-weight:700;font-size:14px}.tab.on{border-color:#00f5d4;color:#fff;background:#00f5d41a}.btn{width:100%;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;color:#fff;background:#202634;margin-top:8px;cursor:pointer}.btn:disabled{opacity:.35;cursor:default}.mint{background:#00f5d4;color:#051614}.out{background:#00f5d418;color:#00f5d4;border:1px solid #00f5d455}.danger{background:#ef444422;color:#f87171;border:1px solid #ef444455}.biggun{min-height:94px;font-size:24px;font-weight:900;border-radius:16px;letter-spacing:1px;margin-top:14px;box-shadow:0 8px 28px #00f5d438}.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.bgrid .btn{margin-top:0}.box{text-align:center;padding:16px 8px;border-radius:10px;background:#0e1117;border:1px dashed #2e3646;margin:12px 0 6px}.bar-w{height:6px;background:#1e2430;border-radius:4px;overflow:hidden;margin-top:10px;position:relative}.bar{height:100%;width:0;background:#00f5d4}.thresh{position:absolute;top:0;bottom:0;left:61%;width:2px;background:#fff;box-shadow:0 0 6px #00f5d4}.ts{font-family:monospace;font-size:21px;font-weight:800;color:#00f5d4;text-align:center;margin:6px 0;cursor:pointer;word-break:break-all}.stage{position:relative;width:100%;background:#000;border-radius:10px;overflow:hidden;aspect-ratio:16/10}video{width:100%;height:100%;object-fit:cover;display:block}.line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#00f5d4;z-index:10;pointer-events:none;box-shadow:0 0 8px #00f5d4}.fps-tag{position:absolute;top:8px;right:8px;background:#000b;color:#00f5d4;font-family:monospace;font-size:11px;padding:3px 7px;border-radius:6px;z-index:10}.rec-tag{position:absolute;top:8px;left:8px;background:#000b;color:#00f5d4;font-family:monospace;font-size:11px;padding:3px 8px;border-radius:6px;z-index:10;display:none}.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:8px 0}.fbtn{background:#202634;color:#fff;border:1px solid #30384a;padding:10px 0;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}.fbtn.half{border-color:#00f5d455;color:#00f5d4}.fbtn.fast{color:#cbd5e1}input,textarea{background:#0e1117;border:1px solid #2e3646;color:#fff;padding:10px;border-radius:8px;font-size:15px;width:100%;font-family:monospace}input:disabled{opacity:.45;color:#94a3b8}.lbl{font-size:11px;color:#8b95a5;margin-bottom:4px;display:block}.sec-hd{font-size:13px;font-weight:700;color:#00f5d4;margin-bottom:10px}.nav{position:fixed;bottom:0;left:0;right:0;background:#151922f2;border-top:1px solid #252b38;display:flex;padding:12px 0 14px;z-index:50}.nitem{flex:1;text-align:center;font-size:13px;color:#8b95a5;font-weight:700;cursor:pointer}.nitem.active{color:#00f5d4}.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #252b38}.row:last-child{border-bottom:none}.grp-box{background:#0e1117;border:1px solid #00f5d444;border-radius:12px;padding:10px 12px;margin:8px 0}.grp-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid #252b38}.grp-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0 7px 10px;border-left:2px solid #00f5d455;margin-top:6px}.pbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}.pbbox{background:#0e1117;border:1px solid #fbbf2444;border-radius:10px;padding:8px;text-align:center}.pbd{font-size:11px;color:#fbbf24cc;font-weight:700}.pbs{font-size:16px;font-weight:800;color:#fbbf24;font-family:monospace;margin-top:2px}.pbbadge{font-size:10px;font-family:monospace;font-weight:800;color:#141005;background:#fbbf24;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:middle}.tag{font-size:11px;font-family:monospace;font-weight:800;color:#00f5d4;background:#00f5d418;border:1px solid #00f5d444;padding:2px 6px;border-radius:5px;white-space:nowrap}.sbtn{background:#202634;color:#cbd5e1;border:1px solid #30384a;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}.sbtn.mint{background:#00f5d422;color:#00f5d4;border-color:#00f5d455}.chk{width:20px;height:20px;border-radius:6px;border:1.5px solid #475569;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#051614;flex-shrink:0}.chk.on{background:#00f5d4;border-color:#00f5d4}.mbar{position:fixed;bottom:50px;left:0;right:0;background:#151922f8;border-top:1px solid #00f5d455;padding:10px 14px;display:none;grid-template-columns:1fr 1.25fr .85fr;gap:6px;z-index:55}.mbar .btn{margin:0;padding:10px 4px;font-size:12px}.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:90;align-items:center;justify-content:center;padding:20px}.modal-bg.open{display:flex}.modal{background:#151922;border:1px solid #00f5d466;border-radius:16px;padding:18px;width:100%;max-width:340px;box-shadow:0 12px 32px #000e}.csel{position:relative;width:100%}.csel-btn{background:#0e1117;border:1px solid #2e3646;color:#f1f5f9;padding:10px 12px;border-radius:8px;font-size:15px;font-family:monospace;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer}.csel.open .csel-btn{border-color:#00f5d4;box-shadow:0 0 0 1px #00f5d433}.csel-arr{color:#00f5d4;font-size:10px;transition:.15s}.csel.open .csel-arr{transform:rotate(180deg)}.csel-list{display:none;position:absolute;top:calc(100% + 5px);left:0;right:0;background:#151922;border:1px solid #00f5d466;border-radius:10px;box-shadow:0 10px 28px #000d;z-index:80;overflow:hidden;max-height:240px;overflow-y:auto}.csel.open .csel-list{display:block}.csel-opt{padding:11px 12px;font-size:14px;font-family:monospace;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b38;cursor:pointer}.csel-opt:last-child{border-bottom:none}.csel-opt.on{background:#00f5d41a;color:#00f5d4;font-weight:800}.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0e1117;padding:4px;border-radius:10px;border:1px solid #2e3646}.seg.seg-3{grid-template-columns:repeat(3,1fr)}.seg-btn{padding:8px;text-align:center;border-radius:7px;font-size:13px;font-weight:700;color:#8b95a5;cursor:pointer}.seg-btn.on{background:#00f5d422;color:#00f5d4;border:1px solid #00f5d455}.pb-subpanel{margin-top:10px;padding:10px 12px;background:#0e1117;border:1px solid #2b3446;border-left:3px solid #00f5d4;border-radius:10px}.pb-subrow{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #1e2533}.pb-subrow:last-child{border-bottom:none}.pb-subpanel .seg{padding:2px;border-radius:8px}.pb-subpanel .seg-btn{padding:5px 10px;font-size:12px}
+#pbMedalLayer{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;align-items:center;justify-content:center;background:#0b0d12e6;backdrop-filter:blur(6px);padding:20px;cursor:pointer}.pb-medal-layer.show{display:flex}.pb-medal-top{position:absolute;top:16px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;pointer-events:auto}.pb-rim-seg{display:flex;gap:4px;background:#151922cc;border:1px solid #30384a;padding:3px;border-radius:8px}.pb-rim-btn{background:transparent;border:none;color:#94a3b8;font-size:11px;font-family:monospace;font-weight:700;padding:4px 7px;border-radius:6px;cursor:pointer}.pb-rim-btn.on{background:#fbbf2433;color:#fde68a}.pb-medal-canvas{width:300px;height:300px;max-width:82vw;max-height:52vh;display:block;pointer-events:none}.pb-medal-info{text-align:center;margin-top:8px;opacity:0;transform:translateY(10px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}.pb-medal-info.show{opacity:1;transform:translateY(0)}.pb-medal-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:#141005;background:linear-gradient(135deg,#fff3b0,#fbbf24);padding:3px 10px;border-radius:999px;margin-bottom:6px}.pb-medal-time{font-family:monospace;font-size:38px;font-weight:900;color:#fff3b0;text-shadow:0 0 24px #fbbf2477}.pb-medal-sub{font-size:12px;color:#cbd5e1;margin-top:4px}
+#toast{position:fixed;bottom:106px;left:50%;transform:translate(-50%,16px);background:#151922f2;color:#f1f5f9;border:1px solid #00f5d466;box-shadow:0 6px 20px #000a;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta v3.23</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta v3.6</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
-<div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
-<div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div id="finIntSw" class="int-sw-row" onclick="toggleFinInt()"><span>間歇長錄影</span><div class="dcat-box"><div id="finIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="finIntPanel" class="int-panel"><div><span class="lbl">組數</span><input type="number" id="finSetsIn" min="2" max="50" oninput="saveFinSets(false)" onblur="saveFinSets(true)"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:7px" onclick="importGunToTimeline()">先導入起跑時間</button><button class="sbtn" style="padding:7px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div></div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="rec()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb" style="left:0%"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="singleAct"><button class="btn mint" onclick="stashFinish()">確認壓線並暫存</button></div><div id="intAct" style="display:none"><div id="gunDeltaLive" class="dt-live">未導入開槍時間 · 標記時間 0.00s</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="lbl" style="margin:0">選擇要修改的標記（自動固定於進度條）</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標記</button><button class="sbtn" onclick="removeLongTag()">- 減少標記</button></div></div><div id="longTagChips" class="mchips"></div><button class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">單次確認壓線暫存；長錄影停止後預設產生後段標記</div></div></div></div>
-<div id="p4" class="page"><div class="tabs"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding:10px 14px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 同距離智能配對結算</button></div><div id="matchCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#00f5d4">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
+<div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag" style="display:none">單次發令</span></div><div id="dd1" class="csel"></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div class="bar-w"><div id="bar" class="bar"></div><div class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="runGun()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="stopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
+<div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag" style="display:none">單次錄影</span></div><div id="dd2" class="csel"></div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" controls playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="rec()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="singleAct"><button class="btn mint" onclick="stashFinish()">確認壓線並暫存</button></div><div id="intAct" style="display:none"><button id="markBtn" class="btn mint" onclick="markNextFinish()">標記第 1 次衝線 (1/3)</button><button id="undoMarkBtn" class="btn danger" onclick="undoMarkFinish()" disabled>刪除前一個標記</button></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">標記完成後自動存入「起終暫存」配對結算</div></div></div></div>
+<div id="p4" class="page"><div class="tabs"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding:10px 14px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 智能配對結算</button></div><div id="matchCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#00f5d4">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
 <div id="p2" class="page"><div id="pbCard" class="card" style="display:none"><div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:8px">個人最佳紀錄 (PB)</div><div id="pbs" class="pbgrid"></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>歷史紀錄</b><div id="logTools" style="display:flex;gap:6px"></div></div><div id="logs"></div></div></div>
+
 <div id="p3" class="page">
-<div class="card"><div class="sec-hd">距離設定</div><div><span class="lbl">預設測試距離</span><div id="dd3" class="csel"></div></div><div style="margin-top:12px"><span class="lbl">距離列表包含類別</span><div class="dcat-row"><div id="catShort" class="dcat-btn on" onclick="toggleDistCat('short')"><span>短距離</span><div class="dcat-box"><div class="dcat-dot"></div></div></div><div id="catMid" class="dcat-btn" onclick="toggleDistCat('mid')"><span>中距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div><div id="catLong" class="dcat-btn" onclick="toggleDistCat('long')"><span>長距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div></div></div></div>
-<div class="card"><div class="sec-hd">起點發令設定</div><div><span class="lbl">準備階段緩衝 (秒)</span><input type="number" id="prepSet" min="0" max="60" oninput="savePrep(this.value)"></div><div style="margin-top:12px"><span class="lbl">槍響後自動複製同步短碼</span><div class="seg"><div id="cpOn" class="seg-btn" onclick="setAutoCopy(true)">開啟</div><div id="cpOff" class="seg-btn" onclick="setAutoCopy(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">麥克風聲學收音觸發 (關閉則開槍直接套用補償)</span><div class="seg"><div id="micTrigOn" class="seg-btn" onclick="setMicTrig(true)">開啟偵測</div><div id="micTrigOff" class="seg-btn" onclick="setMicTrig(false)">直接補償</div></div></div><div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">聲音觸發門檻 (20~240)</span><span id="trigValLbl" style="font-size:12px;font-family:monospace;color:#00f5d4;font-weight:700">80</span></div><input type="range" id="trigRange" min="20" max="240" step="5" oninput="saveTrigThresh(this.value)"><div class="trig-scale"><div class="trig-mark80" onclick="snapTrig80()"><div class="trig-tick"></div><span class="trig-num">80</span></div></div></div><div style="margin-top:10px"><span class="lbl">時間補償 (ms)</span><div style="display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center"><div class="seg"><div id="mAuto" class="seg-btn" onclick="setCompMode('auto')">自動</div><div id="mCust" class="seg-btn" onclick="setCompMode('custom')">自訂</div></div><div style="position:relative"><input type="number" id="compVal" min="0" max="1000" oninput="saveCustomComp(this.value)" style="padding-right:32px;text-align:right"><span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#8b95a5;font-family:monospace">ms</span></div></div><div id="compHint" style="font-size:12px;color:#8b95a5;margin-top:8px;line-height:1.4"></div><button id="tbtn" class="btn out" onclick="testLatency()">測試本機音訊延遲</button></div></div>
-<div class="card"><div class="sec-hd">終點錄影設定</div><div><span class="lbl">終點青色判定線位置</span><div id="ddLine" class="csel"></div></div></div>
-<div class="card"><div class="sec-hd">操作反饋設定</div><div><span class="lbl">操作微震動反饋 (需開啟系統觸覺回饋)</span><div class="seg"><div id="vibOn" class="seg-btn" onclick="setVibEnabled(true)">開啟</div><div id="vibOff" class="seg-btn" onclick="setVibEnabled(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">操作輕量提示音 (發令時自動靜音)</span><div class="seg"><div id="sndOn" class="seg-btn" onclick="setSndEnabled(true)">開啟</div><div id="sndOff" class="seg-btn" onclick="setSndEnabled(false)">關閉</div></div></div></div>
-<div class="card" style="border-color:#00f5d455"><div class="sec-hd">資料管理</div><div style="font-size:12px;color:#8b95a5;margin-bottom:10px;line-height:1.4">匯出或還原全部起點、終點與歷史成績；也可刪除全部資料並恢復預設設定。</div><div class="bgrid" style="margin-bottom:8px"><button class="btn out" onclick="exportAllData()">全部匯出</button><button class="btn mint" onclick="pasteCodeDirect()">全部匯入</button></div><button class="btn danger" style="margin-top:0" onclick="askPurgeAll()">刪除全部資料並恢復預設設定</button></div>
+  <!-- 1. 距離 -->
+  <div class="card">
+    <div class="sec-hd">距離</div>
+    <div><span class="lbl">預設測試距離</span><div id="dd3" class="csel"></div></div>
+  </div>
+
+  <!-- 2. 時間 -->
+  <div class="card">
+    <div class="sec-hd">時間</div>
+    <div>
+      <span class="lbl">時間格式</span>
+      <div class="seg">
+        <div id="fmtByDist" class="seg-btn" onclick="setTimeFormatMode('byDistance')">根據距離</div>
+        <div id="fmtFull" class="seg-btn" onclick="setTimeFormatMode('fullPrecision')">全精準</div>
+      </div>
+      <div id="fmtHint" style="font-size:12px;color:#8b95a5;margin-top:6px;line-height:1.4"></div>
+    </div>
+    <div style="margin-top:12px">
+      <span class="lbl">單位顯示</span>
+      <div class="seg seg-3">
+        <div id="unitOff" class="seg-btn" onclick="setUnitMode('off')">關</div>
+        <div id="unitS" class="seg-btn" onclick="setUnitMode('s')">s</div>
+        <div id="unitZh" class="seg-btn" onclick="setUnitMode('zh')">秒</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 訓練 -->
+  <div class="card">
+    <div class="sec-hd">訓練</div>
+    <div style="margin-bottom:10px">
+      <span class="lbl">間歇訓練按鈕</span>
+      <div class="seg">
+        <div id="intOn" class="seg-btn" onclick="setIntEnabled(true)">開啟</div>
+        <div id="intOff" class="seg-btn" onclick="setIntEnabled(false)">關閉</div>
+      </div>
+    </div>
+    <div id="intParamsWrap" style="display:none">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div>
+        <div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div>
+      </div>
+    </div>
+    <div id="intHint" style="font-size:12px;color:#8b95a5;margin-top:8px;line-height:1.4"></div>
+  </div>
+
+  <!-- 4. 發令 -->
+  <div class="card">
+    <div class="sec-hd">發令</div>
+    <div><span class="lbl">準備階段緩衝 (秒)</span><input type="number" id="prepSet" min="0" max="60" oninput="savePrep(this.value)"></div>
+    <div style="margin-top:12px"><span class="lbl">槍響後自動複製同步短碼</span><div class="seg"><div id="cpOn" class="seg-btn" onclick="setAutoCopy(true)">開啟</div><div id="cpOff" class="seg-btn" onclick="setAutoCopy(false)">關閉</div></div></div>
+    <div style="margin-top:12px"><span class="lbl">無聲備用補償 (ms)</span><div style="display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center"><div class="seg"><div id="mAuto" class="seg-btn" onclick="setCompMode('auto')">自動</div><div id="mCust" class="seg-btn" onclick="setCompMode('custom')">自訂</div></div><div style="position:relative"><input type="number" id="compVal" min="0" max="1000" oninput="saveCustomComp(this.value)" style="padding-right:32px;text-align:right"><span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#8b95a5;font-family:monospace">ms</span></div></div><div id="compHint" style="font-size:12px;color:#8b95a5;margin-top:8px;line-height:1.4"></div><button id="tbtn" class="btn out" onclick="testLatency()">測試本機音訊延遲</button></div>
+  </div>
+
+  <!-- 5. 錄影 -->
+  <div class="card">
+    <div class="sec-hd">錄影</div>
+    <div><span class="lbl">終點青色判定線位置</span><div id="ddLine" class="csel"></div></div>
+  </div>
+
+  <!-- 6. 反饋 -->
+  <div class="card">
+    <div class="sec-hd">反饋</div>
+    <div><span class="lbl">操作微震動反饋 (需開啟系統觸覺回饋)</span><div class="seg"><div id="vibOn" class="seg-btn" onclick="setVibEnabled(true)">開啟</div><div id="vibOff" class="seg-btn" onclick="setVibEnabled(false)">關閉</div></div></div>
+    <div style="margin-top:12px"><span class="lbl">操作輕量提示音 (發令時自動靜音)</span><div class="seg"><div id="sndOn" class="seg-btn" onclick="setSndEnabled(true)">開啟</div><div id="sndOff" class="seg-btn" onclick="setSndEnabled(false)">關閉</div></div></div>
+    <div style="margin-top:12px">
+      <span class="lbl">個人最佳獎牌動畫</span>
+      <div class="seg">
+        <div id="pbAnimOn" class="seg-btn" onclick="setPbAnimEnabled(true)">開啟</div>
+        <div id="pbAnimOff" class="seg-btn" onclick="setPbAnimEnabled(false)">關閉</div>
+      </div>
+      <div id="pbAnimSubPanel" class="pb-subpanel" style="display:none">
+        <div class="pb-subrow">
+          <span style="font-size:12px;font-weight:700;color:#e2e8f0">音效</span>
+          <div class="seg" style="width:128px">
+            <div id="pbSndOn" class="seg-btn" onclick="setPbSoundEnabled(true)">開啟</div>
+            <div id="pbSndOff" class="seg-btn" onclick="setPbSoundEnabled(false)">關閉</div>
+          </div>
+        </div>
+        <div class="pb-subrow">
+          <span style="font-size:12px;font-weight:700;color:#e2e8f0">震動</span>
+          <div class="seg" style="width:128px">
+            <div id="pbVibOn" class="seg-btn" onclick="setPbVibrationEnabled(true)">開啟</div>
+            <div id="pbVibOff" class="seg-btn" onclick="setPbVibrationEnabled(false)">關閉</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. 資料 -->
+  <div class="card" style="border-color:#ef444444">
+    <div class="sec-hd" style="color:#f87171">資料</div>
+    <div style="font-size:12px;color:#8b95a5;margin-bottom:10px;line-height:1.4">一鍵清空所有起點發令、終點衝線暫存及歷史成績 PB（保留個人設定）。</div>
+    <button class="btn danger" style="margin-top:0" onclick="askPurgeAll()">刪除全部紀錄</button>
+  </div>
 </div>
-<div id="mbar" class="mbar"><button id="mExp" class="btn out" onclick="exportSel(false)">複製代碼 (0)</button><button id="mExpDel" class="btn mint" onclick="exportSel(true)">複製並刪除 (0)</button><button id="mDel" class="btn danger" onclick="askDelSel()">刪除 (0)</button></div>
-<div id="stopIntModal" class="modal-bg" onclick="closeStopIntModal()"><div class="modal" style="border-color:#ef444488" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f87171;margin-bottom:6px">確認停止間歇課表</div><div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5">確定要停止目前的間歇發令課表嗎？尚未完成的組數倒數將取消。</div><div class="bgrid"><button class="btn" onclick="closeStopIntModal()">取消</button><button class="btn danger" onclick="confirmStopInterval()">確認停止</button></div></div></div>
-<div id="delModal" class="modal-bg" onclick="closeDelModal()"><div class="modal" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f1f5f9;margin-bottom:6px">確認刪除</div><div id="delDesc" style="font-size:13px;color:#8b95a5;margin-bottom:14px"></div><div class="bgrid"><button class="btn" onclick="closeDelModal()">取消</button><button class="btn danger" onclick="confirmDelSel()">確認刪除</button></div></div></div>
-<div id="purgeModal" class="modal-bg" onclick="closePurgeModal()"><div class="modal" style="border-color:#ef444488" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f87171;margin-bottom:6px">警告：刪除全部資料並恢復預設設定</div><div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5">此動作將永久刪除所有<b>起點發令</b>、<b>終點衝線暫存</b>與<b>歷史成績 PB</b>，並將所有設定恢復預設值，且無法復原。</div><div class="bgrid"><button class="btn" onclick="closePurgeModal()">取消</button><button id="purgeOkBtn" class="btn danger" onclick="confirmPurgeAll()" disabled>請等待 3 秒...</button></div></div></div>
-<div id="mismatchModal" class="modal-bg" onclick="closeMismatchModal()"><div class="modal" style="border-color:#fbbf2488" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#fbbf24;margin-bottom:6px">起終點距離不同</div><div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5">找不到相同距離的紀錄，但偵測到起點與終點的設定距離不一致。是否強制配對？（進入預覽後可手動點選要套用起點或終點距離）</div><div class="bgrid"><button class="btn" onclick="closeMismatchModal()">取消</button><button class="btn mint" onclick="forceMismatchMatch()">強制配對並選擇距離</button></div></div></div>
-<div id="codeModal" class="modal-bg" onclick="closeCodeModal()"><div class="modal" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#00f5d4;margin-bottom:6px">貼上同步／備份代碼</div><div style="font-size:12px;color:#8b95a5;margin-bottom:10px">自動辨識 S2G / S2F / S2L 或純文字成績單</div><textarea id="codeBox" rows="3" placeholder="在此長按貼上 S2 代碼或成績單文字..."></textarea><div class="bgrid"><button class="btn" onclick="closeCodeModal()">取消</button><button class="btn mint" onclick="submitCodeModal()">確認匯入</button></div></div></div>
-<div id="toast"></div>
-<div class="nav"><div class="nitem active" onclick="nav('p1',this)">計時</div><div class="nitem" onclick="nav('p4',this)">起終暫存</div><div class="nitem" onclick="nav('p2',this)">成績紀錄</div><div class="nitem" onclick="nav('p3',this)">設定</div></div>
+
+<!-- 3D PB 純金獎牌覆蓋層 -->
+<div id="pbMedalLayer" class="pb-medal-layer" onclick="closePbMedalOverlay()">
+  <div class="pb-medal-top" onclick="event.stopPropagation()">
+    <div class="pb-rim-seg" title="圓柱厚邊">
+      <button id="rim6" class="pb-rim-btn" onclick="setMedalRim(6)">6px</button>
+      <button id="rim10" class="pb-rim-btn on" onclick="setMedalRim(10)">10px</button>
+      <button id="rim16" class="pb-rim-btn" onclick="setMedalRim(16)">16px</button>
+    </div>
+    <button class="sbtn" onclick="closePbMedalOverlay()">關閉</button>
+  </div>
+  <canvas id="pbMedalCanvas" class="pb-medal-canvas" width="600" height="600"></canvas>
+  <div id="pbMedalInfo" class="pb-medal-info">
+    <div class="pb-medal-tag">NEW PERSONAL BEST</div>
+    <div id="pbMedalTime" class="pb-medal-time">--</div>
+    <div id="pbMedalSub" class="pb-medal-sub"></div>
+  </div>
+</div>
+
+<div id="mbar" class="mbar"><button id="mExp" class="btn out" onclick="exportSel(false)">複製代碼 (0)</button><button id="mExpDel" class="btn mint" onclick="exportSel(true)">複製並刪除 (0)</button><button id="mDel" class="btn danger" onclick="askDelSel()">刪除 (0)</button></div><div id="delModal" class="modal-bg" onclick="closeDelModal()"><div class="modal" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f1f5f9;margin-bottom:6px">確認刪除</div><div id="delDesc" style="font-size:13px;color:#8b95a5;margin-bottom:14px"></div><div class="bgrid"><button class="btn" onclick="closeDelModal()">取消</button><button class="btn danger" onclick="confirmDelSel()">確認刪除</button></div></div></div><div id="purgeModal" class="modal-bg" onclick="closePurgeModal()"><div class="modal" style="border-color:#ef444488" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f87171;margin-bottom:6px">警告：清空全部紀錄</div><div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5">此動作將永久刪除所有<b>起點發令</b>、<b>終點衝線暫存</b>與<b>歷史成績 PB</b>，且無法復原。</div><div class="bgrid"><button class="btn" onclick="closePurgeModal()">取消</button><button id="purgeOkBtn" class="btn danger" onclick="confirmPurgeAll()" disabled>請等待 3 秒...</button></div></div></div><div id="codeModal" class="modal-bg" onclick="closeCodeModal()"><div class="modal" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#00f5d4;margin-bottom:6px">貼上同步／備份代碼</div><div style="font-size:12px;color:#8b95a5;margin-bottom:10px">自動辨識 S2G / S2F（起終暫存）或 S2L（歷史成績）</div><textarea id="codeBox" rows="3" placeholder="在此長按貼上 S2 開頭代碼..."></textarea><div class="bgrid"><button class="btn" onclick="closeCodeModal()">取消</button><button class="btn mint" onclick="submitCodeModal()">確認匯入</button></div></div></div><div id="toast"></div><div class="nav"><div class="nitem active" onclick="nav('p1',this)">計時</div><div class="nitem" onclick="nav('p4',this)">起終暫存</div><div class="nitem" onclick="nav('p2',this)">成績紀錄</div><div class="nitem" onclick="nav('p3',this)">設定</div></div>
 <script>
 const B62='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const B62_RE=/^[0-9a-zA-Z]+$/;
-const D_MAP={'30':'3','50':'5','60':'6','100':'1','200':'2','400':'4','800':'8','1500':'F','3000':'T','5000':'M'};
-const D_REV={'3':'30','5':'50','6':'60','1':'100','2':'200','4':'400','8':'800','F':'1500','T':'3000','M':'5000'};
-function safeMeters(d){const n=parseInt(d,10);return (isFinite(n)&&n>0)?n:100}
-function isValidMs(ts){const n=Number(ts);return Number.isFinite(n)&&n>=1000000000000&&n<=32503680000000}
-function toB62(num,pad){let n=Math.max(0,Math.floor(Number(num)||0)),s='';if(n===0)s='0';while(n>0){s=B62[n%62]+s;n=Math.floor(n/62)}return pad?s.padStart(pad,'0'):s}
-function fromB62(str){if(!str||!B62_RE.test(str))return NaN;let n=0;for(let i=0;i<str.length;i++){const v=B62.indexOf(str[i]);if(v<0)return NaN;n=n*62+v}return n}
+const D_MAP={'30':'3','60':'6','100':'1','200':'2','400':'4','800':'8','1500':'F','3000':'T','5000':'M'};
+const D_REV={'3':'30','6':'60','1':'100','2':'200','4':'400','8':'800','F':'1500','T':'3000','M':'5000'};
+function toB62(num,pad){let n=Math.max(0,Math.floor(Number(num))),s='';if(n===0)s='0';while(n>0){s=B62[n%62]+s;n=Math.floor(n/62)}return pad?s.padStart(pad,'0'):s}
+function fromB62(str){let n=0;for(let i=0;i<str.length;i++){const v=B62.indexOf(str[i]);if(v<0)return NaN;n=n*62+v}return n}
 function encodeSyncCode(sc,items){
   const kind=sc==='guns'?'G':'F',buckets=[],bmap={};
   items.forEach(x=>{
-    if(!x||!isValidMs(x.ts))return;
     const key=(x.gid&&items.filter(z=>z.gid===x.gid).length>=2)?('G:'+x.gid):('S:'+x.ts+'_'+Math.random());
-    if(!bmap[key]){bmap[key]={isGrp:key.startsWith('G:'),d:String(safeMeters(x.d)),list:[]};buckets.push(bmap[key])}
+    if(!bmap[key]){bmap[key]={isGrp:key.startsWith('G:'),d:String(parseInt(x.d)||100),list:[]};buckets.push(bmap[key])}
     bmap[key].list.push(x);
   });
   return buckets.map(b=>{
-    const sorted=b.list.slice().sort((a,c)=>+a.ts-+c.ts),dc=D_MAP[b.d]||'1',gf=b.isGrp?'I':'S',base=Math.round(+sorted[0].ts);
+    const sorted=b.list.slice().sort((a,c)=>+a.ts-+c.ts),dc=D_MAP[b.d]||'1',gf=b.isGrp?'I':'S',base=+sorted[0].ts;
     let code='S2'+kind+dc+gf+toB62(base,7),prev=base;
-    for(let i=1;i<sorted.length;i++){let diff=Math.max(0,Math.round(+sorted[i].ts)-prev);if(diff>14776335){code+='zzzz';prev+=14776335}else{code+=toB62(diff,4);prev=Math.round(+sorted[i].ts)}}
+    for(let i=1;i<sorted.length;i++){
+      let diff=Math.max(0,+sorted[i].ts-prev);
+      if(diff>14776335){code+='zzzz';prev+=14776335}
+      else{code+=toB62(diff,4);prev=+sorted[i].ts}
+    }
     return code;
   }).join(' ');
 }
-function stampToMin(t){const m=String(t||'').match(/(\d{4})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})/);if(!m)return Math.floor(Date.now()/60000);const ts=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime();return Number.isFinite(ts)?Math.floor(ts/60000):Math.floor(Date.now()/60000)}
-function minToStamp(mins){const d=new Date(mins*60000),p=n=>String(n).padStart(2,'0');if(isNaN(d.getTime()))return nowStamp();return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
-function encodeLogsCode(items){return 'S2L'+items.filter(x=>x&&Number(x.s)>0).map(x=>{const mins=stampToMin(x.t),dc=D_MAP[String(safeMeters(x.d))]||'1',cs=Math.min(238327,Math.max(1,Math.round(Number(x.s)*100)));return toB62(mins,5)+dc+toB62(cs,3)}).join('')}
+function stampToMin(t){const m=String(t||'').match(/(\d{4})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})/);if(!m)return Math.floor(Date.now()/60000);return Math.floor(new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime()/60000)}
+function minToStamp(mins){const d=new Date(mins*60000),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+function encodeLogsCode(items){
+  return 'S2L'+items.map(x=>{
+    const mins=stampToMin(x.t),dc=D_MAP[String(parseInt(x.d)||100)]||'1',cs=Math.min(238327,Math.max(0,Math.round(Number(x.s)*100)));
+    return toB62(mins,5)+dc+toB62(cs,3);
+  }).join('');
+}
 function decodeAnyCode(raw){
-  const srcText=String(raw||'').trim(),tokens=srcText.split(/\s+/).filter(Boolean),res=[];
+  const tokens=(raw||'').trim().split(/\s+/).filter(Boolean),res=[];
   tokens.forEach(tok=>{
     if(tok.startsWith('S2L')&&tok.length>=12){
-      const body=tok.slice(3);if(body.length%9!==0||!B62_RE.test(body))return;
-      for(let i=0;i<body.length;i+=9){const mins=fromB62(body.slice(i,i+5)),d=(D_REV[body[i+5]]||'100')+'m',cs=fromB62(body.slice(i+6,i+9));if(!isNaN(mins)&&mins>0&&!isNaN(cs)&&cs>0){const s=+(cs/100).toFixed(2),m=safeMeters(d);res.push({kind:'logs',item:{t:minToStamp(mins),d,s,sp:fmtSplit(s,m),p:fmtPace(s,m)}})}}
+      const body=tok.slice(3);if(body.length%9!==0)return;
+      for(let i=0;i<body.length;i+=9){
+        const mins=fromB62(body.slice(i,i+5)),d=(D_REV[body[i+5]]||'100')+'m',cs=fromB62(body.slice(i+6,i+9));
+        if(!isNaN(mins)&&!isNaN(cs)&&cs>0){const s=+(cs/100).toFixed(2),m=parseInt(d)||100;res.push({kind:'logs',item:{t:minToStamp(mins),d,s,sp:fmtSplit(s,m),p:fmtPace(s,m)}})}
+      }
     }else if(tok.startsWith('S2')&&tok.length>=12){
-      const kind=tok[2]==='G'?'guns':tok[2]==='F'?'fins':'';if(!kind)return;const d=D_REV[tok[3]]||'100',isGrp=tok[4]==='I',base=fromB62(tok.slice(5,12));if(!isValidMs(base))return;
-      const rest=tok.slice(12);if(rest.length%4!==0||(rest.length>0&&!B62_RE.test(rest)))return;const tsList=[base];let cur=base;
-      for(let i=0;i<rest.length;i+=4){const delta=fromB62(rest.slice(i,i+4));if(isNaN(delta)||delta<0)return;cur+=delta;if(!isValidMs(cur))return;tsList.push(cur)}
-      const gid=(isGrp&&tsList.length>=2)?('C'+toB62(Date.now(),7)+toB62(Math.floor(Math.random()*3844),2)):'';const tot=tsList.length;
+      const kind=tok[2]==='G'?'guns':tok[2]==='F'?'fins':'';if(!kind)return;
+      const d=D_REV[tok[3]]||'100',isGrp=tok[4]==='I',base=fromB62(tok.slice(5,12));
+      if(isNaN(base)||base<1000000000000)return;
+      const rest=tok.slice(12);if(rest.length%4!==0)return;
+      const tsList=[base];let cur=base;
+      for(let i=0;i<rest.length;i+=4){const delta=fromB62(rest.slice(i,i+4));if(isNaN(delta))return;cur+=delta;tsList.push(cur)}
+      const gid=(isGrp&&tsList.length>=2)?('C'+toB62(Date.now(),7)+toB62(Math.floor(Math.random()*3844),2)):'';
+      const tot=tsList.length;
       tsList.forEach((ts,idx)=>res.push({kind,item:{t:nowStamp(),d,ts:String(ts),lbl:(isGrp&&tot>=2)?`第 ${idx+1}/${tot} 組`:'短碼匯入',gid}}));
     }
   });
-  srcText.split(/\r?\n/).forEach(line=>{
-    const m=line.match(/#?\d*\s*(\d+m)\s*[｜|]\s*([\d.]+)s.*?\[(\d{4}\/\d{2}\/\d{2}\s+\d{2}:\d{2})\]/);
-    if(m){const d=m[1],s=+parseFloat(m[2]).toFixed(2),t=m[3],meters=safeMeters(d);if(s>0)res.push({kind:'logs',item:{t,d,s,sp:fmtSplit(s,meters),p:fmtPace(s,meters)}})}
-  });
   return res;
 }
-function formatPlainReport(items){const all=getList('logs'),pbMap={};all.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});return 'SprintFAT Pro 成績單\n'+items.map((x,i)=>{const m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),pb=x.s===pbMap[x.d]?' [PB]':'';return `#${i+1} ${x.d}｜${Number(x.s).toFixed(2)}s${pb}（每100m ${sp} · ${pc}）[${x.t}]`}).join('\n')}
-const DISTS=[{v:'30',l:'30 公尺',cat:'short'},{v:'50',l:'50 公尺',cat:'short'},{v:'60',l:'60 公尺',cat:'short'},{v:'100',l:'100 公尺',cat:'short'},{v:'200',l:'200 公尺',cat:'short'},{v:'400',l:'400 公尺',cat:'mid'},{v:'800',l:'800 公尺',cat:'mid'},{v:'1500',l:'1500 公尺',cat:'mid'},{v:'3000',l:'3000 公尺',cat:'long'},{v:'5000',l:'5000 公尺',cat:'long'}];
+const DISTS=[{v:'30',l:'30 公尺'},{v:'60',l:'60 公尺'},{v:'100',l:'100 公尺'},{v:'200',l:'200 公尺'},{v:'400',l:'400 公尺'},{v:'800',l:'800 公尺'},{v:'1500',l:'1500 公尺'},{v:'3000',l:'3000 公尺'},{v:'5000',l:'5000 公尺'}];
 const LINES=[{v:'30',l:'偏左 30%'},{v:'40',l:'微左 40%'},{v:'50',l:'正中央 50% (預設)'},{v:'60',l:'微右 60%'},{v:'70',l:'偏右 70%'}];
-const DEF_CFG={dist:'100',gunDist:'100',finDist:'100',showShort:true,showMid:false,showLong:false,prep:5,autoCopy:true,micTrig:true,trigThresh:80,compMode:'auto',customComp:200,latLog:[],linePos:'50',gunIntEnabled:false,finIntEnabled:false,sets:3,finSets:3,rest:90,vibEnabled:true,sndEnabled:true};
-let off=0,ctx,ana,mic,camStream=null,mr=null,cks=[],cam=0,rStart=0,realDur=0,ff=0,fps=60,wl=null,tt=null,selScope='',selSet=new Set(),rawCur='guns',matches=[],pendingMatchGid='',gunBusy=false,intPaused=false,resumeFn=null,seqTimers=[],intTimer=null,intCur=0,curGid='',activeGunDist='',recTick=null,blobUrl='',latestCode='',purgeTimer=null,lastVibTs=0,importedGunTs=[],longMarks=[],curMarkIdx=0,tlRaf=null,scrubDragging=false;
-let cfg=Object.assign({},DEF_CFG,JSON.parse(localStorage.getItem('sp_cfg')||'{}'));
-if(!cfg.gunDist)cfg.gunDist=cfg.dist||'100';if(!cfg.finDist)cfg.finDist=cfg.dist||'100';
+let off=0,ctx,ana,mic,camStream=null,mr=null,cks=[],cam=0,rStart=0,realDur=0,ff=0,fps=60,wl=null,tt=null,selScope='',selSet=new Set(),rawCur='guns',matches=[],gunBusy=false,seqTimers=[],intTimer=null,intCur=0,curGid='',activeGunDist='',recTick=null,markedTs=[],blobUrl='',latestCode='',purgeTimer=null,lastVibTs=0,medalRaf=null,medalAudioCtx=null;
+let cfg=Object.assign({
+  dist:'100',gunDist:'',finDist:'',prep:5,autoCopy:true,compMode:'auto',customComp:200,latLog:[],linePos:'50',
+  timeFormatMode:'byDistance',unitMode:'off',
+  intEnabled:false,sets:3,rest:90,
+  vibEnabled:true,sndEnabled:true,
+  pbAnimEnabled:true,pbSoundEnabled:true,pbVibrationEnabled:true,medalRim:10
+},JSON.parse(localStorage.getItem('sp_cfg')||'{}'));
+if(!cfg.gunDist)cfg.gunDist=cfg.dist||'100';
+if(!cfg.finDist)cfg.finDist=cfg.dist||'100';
+if(!['byDistance','fullPrecision'].includes(cfg.timeFormatMode))cfg.timeFormatMode='byDistance';
+if(!['off','s','zh'].includes(cfg.unitMode))cfg.unitMode='off';
+if(![6,10,16].includes(+cfg.medalRim))cfg.medalRim=10;
+
 function saveCfg(){localStorage.setItem('sp_cfg',JSON.stringify(cfg))}
-function getFilteredDists(){const list=DISTS.filter(o=>(o.cat==='short'&&cfg.showShort)||(o.cat==='mid'&&cfg.showMid)||(o.cat==='long'&&cfg.showLong));return list.length?list:DISTS.filter(o=>o.cat==='short')}
 function getAutoComp(){if(!cfg.latLog||!cfg.latLog.length)return 200;return Math.round(cfg.latLog.reduce((a,b)=>a+b,0)/cfg.latLog.length)}
 function getActiveComp(){return cfg.compMode==='custom'?(Math.max(0,+cfg.customComp||0)):getAutoComp()}
-function getTrigThresh(){const n=Number(cfg.trigThresh);return Number.isFinite(n)?Math.max(20,Math.min(240,n)):80}
-function syncThreshLine(){const pct=Math.max(5,Math.min(95,(getTrigThresh()/128)*100));const tl=document.getElementById('threshLine');if(tl){tl.style.left=pct+'%';tl.style.display=cfg.micTrig?'block':'none'}const bw=document.getElementById('barWrap');if(bw)bw.style.opacity=cfg.micTrig?'1':'0.35'}
-function tapVib(isErr){if(!cfg.vibEnabled)return;const t=performance.now();if(!isErr&&t-lastVibTs<45)return;lastVibTs=t;try{if(navigator.vibrate)navigator.vibrate(isErr?[70,50,70]:60)}catch(e){}}
-function playUiTone(isErr){if(!cfg.sndEnabled||gunBusy)return;try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,o=ctx.createOscillator(),gn=ctx.createGain();o.type='sine';if(isErr){o.frequency.setValueAtTime(320,t);o.frequency.setValueAtTime(240,t+0.05)}else{o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1180,t+0.035)}gn.gain.setValueAtTime(0.14,t);gn.gain.exponentialRampToValueAtTime(0.001,t+0.09);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+0.09)}catch(e){}}
-function msg(s){const isErr=/無效|未偵測|請允許|找不到|失敗|需同時|已達|不能/.test(s);tapVib(isErr);playUiTone(isErr);const e=document.getElementById('toast');e.innerText=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+
+function fmtResultTime(sec,meters){
+  const m=parseInt(meters)||100;
+  const val=Math.max(0,Number(sec)||0);
+  let decimals=2;
+  if(cfg.timeFormatMode==='byDistance'){
+    if(m>=3000)decimals=0;
+    else if(m>=800)decimals=1;
+    else decimals=2;
+  }
+  const suffix=cfg.unitMode==='s'?'s':cfg.unitMode==='zh'?'秒':'';
+  if(val>=60){
+    const mins=Math.floor(val/60);
+    const rem=val-mins*60;
+    if(decimals===0){
+      const whole=Math.round(val);
+      const mm=Math.floor(whole/60);
+      const ss=String(whole%60).padStart(2,'0');
+      return `${mm}:${ss}${suffix}`;
+    }
+    const fixed=rem.toFixed(decimals);
+    const parts=fixed.split('.');
+    const ss=parts[0].padStart(2,'0');
+    return `${mins}:${ss}${parts[1]!==undefined?'.'+parts[1]:''}${suffix}`;
+  }
+  return val.toFixed(decimals)+suffix;
+}
+function fmtPace(sec,m){const spk=Math.round(sec/(m/1000)),mm=Math.floor(spk/60),ss=String(spk%60).padStart(2,'0');return `${mm}'${ss}"/km`}
+function fmtSplit(sec,m){return (sec/(m/100)).toFixed(2)+'s'}
+function formatPlainReport(items){
+  const all=getList('logs'),pbMap={};all.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});
+  return 'SprintFAT Pro 成績單\n'+items.map((x,i)=>{
+    const m=parseInt(x.d)||100,sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),pb=x.s===pbMap[x.d]?' [PB]':'';
+    return `#${i+1} ${x.d}｜${fmtResultTime(x.s,m)}${pb}（每100m ${sp} · ${pc}）[${x.t}]`;
+  }).join('\n');
+}
+
+function tapVib(isErr){
+  if(!cfg.vibEnabled)return;
+  const t=performance.now();if(!isErr&&t-lastVibTs<45)return;lastVibTs=t;
+  try{if(navigator.vibrate)navigator.vibrate(isErr?[70,50,70]:60)}catch(e){}
+}
+function playUiTone(isErr){
+  if(!cfg.sndEnabled||gunBusy)return;
+  try{
+    if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state==='suspended')ctx.resume();
+    const t=ctx.currentTime,o=ctx.createOscillator(),gn=ctx.createGain();
+    o.type='sine';
+    if(isErr){o.frequency.setValueAtTime(320,t);o.frequency.setValueAtTime(240,t+0.05)}
+    else{o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1180,t+0.035)}
+    gn.gain.setValueAtTime(0.14,t);gn.gain.exponentialRampToValueAtTime(0.001,t+0.09);
+    o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+0.09);
+  }catch(e){}
+}
+function msg(s){
+  const isErr=/無效|未偵測|請允許|找不到|失敗|需同時/.test(s);
+  tapVib(isErr);
+  playUiTone(isErr);
+  const e=document.getElementById('toast');e.innerText=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200);
+}
 function nowStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
-function fmtTimeMs(ms){const d=new Date(Number(ms));if(!isValidMs(ms)||isNaN(d.getTime()))return '--:--:--.--';const p=n=>String(n).padStart(2,'0');return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3,'0').slice(0,2)}`}
-function fmtPace(sec,m){const meters=safeMeters(m),s=Number(sec);if(!isFinite(s)||s<=0)return "--'--\"/km";const spk=Math.round(s/(meters/1000)),mm=Math.floor(spk/60),ss=String(spk%60).padStart(2,'0');return `${mm}'${ss}"/km`}
-function fmtSplit(sec,m){const meters=safeMeters(m),s=Number(sec);if(!isFinite(s)||s<=0)return '--.--s';return (s/(meters/100)).toFixed(2)+'s'}
+function fmtTimeMs(ms){const d=new Date(Number(ms)),p=n=>String(n).padStart(2,'0');return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3,'0').slice(0,2)}`}
 function closeDrops(){document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open'))}
 document.addEventListener('click',e=>{if(!e.target.closest('.csel'))closeDrops()});
 function toggleDrop(id){const el=document.getElementById(id),was=el.classList.contains('open');closeDrops();if(!was)el.classList.add('open')}
-function buildDropHtml(id,curVal,scope){const opts=getFilteredDists();const curD=opts.find(x=>x.v===String(curVal))||DISTS.find(x=>x.v===String(curVal))||opts[0]||{v:'100',l:'100 公尺'};return `<div class="csel-btn" onclick="toggleDrop('${id}')"><span>${curD.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${opts.map(o=>`<div class="csel-opt ${o.v===curD.v?'on':''}" onclick="setScopeDist('${scope}','${o.v}')"><span>${o.l}</span>${o.v===curD.v?'<span>✓</span>':''}</div>`).join('')}</div>`}
-function renderDrops(){document.getElementById('dd1').innerHTML=buildDropHtml('dd1',cfg.gunDist,'gun');document.getElementById('dd2').innerHTML=buildDropHtml('dd2',cfg.finDist,'fin');document.getElementById('dd3').innerHTML=buildDropHtml('dd3',cfg.dist,'default');const curL=LINES.find(x=>x.v===cfg.linePos)||LINES[2];document.getElementById('ddLine').innerHTML=`<div class="csel-btn" onclick="toggleDrop('ddLine')"><span>${curL.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${LINES.map(o=>`<div class="csel-opt ${o.v===cfg.linePos?'on':''}" onclick="setLine('${o.v}')"><span>${o.l}</span>${o.v===cfg.linePos?'<span>✓</span>':''}</div>`).join('')}</div>`}
-function toggleDistCat(cat){const key=cat==='short'?'showShort':cat==='mid'?'showMid':'showLong';const next=!cfg[key];if(!next&&((key==='showShort'&&!cfg.showMid&&!cfg.showLong)||(key==='showMid'&&!cfg.showShort&&!cfg.showLong)||(key==='showLong'&&!cfg.showShort&&!cfg.showMid)))return msg('至少需保留一種距離類別');cfg[key]=next;const opts=getFilteredDists(),fallback=opts[0].v;if(!opts.some(o=>o.v===String(cfg.gunDist)))cfg.gunDist=fallback;if(!opts.some(o=>o.v===String(cfg.finDist)))cfg.finDist=fallback;if(!opts.some(o=>o.v===String(cfg.dist)))cfg.dist=fallback;saveCfg();renderSettings();renderDrops()}
-function setScopeDist(scope,v){const val=String(safeMeters(v));if(scope==='gun')cfg.gunDist=val;else if(scope==='fin')cfg.finDist=val;else{cfg.dist=val;cfg.gunDist=val;cfg.finDist=val}saveCfg();closeDrops();renderDrops()}
+function buildDropHtml(id,curVal,scope){
+  const curD=DISTS.find(x=>x.v===String(curVal))||{v:String(curVal||'100'),l:(curVal||'100')+' 公尺'};
+  return `<div class="csel-btn" onclick="toggleDrop('${id}')"><span>${curD.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${DISTS.map(o=>`<div class="csel-opt ${o.v===curD.v?'on':''}" onclick="setScopeDist('${scope}','${o.v}')"><span>${o.l}</span>${o.v===curD.v?'<span>✓</span>':''}</div>`).join('')}</div>`;
+}
+function renderDrops(){
+  document.getElementById('dd1').innerHTML=buildDropHtml('dd1',cfg.gunDist,'gun');
+  document.getElementById('dd2').innerHTML=buildDropHtml('dd2',cfg.finDist,'fin');
+  document.getElementById('dd3').innerHTML=buildDropHtml('dd3',cfg.dist,'default');
+  const curL=LINES.find(x=>x.v===cfg.linePos)||LINES[2];
+  document.getElementById('ddLine').innerHTML=`<div class="csel-btn" onclick="toggleDrop('ddLine')"><span>${curL.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${LINES.map(o=>`<div class="csel-opt ${o.v===cfg.linePos?'on':''}" onclick="setLine('${o.v}')"><span>${o.l}</span>${o.v===cfg.linePos?'<span>✓</span>':''}</div>`).join('')}</div>`;
+}
+function setScopeDist(scope,v){
+  const val=String(v);
+  if(scope==='gun')cfg.gunDist=val;
+  else if(scope==='fin')cfg.finDist=val;
+  else{cfg.dist=val;cfg.gunDist=val;cfg.finDist=val}
+  saveCfg();closeDrops();renderDrops();
+}
 function setLine(v){tapVib(false);cfg.linePos=String(v);saveCfg();closeDrops();renderDrops();document.getElementById('fline').style.left=cfg.linePos+'%';msg('判定線已調整至 '+cfg.linePos+'%')}
+function setTimeFormatMode(m){cfg.timeFormatMode=m;saveCfg();renderSettings();render()}
+function setUnitMode(u){cfg.unitMode=u;saveCfg();renderSettings();render()}
 function savePrep(v){cfg.prep=v===''?0:Math.max(0,Math.min(60,+v));saveCfg()}
 function setAutoCopy(v){cfg.autoCopy=!!v;saveCfg();renderSettings()}
-function setMicTrig(v){cfg.micTrig=!!v;saveCfg();renderSettings();msg(v?'已開啟麥克風聲學觸發':'已關閉收音，開槍直接套用補償')}
-function saveTrigThresh(v){
-  let next=v!==undefined?Math.max(20,Math.min(240,+v||80)):getTrigThresh();
-  if(next>=75&&next<=85)next=80;
-  const changed80=(next===80&&cfg.trigThresh!==80);
-  cfg.trigThresh=next;saveCfg();
-  const tr=document.getElementById('trigRange'),tl=document.getElementById('trigValLbl');
-  if(tr)tr.value=next;if(tl)tl.innerText=String(next);
-  if(changed80)tapVib(false);
-  syncThreshLine();
-}
-function snapTrig80(){if(!cfg.micTrig)return;saveTrigThresh(80);msg('門檻已定位 80')}
 function setCompMode(m){cfg.compMode=m;saveCfg();renderSettings()}
 function saveCustomComp(v){cfg.customComp=v===''?0:Math.max(0,+v);saveCfg()}
-function toggleGunInt(){tapVib(false);cfg.gunIntEnabled=!cfg.gunIntEnabled;if(cfg.gunIntEnabled&&(+cfg.sets||1)<2)cfg.sets=3;saveCfg();updateIntUI()}
-function toggleFinInt(){tapVib(false);cfg.finIntEnabled=!cfg.finIntEnabled;if(cfg.finIntEnabled&&(+cfg.finSets||1)<2)cfg.finSets=Math.max(2,+cfg.sets||3);saveCfg();updateIntUI()}
-function setVibEnabled(v){cfg.vibEnabled=!!v;saveCfg();renderSettings();if(v){const ok=!!(navigator.vibrate&&navigator.vibrate(60));msg(ok?'已開啟微震動反饋':'已開啟（請確認系統觸覺回饋已開）')}else{msg('已關閉微震動反饋')}}
+function setIntEnabled(v){cfg.intEnabled=!!v;if(cfg.intEnabled&&(+cfg.sets||1)<2)cfg.sets=3;saveCfg();renderSettings()}
+function setVibEnabled(v){
+  cfg.vibEnabled=!!v;saveCfg();renderSettings();
+  if(v){
+    const ok=!!(navigator.vibrate&&navigator.vibrate(60));
+    msg(ok?'已開啟微震動反饋':'已開啟（請確認系統觸覺回饋已開）');
+  }else{msg('已關閉微震動反饋')}
+}
 function setSndEnabled(v){cfg.sndEnabled=!!v;saveCfg();renderSettings();msg(v?'已開啟輕量提示音':'已關閉輕量提示音')}
-function saveInterval(clamp){const se=document.getElementById('setsIn'),re=document.getElementById('restIn');let s=se.value===''?2:Math.min(50,+se.value),r=re.value===''?90:Math.min(1800,+re.value);if(clamp){s=Math.max(2,s||3);r=Math.max(5,r||90);se.value=s;re.value=r}cfg.sets=Math.max(2,s||3);cfg.rest=Math.max(5,r||90);saveCfg();updateIntUI()}
-function saveFinSets(clamp){const fe=document.getElementById('finSetsIn');let s=fe.value===''?2:Math.min(50,+fe.value);if(clamp){s=Math.max(2,s||3);fe.value=s}cfg.finSets=Math.max(2,s||3);saveCfg();updateIntUI()}
+function setPbAnimEnabled(v){cfg.pbAnimEnabled=!!v;saveCfg();renderSettings()}
+function setPbSoundEnabled(v){cfg.pbSoundEnabled=!!v;saveCfg();renderSettings()}
+function setPbVibrationEnabled(v){
+  cfg.pbVibrationEnabled=!!v;saveCfg();renderSettings();
+  if(v){try{if(navigator.vibrate)navigator.vibrate([120,70,150])}catch(e){}}
+}
+function setMedalRim(px){
+  if(![6,10,16].includes(+px))return;
+  cfg.medalRim=+px;saveCfg();
+  [6,10,16].forEach(n=>{const el=document.getElementById('rim'+n);if(el)el.className='pb-rim-btn'+(n===cfg.medalRim?' on':'')});
+}
+function saveInterval(clamp){
+  const se=document.getElementById('setsIn'),re=document.getElementById('restIn');
+  let s=se.value===''?2:Math.min(50,+se.value),r=re.value===''?90:Math.min(1800,+re.value);
+  if(clamp){s=Math.max(2,s||3);r=Math.max(5,r||90);se.value=s;re.value=r}
+  cfg.sets=Math.max(2,s||3);cfg.rest=Math.max(5,r||90);saveCfg();updateIntUI();
+}
 function updateIntUI(){
-  const gOn=!!cfg.gunIntEnabled,fOn=!!cfg.finIntEnabled,gs=Math.max(2,+cfg.sets||3),fs=Math.max(2,+cfg.finSets||gs),r=Math.max(5,+cfg.rest||90);
-  const gSw=document.getElementById('gunIntSw'),gDot=document.getElementById('gunIntDot'),gPan=document.getElementById('gunIntPanel');
-  if(gSw){gSw.className='int-sw-row'+(gOn?' on':'');gDot.style.display=gOn?'block':'none';gPan.className='int-panel'+(gOn?' open':'')}
-  const fSw=document.getElementById('finIntSw'),fDot=document.getElementById('finIntDot'),fPan=document.getElementById('finIntPanel');
-  if(fSw){fSw.className='int-sw-row'+(fOn?' on':'');fDot.style.display=fOn?'block':'none';fPan.className='int-panel'+(fOn?' open':'')}
-  const se=document.getElementById('setsIn'),re=document.getElementById('restIn'),fe=document.getElementById('finSetsIn');
-  if(se&&document.activeElement!==se)se.value=gs;if(re&&document.activeElement!==re)re.value=r;if(fe&&document.activeElement!==fe)fe.value=fs;
-  document.getElementById('intTag').innerText=gOn?`間歇 ${gs} 組 · 休 ${r}s`:'單次發令';
-  document.getElementById('finIntTag').innerText=fOn?`長錄影 (${fs} 組)`:'單次錄影';
-  const fb=document.getElementById('fbtn');
-  if(fb){
-    if(gunBusy&&gOn){fb.disabled=false;fb.innerText=intPaused?'繼續間歇發令':'暫停間歇'}
-    else if(!gunBusy){fb.disabled=false;fb.innerText=gOn?`開始間歇發令 (共 ${gs} 組)`:'開始倒數發令'}
-  }
-  if(!mr||mr.state==='inactive'){document.getElementById('rbtn').innerText=fOn?`開始長錄影 (共 ${fs} 組)`:'開始終點錄影';document.getElementById('rbtn').className='btn mint'}
+  const on=!!cfg.intEnabled,s=Math.max(2,+cfg.sets||3),r=Math.max(5,+cfg.rest||90);
+  const t1=document.getElementById('intTag'),t2=document.getElementById('finIntTag');
+  if(t1){t1.style.display=on?'inline-block':'none';t1.innerText=`間歇 ${s} 組 · 休 ${r}s`}
+  if(t2){t2.style.display=on?'inline-block':'none';t2.innerText=`間歇長錄影 (${s} 組)`}
+  if(!gunBusy)document.getElementById('fbtn').innerText=on?`開始間歇發令 (共 ${s} 組)`:'開始倒數發令';
+  if(!mr||mr.state==='inactive'){document.getElementById('rbtn').innerText=on?`開始間歇長錄影 (共 ${s} 組)`:'開始終點錄影';document.getElementById('rbtn').className='btn mint'}
+  const ih=document.getElementById('intHint');
+  if(ih)ih.innerText=on?`間歇訓練已開啟：共 ${s} 組、組休 ${r} 秒（終點全程連續長錄影，不限走回起點時間）`:`間歇訓練按鈕已關閉，主畫面保持簡潔`;
 }
 function renderSettings(){
-  document.getElementById('prepSet').value=cfg.prep;document.getElementById('fline').style.left=cfg.linePos+'%';
-  const cs=document.getElementById('catShort'),cm=document.getElementById('catMid'),cl=document.getElementById('catLong');
-  if(cs){cs.className='dcat-btn'+(cfg.showShort?' on':'');cs.querySelector('.dcat-dot').style.display=cfg.showShort?'block':'none'}
-  if(cm){cm.className='dcat-btn'+(cfg.showMid?' on':'');cm.querySelector('.dcat-dot').style.display=cfg.showMid?'block':'none'}
-  if(cl){cl.className='dcat-btn'+(cfg.showLong?' on':'');cl.querySelector('.dcat-dot').style.display=cfg.showLong?'block':'none'}
-  document.getElementById('cpOn').className='seg-btn'+(cfg.autoCopy?' on':'');document.getElementById('cpOff').className='seg-btn'+(!cfg.autoCopy?' on':'');
-  document.getElementById('micTrigOn').className='seg-btn'+(cfg.micTrig?' on':'');document.getElementById('micTrigOff').className='seg-btn'+(!cfg.micTrig?' on':'');
-  const th=getTrigThresh(),tr=document.getElementById('trigRange'),tl=document.getElementById('trigValLbl');
-  if(tr){tr.value=th;tr.disabled=!cfg.micTrig}if(tl)tl.innerText=cfg.micTrig?String(th):'停用';
-  document.getElementById('mAuto').className='seg-btn'+(cfg.compMode==='auto'?' on':'');document.getElementById('mCust').className='seg-btn'+(cfg.compMode==='custom'?' on':'');
-  document.getElementById('vibOn').className='seg-btn'+(cfg.vibEnabled?' on':'');document.getElementById('vibOff').className='seg-btn'+(!cfg.vibEnabled?' on':'');
-  document.getElementById('sndOn').className='seg-btn'+(cfg.sndEnabled?' on':'');document.getElementById('sndOff').className='seg-btn'+(!cfg.sndEnabled?' on':'');
+  document.getElementById('prepSet').value=cfg.prep;
+  document.getElementById('setsIn').value=cfg.sets;
+  document.getElementById('restIn').value=cfg.rest;
+  document.getElementById('intParamsWrap').style.display=cfg.intEnabled?'block':'none';
+  document.getElementById('setsIn').disabled=!cfg.intEnabled;
+  document.getElementById('restIn').disabled=!cfg.intEnabled;
+  document.getElementById('fline').style.left=cfg.linePos+'%';
+
+  document.getElementById('fmtByDist').className='seg-btn'+(cfg.timeFormatMode==='byDistance'?' on':'');
+  document.getElementById('fmtFull').className='seg-btn'+(cfg.timeFormatMode==='fullPrecision'?' on':'');
+  document.getElementById('fmtHint').innerText=cfg.timeFormatMode==='byDistance'
+    ?'根據距離：短距離保留兩位小數、中距離一位小數、長距離取整秒，滿 60 秒自動轉分秒'
+    :'全精準：一律保留兩位小數，滿 60 秒自動轉分秒';
+
+  document.getElementById('unitOff').className='seg-btn'+(cfg.unitMode==='off'?' on':'');
+  document.getElementById('unitS').className='seg-btn'+(cfg.unitMode==='s'?' on':'');
+  document.getElementById('unitZh').className='seg-btn'+(cfg.unitMode==='zh'?' on':'');
+
+  document.getElementById('intOn').className='seg-btn'+(cfg.intEnabled?' on':'');
+  document.getElementById('intOff').className='seg-btn'+(!cfg.intEnabled?' on':'');
+  document.getElementById('cpOn').className='seg-btn'+(cfg.autoCopy?' on':'');
+  document.getElementById('cpOff').className='seg-btn'+(!cfg.autoCopy?' on':'');
+  document.getElementById('mAuto').className='seg-btn'+(cfg.compMode==='auto'?' on':'');
+  document.getElementById('mCust').className='seg-btn'+(cfg.compMode==='custom'?' on':'');
+  document.getElementById('vibOn').className='seg-btn'+(cfg.vibEnabled?' on':'');
+  document.getElementById('vibOff').className='seg-btn'+(!cfg.vibEnabled?' on':'');
+  document.getElementById('sndOn').className='seg-btn'+(cfg.sndEnabled?' on':'');
+  document.getElementById('sndOff').className='seg-btn'+(!cfg.sndEnabled?' on':'');
+
+  document.getElementById('pbAnimOn').className='seg-btn'+(cfg.pbAnimEnabled?' on':'');
+  document.getElementById('pbAnimOff').className='seg-btn'+(!cfg.pbAnimEnabled?' on':'');
+  document.getElementById('pbAnimSubPanel').style.display=cfg.pbAnimEnabled?'block':'none';
+  document.getElementById('pbSndOn').className='seg-btn'+(cfg.pbSoundEnabled?' on':'');
+  document.getElementById('pbSndOff').className='seg-btn'+(!cfg.pbSoundEnabled?' on':'');
+  document.getElementById('pbVibOn').className='seg-btn'+(cfg.pbVibrationEnabled?' on':'');
+  document.getElementById('pbVibOff').className='seg-btn'+(!cfg.pbVibrationEnabled?' on':'');
+
   const inp=document.getElementById('compVal'),hint=document.getElementById('compHint');
-  if(cfg.compMode==='auto'){const avg=getAutoComp(),cnt=cfg.latLog.length;inp.value=avg;inp.disabled=true;hint.innerText=cnt?`已根據本機 ${cnt} 次實測平均自動校準 (${avg}ms)`:`尚無實測樣本，暫用預設基準 200ms`}
+  if(cfg.compMode==='auto'){const avg=getAutoComp(),cnt=cfg.latLog.length;inp.value=avg;inp.disabled=true;hint.innerText=cnt?`已根據本機 ${cnt} 次實測平均自動校準`:`尚無實測樣本，暫用預設基準 200ms`}
   else{inp.value=cfg.customComp;inp.disabled=false;hint.innerText=`目前使用手動自訂補償 ${getActiveComp()}ms`}
-  syncThreshLine();updateIntUI();
+  updateIntUI();
 }
-async function ensureAudio(needMic){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();if(needMic&&!mic){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const src=ctx.createMediaStreamSource(mic);ana=ctx.createAnalyser();ana.fftSize=256;src.connect(ana);meter()}}
+
+/* 3D PB 純金獎牌 + 停穩「叮—叮！」雙聲 + 強化雙段震動 */
+function playMedalLockFeedback(){
+  if(cfg.pbSoundEnabled){
+    try{
+      if(!medalAudioCtx)medalAudioCtx=new(window.AudioContext||window.webkitAudioContext)();
+      if(medalAudioCtx.state==='suspended')medalAudioCtx.resume();
+      const base=medalAudioCtx.currentTime;
+      const ding=(startAt,f1,f2)=>{
+        const o1=medalAudioCtx.createOscillator(),o2=medalAudioCtx.createOscillator(),g=medalAudioCtx.createGain();
+        o1.type='sine';o2.type='triangle';
+        o1.frequency.setValueAtTime(f1,startAt);
+        o2.frequency.setValueAtTime(f2,startAt);
+        g.gain.setValueAtTime(0.001,startAt);
+        g.gain.linearRampToValueAtTime(0.28,startAt+0.012);
+        g.gain.exponentialRampToValueAtTime(0.0008,startAt+0.42);
+        o1.connect(g);o2.connect(g);g.connect(medalAudioCtx.destination);
+        o1.start(startAt);o2.start(startAt);
+        o1.stop(startAt+0.44);o2.stop(startAt+0.44);
+      };
+      ding(base,1760,2637.02);
+      ding(base+0.24,2093,3135.96);
+    }catch(e){}
+  }
+  if(cfg.pbVibrationEnabled){
+    try{
+      if(navigator.vibrate)navigator.vibrate([160,80,220]);
+    }catch(e){}
+  }
+}
+function closePbMedalOverlay(){
+  if(medalRaf){cancelAnimationFrame(medalRaf);medalRaf=null}
+  document.getElementById('pbMedalLayer').classList.remove('show');
+  document.getElementById('pbMedalInfo').classList.remove('show');
+}
+function showPbMedalAnimation(sec,distLabel){
+  if(!cfg.pbAnimEnabled)return;
+  if(medalRaf){cancelAnimationFrame(medalRaf);medalRaf=null}
+  const m=parseInt(distLabel)||100;
+  document.getElementById('pbMedalTime').innerText=fmtResultTime(sec,m);
+  document.getElementById('pbMedalSub').innerText=`${distLabel} 個人最佳紀錄刷新`;
+  const infoEl=document.getElementById('pbMedalInfo');
+  infoEl.classList.remove('show');
+  [6,10,16].forEach(n=>{const el=document.getElementById('rim'+n);if(el)el.className='pb-rim-btn'+(n===cfg.medalRim?' on':'')});
+
+  const layer=document.getElementById('pbMedalLayer');
+  const canvas=document.getElementById('pbMedalCanvas');
+  const g=canvas.getContext('2d');
+  layer.classList.add('show');
+
+  const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,R=118,fov=680;
+  const flipDur=1350,settleDur=320,sweepDur=720;
+  const t0=performance.now();
+  let locked=false,sweepStart=0;
+
+  const project=(x,y,z,yaw,pitch,zShift)=>{
+    const cyaw=Math.cos(yaw),syaw=Math.sin(yaw);
+    const cpitch=Math.cos(pitch),spitch=Math.sin(pitch);
+    const x1=x*cyaw+z*syaw;
+    const z1=-x*syaw+z*cyaw;
+    const y2=y*cpitch-z1*spitch;
+    const z2=y*spitch+z1*cpitch+zShift;
+    const scale=fov/Math.max(120,fov+z2);
+    return {sx:cx+x1*scale,sy:cy+y2*scale,scale,depth:z2};
+  };
+  const drawDiscFace=(isFront,yaw,pitch,zShift,sweepT)=>{
+    const steps=64,halfT=(cfg.medalRim||10)*0.85,fz=isFront?halfT:-halfT;
+    const pts=[];
+    for(let i=0;i<steps;i++){
+      const a=(i/steps)*Math.PI*2;
+      const lx=Math.cos(a)*R,ly=Math.sin(a)*R;
+      const wx=isFront?lx:-lx;
+      pts.push(project(wx,ly,fz,yaw,pitch,zShift));
+    }
+    g.save();
+    g.beginPath();
+    pts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
+    g.closePath();
+    const grad=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
+    grad.addColorStop(0,'#fff7c2');
+    grad.addColorStop(0.45,'#ffd54f');
+    grad.addColorStop(1,'#e6a817');
+    g.fillStyle=grad;
+    g.fill();
+    g.lineWidth=3;
+    g.strokeStyle='#fff3b0';
+    g.stroke();
+
+    // 內圈香檳純金環
+    g.beginPath();
+    for(let i=0;i<steps;i++){
+      const a=(i/steps)*Math.PI*2,ir=R*0.84;
+      const wx=isFront?Math.cos(a)*ir:-Math.cos(a)*ir;
+      const p=project(wx,Math.sin(a)*ir,fz,yaw,pitch,zShift);
+      idxOrLine(g,p,i);
+    }
+    g.closePath();
+    g.lineWidth=2;
+    g.strokeStyle='#ffe89c';
+    g.stroke();
+
+    if(isFront){
+      // 正面：香檳純金五角星 + PB
+      const starPts=[];
+      for(let k=0;k<10;k++){
+        const rad=k%2===0?34:14;
+        const ang=-Math.PI/2+k*Math.PI/5;
+        const p=project(Math.cos(ang)*rad,Math.sin(ang)*rad-28,fz+0.5,yaw,pitch,zShift);
+        starPts.push(p);
+      }
+      g.beginPath();
+      starPts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
+      g.closePath();
+      g.fillStyle='#fff6cc';
+      g.fill();
+
+      const pbAnchor=project(0,26,fz+0.5,yaw,pitch,zShift);
+      g.save();
+      g.translate(pbAnchor.sx,pbAnchor.sy);
+      g.scale(pbAnchor.scale,pbAnchor.scale);
+      g.font='900 44px sans-serif';
+      g.textAlign='center';
+      g.textBaseline='middle';
+      g.fillStyle='#5c3d00';
+      g.fillText('PB',0,2);
+      g.fillStyle='#fff8d6';
+      g.fillText('PB',0,-1);
+      g.restore();
+    }else{
+      // 背面：正向 SF| 標誌 + SPRINTFAT PRO（不透字）
+      const sfAnchor=project(0,-14,fz-0.5,yaw,pitch,zShift);
+      g.save();
+      g.translate(sfAnchor.sx,sfAnchor.sy);
+      g.scale(sfAnchor.scale,sfAnchor.scale);
+      g.font='900 38px monospace';
+      g.textAlign='center';
+      g.textBaseline='middle';
+      g.fillStyle='#5c3d00';
+      g.fillText('SF|',0,0);
+      g.font='800 13px sans-serif';
+      g.fillText('SPRINTFAT PRO',0,30);
+      g.restore();
+    }
+
+    if(sweepT>0&&sweepT<1){
+      const bandX=(sweepT*2.6-0.8)*R;
+      g.save();
+      g.clip();
+      g.translate(cx,cy);
+      g.rotate(-0.45);
+      const sw1=g.createLinearGradient(bandX-26,0,bandX+26,0);
+      sw1.addColorStop(0,'rgba(255,255,255,0)');
+      sw1.addColorStop(0.5,'rgba(255,255,255,0.65)');
+      sw1.addColorStop(1,'rgba(255,255,255,0)');
+      g.fillStyle=sw1;
+      g.fillRect(bandX-30,-R*1.6,60,R*3.2);
+
+      const b2=bandX-44;
+      const sw2=g.createLinearGradient(b2-14,0,b2+14,0);
+      sw2.addColorStop(0,'rgba(255,250,210,0)');
+      sw2.addColorStop(0.5,'rgba(255,250,210,0.45)');
+      sw2.addColorStop(1,'rgba(255,250,210,0)');
+      g.fillStyle=sw2;
+      g.fillRect(b2-16,-R*1.6,32,R*3.2);
+      g.restore();
+    }
+    g.restore();
+  };
+  const idxOrLine=(g,p,i)=>{if(i===0)g.moveTo(p.sx,p.sy);else g.lineTo(p.sx,p.sy)};
+
+  const frame=(nowMs)=>{
+    g.clearRect(0,0,W,H);
+    const el=nowMs-t0;
+    const u=Math.min(1,el/flipDur);
+    // 0.5x 從容 Y 軸翻轉（轉 1 圈 + 背面過渡後回到正面）
+    const easeInOut=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+    let yaw=easeInOut*Math.PI*2;
+    let zShift=0;
+    let pitch=0.06*Math.sin(u*Math.PI);
+
+    if(u<1){
+      // 前推微慣性
+      zShift=-48*Math.sin(u*Math.PI);
+    }else{
+      const sEl=el-flipDur;
+      if(!locked){
+        locked=true;
+        sweepStart=nowMs;
+        infoEl.classList.add('show');
+        playMedalLockFeedback();
+      }
+      if(sEl<settleDur){
+        const k=sEl/settleDur;
+        zShift=-24*Math.sin(k*Math.PI)*(1-k*0.6);
+        pitch=0.04*Math.sin(k*Math.PI*2)*(1-k);
+      }
+    }
+
+    const halfT=(cfg.medalRim||10)*0.85;
+    const segs=48;
+    const rimQuads=[];
+    for(let i=0;i<segs;i++){
+      const a0=(i/segs)*Math.PI*2,a1=((i+1)/segs)*Math.PI*2;
+      const p0f=project(Math.cos(a0)*R,Math.sin(a0)*R,halfT,yaw,pitch,zShift);
+      const p1f=project(Math.cos(a1)*R,Math.sin(a1)*R,halfT,yaw,pitch,zShift);
+      const p1b=project(Math.cos(a1)*R,Math.sin(a1)*R,-halfT,yaw,pitch,zShift);
+      const p0b=project(Math.cos(a0)*R,Math.sin(a0)*R,-halfT,yaw,pitch,zShift);
+      const avgZ=(p0f.depth+p1f.depth+p1b.depth+p0b.depth)/4;
+      const shade=0.72+0.28*Math.cos(a0+yaw);
+      rimQuads.push({pts:[p0f,p1f,p1b,p0b],avgZ,shade});
+    }
+
+    const frontDepth=project(0,0,halfT,yaw,pitch,zShift).depth;
+    const backDepth=project(0,0,-halfT,yaw,pitch,zShift).depth;
+    const sweepT=locked?((nowMs-sweepStart)/sweepDur):0;
+
+    const layers=[
+      {type:'face',isFront:true,depth:frontDepth},
+      {type:'face',isFront:false,depth:backDepth},
+      ...rimQuads.map(q=>({type:'rim',q,depth:q.avgZ}))
+    ].sort((a,b)=>b.depth-a.depth);
+
+    layers.forEach(item=>{
+      if(item.type==='rim'){
+        const {pts,shade}=item.q;
+        g.beginPath();
+        pts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
+        g.closePath();
+        const r=Math.min(255,Math.round(245*shade));
+        const gr=Math.min(255,Math.round(196*shade));
+        const bl=Math.min(255,Math.round(48*shade));
+        g.fillStyle=`rgb(${r},${gr},${bl})`;
+        g.fill();
+        g.strokeStyle=`rgba(255,232,140,${0.35+0.35*shade})`;
+        g.lineWidth=1;
+        g.stroke();
+      }else{
+        drawDiscFace(item.isFront,yaw,pitch,zShift,sweepT);
+      }
+    });
+
+    medalRaf=requestAnimationFrame(frame);
+  };
+  medalRaf=requestAnimationFrame(frame);
+}
+
+async function ensureAudio(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();if(!mic){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const src=ctx.createMediaStreamSource(mic);ana=ctx.createAnalyser();ana.fftSize=256;src.connect(ana);meter()}}
 async function testLatency(){
-  tapVib(false);wake();try{await ensureAudio(true)}catch(e){return msg('請允許麥克風權限')}const btn=document.getElementById('tbtn');btn.disabled=true;btn.innerText='偵測聲學閉環中...';const b=new Uint8Array(ana.frequencyBinCount);let ok=0,gp=performance.now();tone(2200,.14,0,'square',1);
-  const lp=setInterval(()=>{const el=performance.now()-gp;if(el<6)return;ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}if(pk>60&&!ok){ok=1;clearInterval(lp);const ms=Math.round(el);cfg.latLog=[ms];cfg.compMode='auto';saveCfg();renderSettings();btn.disabled=false;btn.innerText='測試本機音訊延遲';msg(`測得延遲 ${ms}ms · 已更新自動補償基準`)}},1);
+  tapVib(false);wake();try{await ensureAudio()}catch(e){return msg('請允許麥克風權限')}
+  const btn=document.getElementById('tbtn');btn.disabled=true;btn.innerText='偵測聲學閉環中...';
+  const b=new Uint8Array(ana.frequencyBinCount);let ok=0,gp=performance.now();tone(2200,.14,0,'square',1);
+  const lp=setInterval(()=>{
+    const el=performance.now()-gp;if(el<6)return;ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}
+    if(pk>60&&!ok){ok=1;clearInterval(lp);const ms=Math.round(el);cfg.latLog=[ms];cfg.compMode='auto';saveCfg();renderSettings();btn.disabled=false;btn.innerText='測試本機音訊延遲';msg(`測得延遲 ${ms}ms · 已更新自動補償基準`)}
+  },1);
   setTimeout(()=>{if(!ok){clearInterval(lp);btn.disabled=false;btn.innerText='測試本機音訊延遲';msg('未偵測到回音，請調高媒體音量後重試')}},500);
 }
 async function wake(){try{if('wakeLock'in navigator&&!wl)wl=await navigator.wakeLock.request('screen')}catch(e){}}
@@ -284,338 +641,344 @@ function nav(id,el){closeDrops();exitSel();document.querySelectorAll('.page').fo
 function mode(m){closeDrops();document.getElementById('t1').className='tab'+(m===1?' on':'');document.getElementById('t2').className='tab'+(m===2?' on':'');document.getElementById('v1').style.display=m===1?'block':'none';document.getElementById('v2').style.display=m===2?'block':'none';if(m===2)initCam()}
 function tone(f,dur,dl=0,tp='sine',g=.9){const t=ctx.currentTime+dl,o=ctx.createOscillator(),gn=ctx.createGain();o.type=tp;o.frequency.setValueAtTime(f,t);gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+dur)}
 function gun(){
-  const t=ctx.currentTime,sr=ctx.sampleRate,blastLen=Math.floor(sr*.22),blastBuf=ctx.createBuffer(1,blastLen,sr),bd=blastBuf.getChannelData(0);for(let i=0;i<blastLen;i++){const x=i/sr;bd[i]=(Math.random()*2-1)*Math.exp(-x*24)*(1+0.4*Math.sin(x*920))}
-  const blast=ctx.createBufferSource();blast.buffer=blastBuf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1450,t);bp.Q.setValueAtTime(0.75,t);const bGain=ctx.createGain();bGain.gain.setValueAtTime(1.0,t);bGain.gain.exponentialRampToValueAtTime(0.001,t+.22);blast.connect(bp);bp.connect(bGain);bGain.connect(ctx.destination);blast.start(t);
-  const punch=ctx.createOscillator(),pGain=ctx.createGain();punch.type='triangle';punch.frequency.setValueAtTime(115,t);punch.frequency.exponentialRampToValueAtTime(38,t+.16);pGain.gain.setValueAtTime(1.0,t);pGain.gain.exponentialRampToValueAtTime(0.001,t+.17);punch.connect(pGain);pGain.connect(ctx.destination);punch.start(t);punch.stop(t+.18);
+  const t=ctx.currentTime,sr=ctx.sampleRate;
+  const blastLen=Math.floor(sr*.22),blastBuf=ctx.createBuffer(1,blastLen,sr),bd=blastBuf.getChannelData(0);
+  for(let i=0;i<blastLen;i++){const x=i/sr;bd[i]=(Math.random()*2-1)*Math.exp(-x*24)*(1+0.4*Math.sin(x*920))}
+  const blast=ctx.createBufferSource();blast.buffer=blastBuf;
+  const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1450,t);bp.Q.setValueAtTime(0.75,t);
+  const bGain=ctx.createGain();bGain.gain.setValueAtTime(1.0,t);bGain.gain.exponentialRampToValueAtTime(0.001,t+.22);
+  blast.connect(bp);bp.connect(bGain);bGain.connect(ctx.destination);blast.start(t);
+  const punch=ctx.createOscillator(),pGain=ctx.createGain();
+  punch.type='triangle';punch.frequency.setValueAtTime(115,t);punch.frequency.exponentialRampToValueAtTime(38,t+.16);
+  pGain.gain.setValueAtTime(1.0,t);pGain.gain.exponentialRampToValueAtTime(0.001,t+.17);
+  punch.connect(pGain);pGain.connect(ctx.destination);punch.start(t);punch.stop(t+.18);
   tone(3200,.06,0,'sawtooth',.85);tone(2400,.09,.012,'square',.75);
 }
-function addGunLog(ts,lbl,gid,dVal){const item={t:nowStamp(),d:String(safeMeters(dVal||cfg.gunDist||cfg.dist||'100')),ts:String(ts),lbl,gid:gid||''};const g=getList('guns');if(!g.some(x=>String(x.ts)===item.ts)){g.unshift(item);if(g.length>100)g.pop();setList('guns',g)}return item}
-function setLatestCode(items,info,autoCp){latestCode=encodeSyncCode('guns',items);document.getElementById('codeOut').innerText=latestCode;document.getElementById('codeInfo').innerText=info;document.getElementById('copyCodeBtn').disabled=false;if(autoCp&&cfg.autoCopy){try{navigator.clipboard.writeText(latestCode)}catch(e){}}}
+function addGunLog(ts,lbl,gid,dVal){const item={t:nowStamp(),d:String(dVal||cfg.gunDist||cfg.dist||'100'),ts,lbl,gid:gid||''};const g=getList('guns');g.unshift(item);if(g.length>100)g.pop();setList('guns',g);return item}
+function setLatestCode(items,info,autoCp){
+  latestCode=encodeSyncCode('guns',items);
+  document.getElementById('codeOut').innerText=latestCode;
+  document.getElementById('codeInfo').innerText=info;
+  document.getElementById('copyCodeBtn').disabled=false;
+  if(autoCp&&cfg.autoCopy){try{navigator.clipboard.writeText(latestCode)}catch(e){}}
+}
 function copyShort(code){tapVib(false);if(!code||!code.startsWith('S2'))return msg('無有效代碼');try{navigator.clipboard.writeText(code)}catch(e){}msg(`已複製代碼 (${code.length}字元)`)}
 function copyLatestCode(){copyShort(latestCode)}
 function clearSeqTimers(){seqTimers.forEach(x=>clearTimeout(x));seqTimers=[];clearInterval(intTimer)}
-function askStopInterval(){tapVib(true);if(!gunBusy)return;document.getElementById('stopIntModal').classList.add('open')}
-function closeStopIntModal(){document.getElementById('stopIntModal').classList.remove('open')}
-function confirmStopInterval(){
-  tapVib(false);closeStopIntModal();gunBusy=false;intPaused=false;resumeFn=null;curGid='';activeGunDist='';clearSeqTimers();
-  document.getElementById('stopIntBtn').style.display='none';document.getElementById('fbtn').disabled=false;
-  document.getElementById('st').style.color='#f1f5f9';document.getElementById('st').innerText='已停止發令';document.getElementById('hint').innerText='各就位 → 預備 → 開始';
-  updateIntUI();msg('已停止間歇課表');
-}
-function togglePauseInterval(){
-  tapVib(false);if(!gunBusy||!cfg.gunIntEnabled)return;
-  if(!intPaused){
-    intPaused=true;clearSeqTimers();
-    document.getElementById('st').style.color='#fbbf24';document.getElementById('st').innerText='間歇已暫停';
-    document.getElementById('hint').innerText='按「繼續間歇發令」從目前進度接續';
-    updateIntUI();msg('已暫停間歇發令');
-  }else{
-    intPaused=false;updateIntUI();msg('繼續間歇發令');
-    if(typeof resumeFn==='function')resumeFn();
-  }
-}
-function onGunMainBtn(){
-  if(gunBusy&&cfg.gunIntEnabled){togglePauseInterval();return}
-  runGun();
-}
+function stopInterval(){tapVib(false);gunBusy=false;curGid='';activeGunDist='';clearSeqTimers();document.getElementById('stopIntBtn').style.display='none';document.getElementById('fbtn').disabled=false;document.getElementById('st').style.color='#f1f5f9';document.getElementById('st').innerText='已停止發令';document.getElementById('hint').innerText='各就位 → 預備 → 開始';updateIntUI();msg('已停止發令')}
 function fireOnce(lbl,gid,dVal,onDone){
   const st=document.getElementById('st');st.style.color='#f1f5f9';st.innerText=lbl?`${lbl} · 各就位`:'各就位';tone(1000,.75);
   seqTimers.push(setTimeout(()=>{
-    if(!gunBusy||intPaused)return;st.innerText=lbl?`${lbl} · 預備`:'預備';tone(1400,.12,0);tone(1400,.12,.25);
+    if(!gunBusy)return;
+    st.innerText=lbl?`${lbl} · 預備`:'預備';tone(1400,.12,0);tone(1400,.12,.25);
     seqTimers.push(setTimeout(()=>{
-      if(!gunBusy||intPaused)return;const comp=getActiveComp(),shotAt=now();gun();
+      if(!gunBusy)return;
+      const b=new Uint8Array(ana.frequencyBinCount),comp=getActiveComp(),lim=Math.max(400,comp+200);
+      let ok=0,gp=performance.now(),fb=now();gun();
       const done=ts=>{const item=addGunLog(ts,lbl||'單次',gid,dVal);st.style.color='#00f5d4';st.innerText=lbl?`${lbl} 開始！`:'開始！';if(onDone)onDone(item)};
-      if(!cfg.micTrig||!ana){done(String(Math.round(shotAt+comp)));return}
-      const b=new Uint8Array(ana.frequencyBinCount),thresh=getTrigThresh(),lim=Math.max(400,comp+200);let ok=0,gp=performance.now();
-      const lp=setInterval(()=>{if(!gunBusy||intPaused){clearInterval(lp);return}const el=performance.now()-gp;if(el<6)return;ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}if(pk>=thresh&&!ok){ok=1;clearInterval(lp);const ts=String(Math.round(now())),ms=Math.round(el);if(ms>=20&&ms<=450){cfg.latLog.push(ms);if(cfg.latLog.length>30)cfg.latLog.shift();saveCfg()}done(ts)}},1);
-      seqTimers.push(setTimeout(()=>{if(!ok&&gunBusy&&!intPaused){clearInterval(lp);done(String(Math.round(shotAt+comp)))}},lim));
+      const lp=setInterval(()=>{
+        if(!gunBusy){clearInterval(lp);return}
+        const el=performance.now()-gp;if(el<6)return;ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}
+        if(pk>65&&!ok){ok=1;clearInterval(lp);const ts=String(Math.round(now())),ms=Math.round(el);if(ms>=30&&ms<=400){cfg.latLog.push(ms);if(cfg.latLog.length>30)cfg.latLog.shift();saveCfg()}done(ts)}
+      },1);
+      seqTimers.push(setTimeout(()=>{if(!ok&&gunBusy){clearInterval(lp);done(String(Math.round(fb+comp)))}},lim));
     },1300+Math.random()*1100));
   },2500+Math.random()*1300));
 }
 async function runGun(){
-  if(gunBusy)return;tapVib(false);wake();try{await ensureAudio(!!cfg.micTrig)}catch(e){return msg('請允許麥克風權限')}
-  gunBusy=true;intPaused=false;resumeFn=null;clearSeqTimers();const btn=document.getElementById('fbtn'),st=document.getElementById('st'),hint=document.getElementById('hint');
-  const isInt=!!cfg.gunIntEnabled,total=isInt?Math.max(2,+cfg.sets||3):1,restSec=Math.max(5,+cfg.rest||90);
-  activeGunDist=String(safeMeters(cfg.gunDist||cfg.dist||'100'));let sec=Math.max(0,+cfg.prep||0);st.style.color='#f1f5f9';
+  if(gunBusy)return;
+  tapVib(false);wake();try{await ensureAudio()}catch(e){return msg('請允許麥克風權限')}
+  gunBusy=true;clearSeqTimers();
+  const btn=document.getElementById('fbtn'),st=document.getElementById('st'),hint=document.getElementById('hint');
+  const isInt=!!cfg.intEnabled,total=isInt?Math.max(2,+cfg.sets||3):1,restSec=Math.max(5,+cfg.rest||90);
+  activeGunDist=cfg.gunDist||cfg.dist||'100';
+  let sec=Math.max(0,+cfg.prep||0);btn.disabled=true;st.style.color='#f1f5f9';
   if(isInt){
-    curGid='G'+Date.now();intCur=1;const grpItems=[];document.getElementById('stopIntBtn').style.display='block';updateIntUI();
-    const runRest=rSec=>{
-      let r=rSec;
-      const stepRest=()=>{
-        if(!gunBusy||intPaused)return;
-        if(--r<=0){clearInterval(intTimer);resumeFn=null;nextSet()}
-        else{st.style.color='#f1f5f9';st.innerText=`組休倒數 (${r}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`;resumeFn=()=>runRest(r)}
-      };
-      resumeFn=()=>runRest(r);
-      intTimer=setInterval(stepRest,1000);
-    };
+    curGid='G'+Date.now();intCur=1;const grpItems=[];document.getElementById('stopIntBtn').style.display='block';
     const nextSet=()=>{
-      if(!gunBusy||intPaused)return;
-      const lbl=`第 ${intCur}/${total} 組`;hint.innerText=`間歇課表進行中（${activeGunDist}m · 組休 ${restSec}s）`;
-      resumeFn=nextSet;
+      if(!gunBusy)return;const lbl=`第 ${intCur}/${total} 組`;hint.innerText=`間歇課表進行中（${activeGunDist}m · 組休 ${restSec}s）`;
       fireOnce(lbl,curGid,activeGunDist,item=>{
-        if(!gunBusy)return;grpItems.push(item);const doneAll=intCur>=total;
+        if(!gunBusy)return;
+        grpItems.push(item);
+        const doneAll=intCur>=total;
         setLatestCode(grpItems,doneAll?`整組 ${total} 發短碼`:`已發 ${intCur}/${total} 組`,doneAll);
-        if(doneAll){gunBusy=false;intPaused=false;resumeFn=null;curGid='';activeGunDist='';document.getElementById('stopIntBtn').style.display='none';hint.innerText='已存入起終暫存頁';updateIntUI();msg(cfg.autoCopy?`已完成 ${total} 組並自動複製短碼`:`已完成全部 ${total} 組發令`);return}
-        intCur++;st.style.color='#f1f5f9';st.innerText=`組休倒數 (${restSec}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`;runRest(restSec);
+        if(doneAll){gunBusy=false;curGid='';activeGunDist='';document.getElementById('stopIntBtn').style.display='none';btn.disabled=false;hint.innerText='已存入起終暫存頁';updateIntUI();msg(cfg.autoCopy?`已完成 ${total} 組並自動複製短碼`:`已完成全部 ${total} 組發令`);return}
+        intCur++;let r=restSec;
+        intTimer=setInterval(()=>{if(!gunBusy){clearInterval(intTimer);return}if(--r<=0){clearInterval(intTimer);nextSet()}else{st.style.color='#f1f5f9';st.innerText=`組休倒數 (${r}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`}},1000);
       });
     };
-    if(sec<=0){nextSet();return}
-    const runPrep=()=>{
-      st.innerText=`準備階段 (${sec}s)`;resumeFn=runPrep;
-      intTimer=setInterval(()=>{if(!gunBusy||intPaused)return;if(--sec<=0){clearInterval(intTimer);resumeFn=null;nextSet()}else{st.innerText=`準備階段 (${sec}s)`;resumeFn=runPrep}},1000);
-    };
-    runPrep();
+    if(sec<=0){nextSet();return}st.innerText=`準備階段 (${sec}s)`;
+    intTimer=setInterval(()=>{if(!gunBusy){clearInterval(intTimer);return}if(--sec<=0){clearInterval(intTimer);nextSet()}else{st.innerText=`準備階段 (${sec}s)`}},1000);
   }else{
-    btn.disabled=true;curGid='';hint.innerText='各就位 → 預備 → 開始';const go=()=>fireOnce('','',activeGunDist,item=>{gunBusy=false;activeGunDist='';setLatestCode([item],`${item.d}m · ${fmtTimeMs(item.ts)}`,true);hint.innerText='已存入起終暫存頁';btn.disabled=false;updateIntUI();if(cfg.autoCopy)msg('已自動複製起跑短碼')});
-    if(sec<=0){go();return}st.innerText=`準備階段 (${sec}s)`;intTimer=setInterval(()=>{if(!gunBusy)return;if(--sec<=0){clearInterval(intTimer);go()}else{st.innerText=`準備階段 (${sec}s)`}},1000);
+    curGid='';hint.innerText='各就位 → 預備 → 開始';
+    const go=()=>fireOnce('','',activeGunDist,item=>{gunBusy=false;activeGunDist='';setLatestCode([item],`${item.d}m · ${fmtTimeMs(item.ts)}`,true);hint.innerText='已存入起終暫存頁';btn.disabled=false;updateIntUI();if(cfg.autoCopy)msg('已自動複製起跑短碼')});
+    if(sec<=0){go();return}st.innerText=`準備階段 (${sec}s)`;
+    intTimer=setInterval(()=>{if(!gunBusy){clearInterval(intTimer);return}if(--sec<=0){clearInterval(intTimer);go()}else{st.innerText=`準備階段 (${sec}s)`}},1000);
   }
 }
-function meter(){const b=new Uint8Array(ana.frequencyBinCount);(function l(){ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}document.getElementById('bar').style.width=Math.min(100,(pk/128)*100)+'%';requestAnimationFrame(l)})()}
+function meter(){const b=new Uint8Array(ana.frequencyBinCount);(function l(){ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}document.getElementById('bar').style.width=Math.min(100,(pk/105)*100)+'%';requestAnimationFrame(l)})()}
 async function initCam(){wake();if(cam&&camStream&&camStream.active)return;let s=null;for(const v of[{facingMode:'environment',width:{ideal:1280},height:{ideal:720},frameRate:{min:60,ideal:240}},{facingMode:'environment',frameRate:{ideal:120}},{facingMode:'environment'}]){try{s=await navigator.mediaDevices.getUserMedia({video:v,audio:false});if(s)break}catch(e){}}if(!s)return msg('請允許相機權限');camStream=s;const st=s.getVideoTracks()[0].getSettings();if(st&&st.frameRate)fps=Math.round(st.frameRate);document.getElementById('fpsTag').innerText=fps+' FPS';const pre=document.getElementById('pre');pre.srcObject=s;try{await pre.play()}catch(e){}cam=1}
-function getClipDurSec(){const pb=document.getElementById('pb');if(pb&&isFinite(pb.duration)&&pb.duration>0)return pb.duration;if(realDur>0)return realDur/1000;return 0}
 function calcVidTs(pb){const dur=pb.duration;if(isFinite(dur)&&dur>0&&realDur>0)return Math.round(rStart+(pb.currentTime/dur)*realDur);return Math.round(rStart+pb.currentTime*1000)}
-function getGunSecInClip(ts){const durMs=(realDur>0)?realDur:(getClipDurSec()*1000);if(!rStart||!durMs)return null;const relMs=+ts-rStart;return relMs/1000}
-function getGunMinSecForMark(idx){
-  if(!importedGunTs.length||idx<0||idx>=importedGunTs.length)return 0;
-  const gSec=getGunSecInClip(importedGunTs[idx]);
-  if(gSec===null)return 0;
-  return Math.max(0,+(gSec+0.02).toFixed(3));
-}
-function getMarkBounds(idx,isAdd){
-  const gap=0.02,dur=getClipDurSec(),maxDur=dur>0?dur:99999;
-  if(isAdd){const prevMin=longMarks.length?(+longMarks[longMarks.length-1]+gap):0;return {min:Math.min(maxDur,prevMin),max:maxDur,gunFloor:0}}
-  const prevMin=idx>0?(+longMarks[idx-1]+gap):0;
-  const gunFloor=getGunMinSecForMark(idx);
-  const floor=Math.max(0,prevMin,gunFloor);
-  const nextMax=idx<longMarks.length-1?(+longMarks[idx+1]-gap):maxDur;
-  return {min:floor,max:Math.max(floor,Math.min(maxDur,nextMax)),gunFloor}
-}
-function updateGunDeltaLive(curSec){
-  const el=document.getElementById('gunDeltaLive');if(!el)return;
-  const mSec=Number.isFinite(+curSec)?+curSec:(+longMarks[curMarkIdx]||0);
-  if(importedGunTs.length&&curMarkIdx<importedGunTs.length){
-    const gSec=getGunSecInClip(importedGunTs[curMarkIdx]);
-    if(gSec!==null){
-      const dt=mSec-gSec;
-      el.innerText=`第 ${curMarkIdx+1} 槍 → 第 ${curMarkIdx+1} 標記：${dt>=0?dt.toFixed(2)+'s':('超前 '+Math.abs(dt).toFixed(2)+'s')}`;
-      return;
-    }
-  }
-  el.innerText=`第 ${curMarkIdx+1} 標記：${mSec.toFixed(2)}s（${importedGunTs.length?'此槍不在影片時軸':'未導入開槍時間'}）`;
-}
-function renderTimelinePins(){
-  const wrap=document.getElementById('tlWrap'),info=document.getElementById('gunPinInfo');if(!wrap)return;
-  wrap.querySelectorAll('.gun-pin,.mark-pin').forEach(n=>n.remove());
-  const dur=getClipDurSec();let plottedGun=0,gunSecList=[];
-  if(dur>0&&importedGunTs.length){
-    importedGunTs.forEach(ts=>{const gSec=getGunSecInClip(ts);if(gSec!==null&&gSec>=0&&gSec<=dur){const pct=(gSec/dur)*100;const pin=document.createElement('div');pin.className='gun-pin';pin.style.left=pct.toFixed(2)+'%';wrap.appendChild(pin);plottedGun++;gunSecList.push(gSec)}});
-  }
-  if(dur>0&&longMarks.length){
-    let lastPct=-999,useAlt=false;
-    longMarks.forEach((sec,i)=>{
-      const pct=Math.max(0,Math.min(100,(sec/dur)*100));
-      if(Math.abs(pct-lastPct)<7)useAlt=!useAlt;else useAlt=false;
-      lastPct=pct;
-      const pin=document.createElement('div');pin.className='mark-pin'+(useAlt?' alt':'');pin.style.left=pct.toFixed(2)+'%';pin.setAttribute('data-idx',String(i+1));wrap.appendChild(pin);
-    });
-  }
-  if(info){
-    if(!importedGunTs.length)info.innerText='尚未導入起跑時間';
-    else if(dur<=0)info.innerText=`已導入 ${importedGunTs.length} 筆起跑時間（錄影完成後標示）`;
-    else info.innerText=`已導入 ${importedGunTs.length} 槍 · 進度條標示 ${plottedGun} 槍${gunSecList.length?` (${gunSecList.map(x=>x.toFixed(2)+'s').join(', ')})`:''}`;
-  }
-}
-async function importGunToTimeline(){
-  tapVib(false);let txt='';try{txt=(await navigator.clipboard.readText()).trim()}catch(e){}
-  const list=[];
-  if(txt&&txt.includes('S2'))decodeAnyCode(txt).filter(x=>x.kind==='guns'&&isValidMs(x.item.ts)).forEach(x=>list.push(+x.item.ts));
-  if(!list.length)getList('guns').filter(x=>isValidMs(x.ts)).slice(0,20).forEach(x=>list.push(+x.ts));
-  if(!list.length)return msg('找不到起跑短碼或本機發令紀錄');
-  importedGunTs=list.sort((a,b)=>a-b);
-  if(longMarks.length){
-    longMarks.forEach((sec,i)=>{
-      const b=getMarkBounds(i,false);
-      if(sec<b.min)longMarks[i]=+b.min.toFixed(3);
-    });
-    renderLongTagChips();
-  }else{renderTimelinePins();updateGunDeltaLive()}
-  msg(`已導入 ${importedGunTs.length} 筆起跑時間`);
-}
-function clearGunPins(){tapVib(false);importedGunTs=[];renderTimelinePins();updateGunDeltaLive();msg('已清除槍點標示')}
-function updateTimelineUI(){
-  const pb=document.getElementById('pb'),fill=document.getElementById('tlFill'),thumb=document.getElementById('tlThumb'),lbl=document.getElementById('tlTimeLbl'),pbtn=document.getElementById('playToggleBtn');if(!pb)return;
-  const dur=getClipDurSec(),cur=Math.max(0,pb.currentTime||0),pct=dur>0?Math.max(0,Math.min(100,(cur/dur)*100)):0;
-  if(fill)fill.style.width=pct+'%';if(thumb)thumb.style.left=pct+'%';
-  if(lbl)lbl.innerText=`${cur.toFixed(2)}s / ${dur.toFixed(2)}s`;
-  if(pbtn)pbtn.innerText=pb.paused?'播放':'暫停';
-  if(cfg.finIntEnabled&&longMarks.length)updateGunDeltaLive(cur);
-}
-function stopPlayLoop(){if(tlRaf){cancelAnimationFrame(tlRaf);tlRaf=null}}
-function startPlayLoop(){stopPlayLoop();const tick=()=>{const pb=document.getElementById('pb');if(!pb||pb.paused||pb.ended){updateTimelineUI();stopPlayLoop();return}updateTimelineUI();tlRaf=requestAnimationFrame(tick)};tlRaf=requestAnimationFrame(tick)}
-function togglePlay(){tapVib(false);const pb=document.getElementById('pb');if(!pb||!pb.src)return;if(pb.paused){pb.play().then(()=>{updateTimelineUI();startPlayLoop()}).catch(()=>{})}else{pb.pause();stopPlayLoop();updateTimelineUI()}}
-function setClampedTime(targetSec,commitToMark){
-  const pb=document.getElementById('pb'),dur=getClipDurSec();if(!pb||dur<=0)return targetSec;
-  const raw=Math.max(0,Math.min(dur,+targetSec||0));
-  if(!cfg.finIntEnabled||!longMarks.length){pb.currentTime=raw;updateTimelineUI();return raw}
-  const b=getMarkBounds(curMarkIdx,false);
-  if(raw<b.min){
-    pb.currentTime=b.min;updateTimelineUI();
-    msg(b.gunFloor>0&&b.min===b.gunFloor?`已達第 ${curMarkIdx+1} 槍下限 ${b.min.toFixed(2)}s`:`已達下限 ${b.min.toFixed(2)}s`);
-    return b.min;
-  }
-  if(raw>b.max){pb.currentTime=b.max;updateTimelineUI();msg(`已達上限 ${b.max.toFixed(2)}s`);return b.max}
-  pb.currentTime=raw;
-  if(commitToMark){longMarks[curMarkIdx]=+raw.toFixed(3);renderLongTagChips()}
-  updateTimelineUI();return raw;
-}
-function seekByClientX(clientX){const pb=document.getElementById('pb'),wrap=document.getElementById('tlWrap'),dur=getClipDurSec();if(!pb||!wrap||dur<=0)return;const rect=wrap.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));pb.pause();stopPlayLoop();setClampedTime(ratio*dur,true)}
-(()=>{const bindTl=()=>{const wrap=document.getElementById('tlWrap');if(!wrap)return;wrap.addEventListener('pointerdown',e=>{scrubDragging=true;wrap.setPointerCapture(e.pointerId);seekByClientX(e.clientX)});wrap.addEventListener('pointermove',e=>{if(scrubDragging)seekByClientX(e.clientX)});const endDrag=e=>{if(!scrubDragging)return;scrubDragging=false;try{wrap.releasePointerCapture(e.pointerId)}catch(_){}};wrap.addEventListener('pointerup',endDrag);wrap.addEventListener('pointercancel',endDrag)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindTl);else bindTl()})();
-function initDefaultLongTags(count,durSec){
-  const n=Math.max(1,+count||3),d=isFinite(durSec)&&durSec>0?durSec:1,stepSec=0.2;
-  const span=(n-1)*stepSec,startSec=Math.max(0,d-0.2-span);
-  longMarks=Array.from({length:n},(_,i)=>+Math.min(d,startSec+i*stepSec).toFixed(3));
-  curMarkIdx=0;renderLongTagChips();
-}
-function renderLongTagChips(){
-  const box=document.getElementById('longTagChips');if(!box)return;if(!longMarks.length)longMarks=[0];if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;
-  box.innerHTML=longMarks.map((sec,i)=>`<div class="mchip ${i===curMarkIdx?'on':''}" onclick="selectLongTag(${i})"><span>第 ${i+1} 標記 · ${sec.toFixed(2)}s</span><span class="mchip-tag">${i===curMarkIdx?'調整中':'選取'}</span></div>`).join('');
-  renderTimelinePins();updateGunDeltaLive(longMarks[curMarkIdx]);
-}
-function selectLongTag(idx){tapVib(false);curMarkIdx=idx;renderLongTagChips();const pb=document.getElementById('pb'),dur=getClipDurSec();if(pb&&dur>0){pb.pause();stopPlayLoop();pb.currentTime=Math.max(0,Math.min(dur,+longMarks[idx]||0));updateTimelineUI()}msg(`切換至第 ${idx+1} 標記`)}
-function addLongTag(){
-  tapVib(false);const pb=document.getElementById('pb'),dur=getClipDurSec(),maxDur=dur>0?dur:99999;
-  const lastSec=longMarks.length?+longMarks[longMarks.length-1]:0;
-  if(lastSec>=maxDur-0.02)return msg(`已達上限 ${maxDur.toFixed(2)}s`);
-  const cur=(pb&&isFinite(pb.currentTime))?pb.currentTime:lastSec+0.2;
-  const nextVal=+Math.min(maxDur,Math.max(lastSec+0.02,cur)).toFixed(3);
-  longMarks.push(nextVal);curMarkIdx=longMarks.length-1;renderLongTagChips();msg(`新增第 ${longMarks.length} 標記`);
-}
-function removeLongTag(){tapVib(false);if(longMarks.length<=1)return msg('至少保留 1 個標記');longMarks.pop();if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;renderLongTagChips();msg(`剩餘 ${longMarks.length} 個標記`)}
-async function commitLongTags(){
-  tapVib(false);const dur=getClipDurSec(),f=getList('fins'),gid='F'+Date.now();
-  longMarks.forEach((sec,i)=>{const ts=String(dur>0&&realDur>0?Math.round(rStart+(sec/dur)*realDur):Math.round(rStart+sec*1000)+(i*5));if(!f.some(x=>String(x.ts)===ts))f.unshift({t:nowStamp(),d:String(safeMeters(cfg.finDist||cfg.dist||'100')),ts,lbl:`第 ${i+1}/${longMarks.length} 組`,gid})});
-  if(f.length>100)f.length=100;setList('fins',f);document.getElementById('finHint').innerHTML=`已存入 <b style="color:#00f5d4">${longMarks.length}</b> 筆衝線標記`;await clearVidClip();msg(`已存入 ${longMarks.length} 筆衝線標記`);
-}
 async function clearVidClip(){
-  stopPlayLoop();const pb=document.getElementById('pb'),pre=document.getElementById('pre');cks=[];realDur=0;ff=0;longMarks=[];curMarkIdx=0;
-  pb.pause();pb.style.display='none';if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}pb.removeAttribute('src');pb.load();
-  document.getElementById('scrub').style.display='none';pre.style.display='block';try{await pre.play()}catch(e){}updateTimelineUI();renderTimelinePins();updateIntUI();
+  const pb=document.getElementById('pb'),pre=document.getElementById('pre');
+  cks=[];realDur=0;ff=0;
+  pb.pause();pb.style.display='none';
+  if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}
+  pb.removeAttribute('src');pb.load();
+  document.getElementById('scrub').style.display='none';
+  pre.style.display='block';try{await pre.play()}catch(e){}
+  updateIntUI();
+}
+function updateMarkUI(){
+  const total=Math.max(2,+cfg.sets||3),done=markedTs.length,mb=document.getElementById('markBtn'),ub=document.getElementById('undoMarkBtn');
+  ub.disabled=done===0;
+  if(done<total){mb.innerText=`標記第 ${done+1} 次衝線 (${done+1}/${total})`;mb.onclick=markNextFinish}
+  else{mb.innerText=`全部 ${total} 趟標記完成（前往配對）`;mb.onclick=()=>nav('p4',document.querySelectorAll('.nitem')[1])}
+}
+function markNextFinish(){
+  tapVib(false);
+  const pb=document.getElementById('pb'),total=Math.max(2,+cfg.sets||3);pb.pause();
+  const ts=String(calcVidTs(pb));markedTs.push(ts);
+  const f=getList('fins');f.unshift({t:nowStamp(),d:cfg.finDist||cfg.dist||'100',ts,lbl:`第 ${markedTs.length}/${total} 組`,gid:curGid});if(f.length>100)f.pop();setList('fins',f);
+  document.getElementById('finHint').innerHTML=`已標記第 ${markedTs.length} 趟：<b style="color:#00f5d4;font-family:monospace">${fmtTimeMs(ts)}</b>`;
+  updateMarkUI();msg(`已標記並暫存第 ${markedTs.length} 次衝線`);
+}
+function undoMarkFinish(){
+  tapVib(false);
+  if(!markedTs.length)return;const last=markedTs.pop();
+  const f=getList('fins'),idx=f.findIndex(x=>String(x.ts)===String(last));
+  if(idx>=0){f.splice(idx,1);setList('fins',f)}
+  document.getElementById('finHint').innerText=markedTs.length?`目前保留 ${markedTs.length} 趟標記`:'標記完成後自動存入「起終暫存」配對結算';
+  updateMarkUI();msg('已刪除前一個標記');
 }
 async function rec(){
-  tapVib(false);await initCam();if(!camStream)return;const b=document.getElementById('rbtn'),pre=document.getElementById('pre'),pb=document.getElementById('pb'),rtag=document.getElementById('recTag');
+  tapVib(false);await initCam();if(!camStream)return;
+  const b=document.getElementById('rbtn'),pre=document.getElementById('pre'),pb=document.getElementById('pb'),rtag=document.getElementById('recTag');
   if(!mr||mr.state==='inactive'){
-    clearInterval(recTick);await clearVidClip();const isInt=!!cfg.finIntEnabled,total=isInt?Math.max(2,+cfg.finSets||3):1;
-    mr=new MediaRecorder(camStream);mr.ondataavailable=e=>{if(e.data.size>0)cks.push(e.data)};
+    clearInterval(recTick);markedTs=[];curGid=cfg.intEnabled?('F'+Date.now()):'';
+    await clearVidClip();
+    const isInt=!!cfg.intEnabled,total=isInt?Math.max(2,+cfg.sets||3):1;
+    mr=new MediaRecorder(camStream);
+    mr.ondataavailable=e=>{if(e.data.size>0)cks.push(e.data)};
     mr.onstart=()=>{rStart=now();if('requestVideoFrameCallback'in pre)pre.requestVideoFrameCallback(()=>{if(!ff){rStart=now();ff=1}})};
-    mr.onstop=()=>{realDur=now()-rStart;clearInterval(recTick);rtag.style.display='none';pre.style.display='none';pb.style.display='block';blobUrl=URL.createObjectURL(new Blob(cks,{type:'video/mp4'}));pb.src=blobUrl;pb.onloadedmetadata=()=>{if(isInt)initDefaultLongTags(total,getClipDurSec());renderTimelinePins();updateTimelineUI()};pb.onended=()=>{stopPlayLoop();updateTimelineUI()};document.getElementById('scrub').style.display='block';document.getElementById('singleAct').style.display=isInt?'none':'block';document.getElementById('intAct').style.display=isInt?'block':'none';if(isInt){initDefaultLongTags(total,realDur/1000);b.innerText='重新錄影';b.className='btn mint'}else{b.innerText='放棄影片重新錄影';b.className='btn'}updateTimelineUI();renderTimelinePins()};
+    mr.onstop=()=>{
+      realDur=now()-rStart;clearInterval(recTick);rtag.style.display='none';pre.style.display='none';pb.style.display='block';
+      blobUrl=URL.createObjectURL(new Blob(cks,{type:'video/mp4'}));pb.src=blobUrl;
+      document.getElementById('scrub').style.display='block';
+      document.getElementById('singleAct').style.display=isInt?'none':'block';
+      document.getElementById('intAct').style.display=isInt?'block':'none';
+      if(isInt){updateMarkUI();b.innerText='重新錄影';b.className='btn mint'}
+      else{b.innerText='放棄影片重新錄影';b.className='btn'}
+    };
     mr.start();
-    if(isInt){let el=0;b.innerText=`結束長錄影 (共 ${total} 組)`;b.className='btn danger';rtag.style.display='block';rtag.innerText='● 連續長錄影 00:00';recTick=setInterval(()=>{el++;const mm=String(Math.floor(el/60)).padStart(2,'0'),ss=String(el%60).padStart(2,'0');rtag.innerText=`● 連續長錄影 ${mm}:${ss}`},1000)}
-    else{b.innerText='停止錄影並判定';b.className='btn'}
+    if(isInt){
+      let el=0;b.innerText=`結束間歇長錄影 (共 ${total} 組)`;b.className='btn danger';
+      rtag.style.display='block';rtag.innerText='● 連續長錄影 00:00';
+      recTick=setInterval(()=>{el++;const mm=String(Math.floor(el/60)).padStart(2,'0'),ss=String(el%60).padStart(2,'0');rtag.innerText=`● 連續長錄影 ${mm}:${ss}`},1000);
+    }else{b.innerText='停止錄影並判定';b.className='btn'}
   }else{clearInterval(recTick);mr.stop()}
 }
-function step(d){const pb=document.getElementById('pb');pb.pause();stopPlayLoop();setClampedTime(Math.max(0,(pb.currentTime||0)+d/fps),true)}
-async function stashFinish(){tapVib(false);const pb=document.getElementById('pb'),ts=String(calcVidTs(pb));const f=getList('fins');if(!f.some(x=>String(x.ts)===ts)){f.unshift({t:nowStamp(),d:String(safeMeters(cfg.finDist||cfg.dist||'100')),ts,lbl:'單次',gid:''});if(f.length>100)f.pop();setList('fins',f)}document.getElementById('finHint').innerHTML=`已暫存壓線：<b style="color:#00f5d4;font-family:monospace">${fmtTimeMs(ts)}</b>（前往起終暫存配對）`;await clearVidClip();msg('已暫存壓線並清除影片')}
+function step(d){const pb=document.getElementById('pb');pb.pause();pb.currentTime=Math.max(0,pb.currentTime+d/fps)}
+async function stashFinish(){
+  tapVib(false);
+  const pb=document.getElementById('pb'),ts=String(calcVidTs(pb));
+  const f=getList('fins');f.unshift({t:nowStamp(),d:cfg.finDist||cfg.dist||'100',ts,lbl:'單次',gid:''});if(f.length>100)f.pop();setList('fins',f);
+  document.getElementById('finHint').innerHTML=`已暫存壓線：<b style="color:#00f5d4;font-family:monospace">${fmtTimeMs(ts)}</b>（前往起終暫存配對）`;
+  await clearVidClip();msg('已暫存壓線並清除影片');
+}
 function subTab(k){exitSel();rawCur=k;document.getElementById('st1').className='tab'+(k==='guns'?' on':'');document.getElementById('st2').className='tab'+(k==='fins'?' on':'');renderRaw()}
-function getWindowForMeters(m){if(m<=60)return [0.5,35];if(m<=200)return [1.5,90];if(m<=400)return [10,240];return [30,7200]}
-function buildMatches(g,f,allowMismatch){
-  const usedFin=new Set(),out=[];let minFinIdx=0;
-  g.forEach(s=>{const st=+s.ts,gm=safeMeters(s.d);let bestIdx=-1,bestDt=Infinity,bestFm=gm;for(let idx=minFinIdx;idx<f.length;idx++){if(usedFin.has(idx))continue;const fm=safeMeters(f[idx].d);if(!allowMismatch&&gm!==fm)continue;const win=getWindowForMeters(allowMismatch?Math.min(gm,fm):gm),maxWin=allowMismatch?Math.max(getWindowForMeters(gm)[1],getWindowForMeters(fm)[1]):win[1],dt=(+f[idx].ts-st)/1000;if(dt<win[0])continue;if(dt>maxWin){if(!allowMismatch)break;continue}if(dt<bestDt){bestDt=dt;bestIdx=idx;bestFm=fm;break}}if(bestIdx>=0){usedFin.add(bestIdx);while(minFinIdx<f.length&&usedFin.has(minFinIdx))minFinIdx++;const dtVal=Math.max(0.01,+bestDt.toFixed(2));out.push({t:f[bestIdx].t||s.t,d:gm+'m',m:gm,gm,fm:bestFm,mismatch:gm!==bestFm,s:dtVal,st:s.ts,ft:f[bestIdx].ts,gid:s.gid||f[bestIdx].gid||'',on:true})}});
-  return out;
-}
-function openMatch(targetGid,force){
-  tapVib(false);let g=getList('guns').filter(x=>isValidMs(x.ts)).slice().sort((a,b)=>+a.ts-+b.ts),f=getList('fins').filter(x=>isValidMs(x.ts)).slice().sort((a,b)=>+a.ts-+b.ts);
-  if(targetGid){if(rawCur==='guns')g=g.filter(x=>x.gid===targetGid);else f=f.filter(x=>x.gid===targetGid)}
+function openMatch(targetGid){
+  tapVib(false);
+  let g=getList('guns').slice().sort((a,b)=>+a.ts-+b.ts),f=getList('fins').slice().sort((a,b)=>+a.ts-+b.ts);
+  if(targetGid){
+    if(rawCur==='guns')g=g.filter(x=>x.gid===targetGid);
+    else f=f.filter(x=>x.gid===targetGid);
+  }
   if(!g.length||!f.length)return msg('需同時具備起點發令與終點衝線紀錄');
-  const found=buildMatches(g,f,!!force);
-  if(!found.length){if(!force){const cross=buildMatches(g,f,true);if(cross.length){pendingMatchGid=targetGid||'';document.getElementById('mismatchModal').classList.add('open');return}}return msg('找不到符合時間視窗的配對紀錄')}
-  matches=found;document.getElementById('matchTitle').innerText=force?`跨距離配對預覽 (${matches.length} 筆 · 請選距離)`:(targetGid?`群組同距離配對預覽 (${matches.length} 筆)`:`同距離配對結算預覽 (${matches.length} 筆)`);document.getElementById('matchCard').style.display='block';renderMatchList();
+  const used=new Set();matches=[];
+  g.forEach(s=>{const st=+s.ts;let best=-1,diff=Infinity;f.forEach((fin,idx)=>{if(used.has(idx))return;const dt=(+fin.ts-st)/1000;if(dt>0.5&&dt<180&&dt<diff){diff=dt;best=idx}});if(best>=0){used.add(best);const gm=parseInt(s.d)||100,fm=parseInt(f[best].d)||gm,mismatch=gm!==fm;matches.push({t:f[best].t||s.t,d:gm+'m',m:gm,mismatch,s:+diff.toFixed(2),st:s.ts,ft:f[best].ts,on:true})}});
+  if(!matches.length)return msg('找不到時間差在 0.5～180 秒內的配對紀錄');
+  document.getElementById('matchTitle').innerText=targetGid?`群組配對結算預覽 (${matches.length} 筆)`:'智能配對結算預覽';
+  document.getElementById('matchCard').style.display='block';renderMatchList();
 }
-function closeMismatchModal(){document.getElementById('mismatchModal').classList.remove('open')}
-function forceMismatchMatch(){closeMismatchModal();openMatch(pendingMatchGid,true)}
-function setMatchDist(i,mVal){const m=safeMeters(mVal);matches[i].m=m;matches[i].d=m+'m';renderMatchList()}
 function closeMatch(){document.getElementById('matchCard').style.display='none'}
 function toggleMatch(i){matches[i].on=!matches[i].on;renderMatchList()}
 function toggleAllMatch(){const allOn=matches.every(x=>x.on);matches.forEach(x=>x.on=!allOn);renderMatchList()}
 function renderMatchList(){
-  const cnt=matches.filter(x=>x.on).length,allOn=cnt===matches.length&&matches.length>0;document.getElementById('matchAllBtn').innerText=allOn?'取消全選':'全選';const cb=document.getElementById('commitMatchBtn');cb.innerText=`寫入所選成績 (${cnt})`;cb.disabled=!cnt;
-  document.getElementById('matchList').innerHTML=matches.map((x,i)=>{const picker=x.mismatch?`<div class="dpick" onclick="event.stopPropagation()"><span class="dpill ${x.m===x.gm?'on':''}" onclick="setMatchDist(${i},${x.gm})">起點 ${x.gm}m</span><span class="dpill ${x.m===x.fm?'on':''}" onclick="setMatchDist(${i},${x.fm})">終點 ${x.fm}m</span></div>`:'';return `<div class="row" onclick="toggleMatch(${i})" style="cursor:pointer;opacity:${x.on?1:.45}"><div style="display:flex;align-items:center;gap:10px"><div class="chk ${x.on?'on':''}">${x.on?'✓':''}</div><div><b>#${i+1} ${x.d}</b> <span style="color:#8b95a5;font-size:12px">${fmtTimeMs(x.st)} → ${fmtTimeMs(x.ft)}</span>${picker}<div style="color:#8b95a5;font-size:12px;font-family:monospace;margin-top:2px">每100m ${fmtSplit(x.s,x.m)} · ${fmtPace(x.s,x.m)}</div></div></div><b style="color:#00f5d4;font-size:20px;font-family:monospace">${x.s.toFixed(2)}s</b></div>`}).join('');
+  const cnt=matches.filter(x=>x.on).length,allOn=cnt===matches.length&&matches.length>0;
+  document.getElementById('matchAllBtn').innerText=allOn?'取消全選':'全選';
+  const cb=document.getElementById('commitMatchBtn');cb.innerText=`寫入所選成績 (${cnt})`;cb.disabled=!cnt;
+  document.getElementById('matchList').innerHTML=matches.map((x,i)=>`<div class="row" onclick="toggleMatch(${i})" style="cursor:pointer;opacity:${x.on?1:.45}"><div style="display:flex;align-items:center;gap:10px"><div class="chk ${x.on?'on':''}">${x.on?'✓':''}</div><div><b>#${i+1} ${x.d}</b>${x.mismatch?' <span style="color:#fbbf24;font-size:11px">(起終距離不同)</span>':''} <span style="color:#8b95a5;font-size:12px">${fmtTimeMs(x.st)} → ${fmtTimeMs(x.ft)}</span><div style="color:#8b95a5;font-size:12px;font-family:monospace;margin-top:2px">每100m ${fmtSplit(x.s,x.m)} · ${fmtPace(x.s,x.m)}</div></div></div><b style="color:#00f5d4;font-size:20px;font-family:monospace">${fmtResultTime(x.s,x.m)}</b></div>`).join('');
 }
 function commitMatch(){
-  tapVib(false);const picked=matches.filter(x=>x.on);if(!picked.length)return;
-  const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}|${x.st||''}|${x.ft||''}`));const usedSt=new Set(picked.map(x=>String(x.st))),usedFt=new Set(picked.map(x=>String(x.ft)));
-  const batchGid=picked.length>=2?('L'+Date.now()):'';let addedCnt=0;
-  picked.slice().reverse().forEach(x=>{const key=`${x.t}|${x.d}|${Number(x.s).toFixed(2)}|${x.st||''}|${x.ft||''}`;if(!seen.has(key)){seen.add(key);l.unshift({t:x.t,d:x.d,s:+Number(x.s).toFixed(2),sp:fmtSplit(x.s,x.m),p:fmtPace(x.s,x.m),st:x.st,ft:x.ft,gid:batchGid});addedCnt++}});
-  setList('logs',l);setList('guns',getList('guns').filter(x=>!usedSt.has(String(x.ts))));setList('fins',getList('fins').filter(x=>!usedFt.has(String(x.ts))));
-  closeMatch();renderRaw();if(selScope==='logs')render();msg(addedCnt?`已寫入 ${addedCnt} 筆成績並清除已配對暫存`:'所選成績已存在，未重複寫入');
+  tapVib(false);
+  const picked=matches.filter(x=>x.on);if(!picked.length)return;
+  const l=getList('logs'),usedSt=new Set(picked.map(x=>String(x.st))),usedFt=new Set(picked.map(x=>String(x.ft)));
+  const pbMap={};l.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});
+  let bestNewPb=null;
+  picked.slice().reverse().forEach(x=>{
+    const prevBest=pbMap[x.d];
+    if(prevBest===undefined||x.s<prevBest){
+      pbMap[x.d]=x.s;
+      if(!bestNewPb||x.s<bestNewPb.s)bestNewPb={s:x.s,d:x.d};
+    }
+    l.unshift({t:x.t,d:x.d,s:x.s,sp:fmtSplit(x.s,x.m),p:fmtPace(x.s,x.m)});
+  });
+  setList('logs',l);
+  setList('guns',getList('guns').filter(x=>!usedSt.has(String(x.ts))));
+  setList('fins',getList('fins').filter(x=>!usedFt.has(String(x.ts))));
+  const n=picked.length;closeMatch();renderRaw();msg(`已寫入 ${n} 筆成績並清除已配對暫存`);
+  if(bestNewPb&&cfg.pbAnimEnabled){
+    setTimeout(()=>showPbMedalAnimation(bestNewPb.s,bestNewPb.d),220);
+  }
 }
-function getList(sc){try{const arr=JSON.parse(localStorage.getItem(sc==='guns'?'sp_guns':sc==='fins'?'sp_fins':'sp_logs')||'[]');return Array.isArray(arr)?arr:[]}catch(e){return []}}
+function getList(sc){return JSON.parse(localStorage.getItem(sc==='guns'?'sp_guns':sc==='fins'?'sp_fins':'sp_logs')||'[]')}
 function setList(sc,arr){localStorage.setItem(sc==='guns'?'sp_guns':sc==='fins'?'sp_fins':'sp_logs',JSON.stringify(arr))}
 function enterSel(sc){selScope=sc;selSet.clear();refreshScope(sc)}
 function exitSel(){const prev=selScope;selScope='';selSet.clear();const mb=document.getElementById('mbar');if(mb)mb.style.display='none';if(prev)refreshScope(prev)}
 function refreshScope(sc){if(sc==='logs')render();else renderRaw()}
 function toggleSel(sc,idxs){const allIn=idxs.every(i=>selSet.has(i));idxs.forEach(i=>{if(allIn)selSet.delete(i);else selSet.add(i)});refreshScope(sc)}
 function toggleAll(sc){const l=getList(sc);if(selSet.size===l.length)selSet.clear();else l.forEach((_,i)=>selSet.add(i));refreshScope(sc)}
-function updateMbar(){const mb=document.getElementById('mbar');if(!selScope){mb.style.display='none';return}mb.style.display='grid';const n=selSet.size,isLogs=selScope==='logs';document.getElementById('mExp').innerText=`複製代碼 (${n})`;document.getElementById('mExp').disabled=!n;document.getElementById('mExpDel').innerText=isLogs?`純文字戰報 (${n})`:`複製並刪除 (${n})`;document.getElementById('mExpDel').disabled=!n;document.getElementById('mDel').innerText=`刪除 (${n})`;document.getElementById('mDel').disabled=!n}
-async function exportAllData(){tapVib(false);const parts=[];const g=getList('guns');if(g.length){const cg=encodeSyncCode('guns',g);if(cg)parts.push(cg)}const f=getList('fins');if(f.length){const cf=encodeSyncCode('fins',f);if(cf)parts.push(cf)}const l=getList('logs');if(l.length){const cl=encodeLogsCode(l);if(cl&&cl.length>3)parts.push(cl)}const bundle=parts.join(' ');if(!bundle)return msg('目前沒有可匯出的紀錄');try{await navigator.clipboard.writeText(bundle)}catch(e){}msg(`已全部匯出並複製 (${g.length+f.length+l.length} 筆)`)}
+function updateMbar(){
+  const mb=document.getElementById('mbar');if(!selScope){mb.style.display='none';return}
+  mb.style.display='grid';const n=selSet.size,isLogs=selScope==='logs';
+  document.getElementById('mExp').innerText=`複製代碼 (${n})`;document.getElementById('mExp').disabled=!n;
+  document.getElementById('mExpDel').innerText=isLogs?`純文字戰報 (${n})`:`複製並刪除 (${n})`;document.getElementById('mExpDel').disabled=!n;
+  document.getElementById('mDel').innerText=`刪除 (${n})`;document.getElementById('mDel').disabled=!n;
+}
 async function exportSel(altMode){
-  tapVib(false);const sc=selScope,l=getList(sc),idxs=[...selSet].sort((a,b)=>a-b);if(!idxs.length)return;const picked=idxs.map(i=>l[i]).filter(Boolean);
-  if(sc==='logs'){if(altMode){const rep=formatPlainReport(picked);try{await navigator.clipboard.writeText(rep)}catch(e){}msg(`已複製 ${picked.length} 筆純文字成績單`)}else{const code=encodeLogsCode(picked);try{await navigator.clipboard.writeText(code)}catch(e){}msg(`已複製備份代碼 (${code.length}字元)`)}}
-  else{const code=encodeSyncCode(sc,picked);try{await navigator.clipboard.writeText(code)}catch(e){}if(altMode){setList(sc,l.filter((_,i)=>!selSet.has(i)));msg(`已複製短碼並刪除 ${picked.length} 筆`);exitSel()}else{msg(`已複製短碼 (${code.length}字元)`)}}
+  tapVib(false);
+  const sc=selScope,l=getList(sc),idxs=[...selSet].sort((a,b)=>a-b);if(!idxs.length)return;
+  const picked=idxs.map(i=>l[i]);
+  if(sc==='logs'){
+    if(altMode){
+      const rep=formatPlainReport(picked);
+      try{await navigator.clipboard.writeText(rep)}catch(e){}
+      msg(`已複製 ${idxs.length} 筆純文字成績單`);
+    }else{
+      const code=encodeLogsCode(picked);
+      try{await navigator.clipboard.writeText(code)}catch(e){}
+      msg(`已複製備份代碼 (${code.length}字元)`);
+    }
+  }else{
+    const code=encodeSyncCode(sc,picked);
+    try{await navigator.clipboard.writeText(code)}catch(e){}
+    if(altMode){setList(sc,l.filter((_,i)=>!selSet.has(i)));msg(`已複製短碼並刪除 ${idxs.length} 筆`);exitSel()}
+    else{msg(`已複製短碼 (${code.length}字元)`)}
+  }
 }
 function askDelSel(){if(!selSet.size)return;document.getElementById('delDesc').innerText=`確定要刪除所選的 ${selSet.size} 筆紀錄？此動作無法復原。`;document.getElementById('delModal').classList.add('open')}
 function closeDelModal(){document.getElementById('delModal').classList.remove('open')}
 function confirmDelSel(){tapVib(false);const sc=selScope,l=getList(sc),cnt=selSet.size;closeDelModal();setList(sc,l.filter((_,i)=>!selSet.has(i)));msg(`已刪除 ${cnt} 筆`);exitSel()}
-function askPurgeAll(){tapVib(true);clearInterval(purgeTimer);const btn=document.getElementById('purgeOkBtn');let left=3;btn.disabled=true;btn.innerText=`請等待 ${left} 秒...`;document.getElementById('purgeModal').classList.add('open');purgeTimer=setInterval(()=>{left--;if(left>0){btn.innerText=`請等待 ${left} 秒...`}else{clearInterval(purgeTimer);btn.disabled=false;btn.innerText='確認刪除並恢復預設'}},1000)}
+function askPurgeAll(){
+  tapVib(true);
+  clearInterval(purgeTimer);
+  const btn=document.getElementById('purgeOkBtn');let left=3;
+  btn.disabled=true;btn.innerText=`請等待 ${left} 秒...`;
+  document.getElementById('purgeModal').classList.add('open');
+  purgeTimer=setInterval(()=>{
+    left--;
+    if(left>0){btn.innerText=`請等待 ${left} 秒...`}
+    else{clearInterval(purgeTimer);btn.disabled=false;btn.innerText='確認刪除全部'}
+  },1000);
+}
 function closePurgeModal(){clearInterval(purgeTimer);document.getElementById('purgeModal').classList.remove('open')}
 function confirmPurgeAll(){
-  tapVib(false);closePurgeModal();
-  localStorage.removeItem('sp_guns');localStorage.removeItem('sp_fins');localStorage.removeItem('sp_logs');localStorage.removeItem('sp_cfg');
-  cfg=Object.assign({},DEF_CFG);importedGunTs=[];longMarks=[];curMarkIdx=0;
+  tapVib(false);
+  closePurgeModal();
+  localStorage.removeItem('sp_guns');localStorage.removeItem('sp_fins');localStorage.removeItem('sp_logs');
   latestCode='';document.getElementById('codeOut').innerText='------------';document.getElementById('codeInfo').innerText='尚未發令';document.getElementById('copyCodeBtn').disabled=true;
-  closeMatch();exitSel();renderDrops();renderSettings();msg('已刪除全部資料並恢復預設設定');
+  closeMatch();exitSel();msg('已清空全部紀錄');
 }
 function applyDecodedItems(parsed){
-  if(!parsed.length)return {added:0,firstKind:''};let added=0;
-  ['guns','fins'].forEach(k=>{const sub=parsed.filter(x=>x.kind===k).map(x=>x.item);if(!sub.length)return;const l=getList(k),seen=new Set(l.map(x=>String(x.ts))),fresh=[];sub.forEach(it=>{if(isValidMs(it.ts)&&!seen.has(it.ts)){seen.add(it.ts);fresh.push(it);added++}});if(fresh.length)setList(k,fresh.concat(l))});
+  if(!parsed.length)return {added:0,firstKind:''};
+  let added=0;
+  ['guns','fins'].forEach(k=>{
+    const sub=parsed.filter(x=>x.kind===k).map(x=>x.item);if(!sub.length)return;
+    const l=getList(k),seen=new Set(l.map(x=>String(x.ts))),fresh=[];
+    sub.forEach(it=>{if(!seen.has(it.ts)){seen.add(it.ts);fresh.push(it);added++}});
+    if(fresh.length)setList(k,fresh.concat(l));
+  });
   const subLogs=parsed.filter(x=>x.kind==='logs').map(x=>x.item);
-  if(subLogs.length){const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}`)),fresh=[];subLogs.forEach(it=>{const key=`${it.t}|${x.d}|${Number(x.s).toFixed(2)}`;if(Number(it.s)>0&&!seen.has(key)){seen.add(key);fresh.push(it);added++}});if(fresh.length)setList('logs',fresh.concat(l))}
+  if(subLogs.length){
+    const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}`)),fresh=[];
+    subLogs.forEach(it=>{const key=`${it.t}|${it.d}|${Number(it.s).toFixed(2)}`;if(!seen.has(key)){seen.add(key);fresh.push(it);added++}});
+    if(fresh.length)setList('logs',fresh.concat(l));
+  }
   return {added,firstKind:parsed[0].kind};
 }
-function finishImportRoute(res){if(res.firstKind==='logs'){nav('p2',document.querySelectorAll('.nitem')[2]);msg(res.added?`已還原 ${res.added} 筆歷史成績`:'備份碼內成績皆已存在')}else{nav('p4',document.querySelectorAll('.nitem')[1]);if(res.firstKind!==rawCur)subTab(res.firstKind);else renderRaw();msg(res.added?`已還原 ${res.added} 筆同步數據`:'短碼內數據皆已存在')}}
-async function pasteCodeDirect(){tapVib(false);let txt='';try{txt=(await navigator.clipboard.readText()).trim()}catch(e){}if(txt&&(txt.includes('S2')||txt.includes('SprintFAT Pro'))){const parsed=decodeAnyCode(txt);if(parsed.length)return finishImportRoute(applyDecodedItems(parsed))}document.getElementById('codeBox').value=txt||'';document.getElementById('codeModal').classList.add('open')}
+function finishImportRoute(res){
+  if(res.firstKind==='logs'){
+    nav('p2',document.querySelectorAll('.nitem')[2]);
+    msg(res.added?`已還原 ${res.added} 筆歷史成績`:'備份碼內成績皆已存在');
+  }else{
+    nav('p4',document.querySelectorAll('.nitem')[1]);
+    if(res.firstKind!==rawCur)subTab(res.firstKind);else renderRaw();
+    msg(res.added?`已還原 ${res.added} 筆同步數據`:'短碼內數據皆已存在');
+  }
+}
+async function pasteCodeDirect(){
+  tapVib(false);
+  let txt='';try{txt=(await navigator.clipboard.readText()).trim()}catch(e){}
+  if(txt&&txt.includes('S2')){
+    const parsed=decodeAnyCode(txt);
+    if(parsed.length)return finishImportRoute(applyDecodedItems(parsed));
+  }
+  document.getElementById('codeBox').value=txt||'';
+  document.getElementById('codeModal').classList.add('open');
+}
 function closeCodeModal(){document.getElementById('codeModal').classList.remove('open')}
-function submitCodeModal(){tapVib(false);const txt=document.getElementById('codeBox').value.trim(),parsed=decodeAnyCode(txt);if(!parsed.length)return msg('代碼或成績單格式無效');closeCodeModal();finishImportRoute(applyDecodedItems(parsed))}
-function groupItems(l){const res=[],map={};l.forEach((x,i)=>{if(x.gid){if(!map[x.gid]){map[x.gid]={gid:x.gid,items:[],idxs:[]};res.push(map[x.gid])}map[x.gid].items.push(x);map[x.gid].idxs.push(i)}else res.push({gid:'',items:[x],idxs:[i]})});return res.map(b=>(b.gid&&b.items.length>=2)?b:{gid:'',items:[b.items[0]],idxs:[b.idxs[0]]})}
+function submitCodeModal(){
+  tapVib(false);
+  const txt=document.getElementById('codeBox').value.trim(),parsed=decodeAnyCode(txt);
+  if(!parsed.length)return msg('代碼格式無效，請確認以 S2 開頭');
+  closeCodeModal();finishImportRoute(applyDecodedItems(parsed));
+}
+function groupItems(l){
+  const res=[],map={};
+  l.forEach((x,i)=>{
+    if(x.gid){if(!map[x.gid]){map[x.gid]={gid:x.gid,items:[],idxs:[]};res.push(map[x.gid])}map[x.gid].items.push(x);map[x.gid].idxs.push(i)}
+    else res.push({gid:'',items:[x],idxs:[i]})
+  });
+  return res.map(b=>(b.gid&&b.items.length>=2)?b:{gid:'',items:[b.items[0]],idxs:[b.idxs[0]]});
+}
 function copyItemShort(sc,idx){const l=getList(sc);if(l[idx])copyShort(encodeSyncCode(sc,[l[idx]]))}
 function copyGrpShort(sc,gid){const sub=getList(sc).filter(x=>x.gid===gid);if(sub.length)copyShort(encodeSyncCode(sc,sub))}
 function renderRaw(){
-  const sc=rawCur,l=getList(sc),isSel=selScope===sc;document.getElementById('rawTitle').innerText=sc==='guns'?'起點發令紀錄':'終點衝線紀錄';
+  const sc=rawCur,l=getList(sc),isSel=selScope===sc;
+  document.getElementById('rawTitle').innerText=sc==='guns'?'起點發令紀錄':'終點衝線紀錄';
   document.getElementById('rawTools').innerHTML=isSel?`<button onclick="toggleAll('${sc}')" class="sbtn">${selSet.size===l.length&&l.length?'取消全選':'全選'}</button><button onclick="exitSel()" class="sbtn mint">完成</button>`:`<button onclick="pasteCodeDirect()" class="sbtn">貼上代碼</button><button onclick="enterSel('${sc}')" class="sbtn mint" ${l.length?'':'disabled'}>選擇</button>`;
-  updateMbar();if(!l.length){document.getElementById('rawList').innerHTML=`<div style="text-align:center;color:#8b95a5;padding:16px">尚無${sc==='guns'?'發令':'衝線'}紀錄</div>`;return}
+  updateMbar();
+  if(!l.length){document.getElementById('rawList').innerHTML=`<div style="text-align:center;color:#8b95a5;padding:16px">尚無${sc==='guns'?'發令':'衝線'}紀錄</div>`;return}
   const blocks=groupItems(l);
   document.getElementById('rawList').innerHTML=blocks.map(b=>{
-    if(b.gid&&b.items.length>=2){const allOn=b.idxs.every(i=>selSet.has(i)),chk=isSel?`<div class="chk ${allOn?'on':''}">${allOn?'✓':''}</div>`:'',sorted=b.items.slice().sort((a,c)=>+a.ts-+c.ts),first=sorted[0];const hdAct=isSel?`<span style="color:#8b95a5;font-size:12px;white-space:nowrap">${first.t}</span>`:`<div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn" onclick="event.stopPropagation();copyGrpShort('${sc}','${b.gid}')">複製短碼</button><button class="sbtn mint" onclick="event.stopPropagation();openMatch('${b.gid}')">配對結算</button></div>`;const subs=sorted.map((x,k)=>`<div class="grp-sub"><div><span style="color:#00f5d4;font-size:12px;font-weight:700">#${k+1}</span> <span style="color:#f1f5f9;font-size:14px;font-family:monospace;font-weight:700">${fmtTimeMs(x.ts)}</span></div><span style="color:#8b95a5;font-size:11px;font-family:monospace">${encodeSyncCode(sc,[x])}</span></div>`).join('');return `<div class="grp-box" ${isSel?`onclick="toggleSel('${sc}',[${b.idxs.join(',')}])"`:''}><div class="grp-hd"><div style="display:flex;align-items:center;gap:6px;min-width:0">${chk}<span class="tag">間歇 ${sorted.length} 組</span><b style="white-space:nowrap">${first.d}m</b> <span style="color:#8b95a5;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${first.t}</span></div>${hdAct}</div>${subs}</div>`}
-    else{const x=b.items[0],i=b.idxs[0],chk=isSel?`<div class="chk ${selSet.has(i)?'on':''}">${selSet.has(i)?'✓':''}</div>`:'';const act=isSel?'':`<button class="sbtn mint" onclick="event.stopPropagation();copyItemShort('${sc}',${i})">複製短碼</button>`;return `<div class="row" ${isSel?`onclick="toggleSel('${sc}',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><span class="tag">${sc==='guns'?(x.lbl||'單次'):('#'+(l.length-i))}</span> <b>${x.d}m</b> <span style="color:#8b95a5;font-size:12px">${x.t}</span><div style="color:#00f5d4;font-size:15px;font-family:monospace;font-weight:700;margin-top:3px">${fmtTimeMs(x.ts)}</div></div></div>${act}</div>`}
+    if(b.gid&&b.items.length>=2){
+      const allOn=b.idxs.every(i=>selSet.has(i)),chk=isSel?`<div class="chk ${allOn?'on':''}">${allOn?'✓':''}</div>`:'',sorted=b.items.slice().sort((a,c)=>+a.ts-+c.ts),first=sorted[0];
+      const hdAct=isSel?`<span style="color:#8b95a5;font-size:12px;white-space:nowrap">${first.t}</span>`:`<div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn" onclick="event.stopPropagation();copyGrpShort('${sc}','${b.gid}')">複製短碼</button><button class="sbtn mint" onclick="event.stopPropagation();openMatch('${b.gid}')">配對結算</button></div>`;
+      const subs=sorted.map((x,k)=>`<div class="grp-sub"><div><span style="color:#00f5d4;font-size:12px;font-weight:700">#${k+1}</span> <span style="color:#f1f5f9;font-size:14px;font-family:monospace;font-weight:700">${fmtTimeMs(x.ts)}</span></div><span style="color:#8b95a5;font-size:11px;font-family:monospace">${encodeSyncCode(sc,[x])}</span></div>`).join('');
+      return `<div class="grp-box" ${isSel?`onclick="toggleSel('${sc}',[${b.idxs.join(',')}])"`:''}><div class="grp-hd"><div style="display:flex;align-items:center;gap:6px;min-width:0">${chk}<span class="tag">間歇 ${sorted.length} 組</span><b style="white-space:nowrap">${first.d}m</b> <span style="color:#8b95a5;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${first.t}</span></div>${hdAct}</div>${subs}</div>`;
+    }else{
+      const x=b.items[0],i=b.idxs[0],chk=isSel?`<div class="chk ${selSet.has(i)?'on':''}">${selSet.has(i)?'✓':''}</div>`:'';
+      const act=isSel?'':`<button class="sbtn mint" onclick="event.stopPropagation();copyItemShort('${sc}',${i})">複製短碼</button>`;
+      return `<div class="row" ${isSel?`onclick="toggleSel('${sc}',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><span class="tag">${sc==='guns'?(x.lbl||'單次'):('#'+(l.length-i))}</span> <b>${x.d}m</b> <span style="color:#8b95a5;font-size:12px">${x.t}</span><div style="color:#00f5d4;font-size:15px;font-family:monospace;font-weight:700;margin-top:3px">${fmtTimeMs(x.ts)}</div></div></div>${act}</div>`;
+    }
   }).join('');
 }
 function render(){
-  const l=getList('logs'),pbMap={},isSel=selScope==='logs';l.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});
-  const order=['30m','50m','60m','100m','200m','400m','800m','1500m','3000m','5000m'],keys=order.filter(k=>pbMap[k]).concat(Object.keys(pbMap).filter(k=>!order.includes(k)));
-  const pbCard=document.getElementById('pbCard');if(keys.length){pbCard.style.display='block';document.getElementById('pbs').innerHTML=keys.map(k=>`<div class="pbbox"><div class="pbd">${k} PB</div><div class="pbs">${pbMap[k].toFixed(2)}s</div></div>`).join('')}else{pbCard.style.display='none'}
+  const l=getList('logs'),pbMap={},isSel=selScope==='logs';
+  l.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});
+  const order=['30m','60m','100m','200m','400m','800m','1500m','3000m','5000m'],keys=order.filter(k=>pbMap[k]).concat(Object.keys(pbMap).filter(k=>!order.includes(k)));
+  const pbCard=document.getElementById('pbCard');
+  if(keys.length){
+    pbCard.style.display='block';
+    document.getElementById('pbs').innerHTML=keys.map(k=>`<div class="pbbox"><div class="pbd">${k} PB</div><div class="pbs">${fmtResultTime(pbMap[k],parseInt(k)||100)}</div></div>`).join('');
+  }else{pbCard.style.display='none'}
   document.getElementById('logTools').innerHTML=isSel?`<button onclick="toggleAll('logs')" class="sbtn">${selSet.size===l.length&&l.length?'取消全選':'全選'}</button><button onclick="exitSel()" class="sbtn mint">完成</button>`:`<button onclick="pasteCodeDirect()" class="sbtn">貼上代碼</button><button onclick="enterSel('logs')" class="sbtn mint" ${l.length?'':'disabled'}>選擇</button>`;
   updateMbar();
-  if(!l.length){document.getElementById('logs').innerHTML='<div style="text-align:center;color:#8b95a5;padding:16px">尚無紀錄</div>';return}
-  const blocks=groupItems(l);
-  document.getElementById('logs').innerHTML=blocks.map(b=>{
-    if(b.gid&&b.items.length>=2){
-      const allOn=b.idxs.every(i=>selSet.has(i)),chk=isSel?`<div class="chk ${allOn?'on':''}">${allOn?'✓':''}</div>`:'',first=b.items[0];
-      const subs=b.items.map((x,idxPos)=>{const i=b.idxs[idxPos],m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),isPb=x.s===pbMap[x.d];return `<div class="grp-sub"><div><b>${x.d}</b>${isPb?'<span class="pbbadge">PB</span>':''} <span style="color:#8b95a5;font-size:12px">${x.t}</span><div style="color:#8b95a5;font-size:11px;font-family:monospace;margin-top:2px">每100m ${sp} · ${pc}</div></div><b style="color:#00f5d4;font-size:18px;font-family:monospace">${Number(x.s).toFixed(2)}s</b></div>`}).join('');
-      return `<div class="grp-box" ${isSel?`onclick="toggleSel('logs',[${b.idxs.join(',')}])"`:''}><div class="grp-hd"><div style="display:flex;align-items:center;gap:6px;min-width:0">${chk}<span class="tag">間歇 ${b.items.length} 組</span><b style="white-space:nowrap">${first.d}</b> <span style="color:#8b95a5;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${first.t}</span></div></div>${subs}</div>`;
-    }
-    const x=b.items[0],i=b.idxs[0],m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),isPb=x.s===pbMap[x.d],chk=isSel?`<div class="chk ${selSet.has(i)?'on':''}">${selSet.has(i)?'✓':''}</div>`:'';
-    return `<div class="row" ${isSel?`onclick="toggleSel('logs',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><b>${x.d}</b>${isPb?'<span class="pbbadge">PB</span>':''} <span style="color:#8b95a5;font-size:12px">${x.t}</span><div style="color:#8b95a5;font-size:12px;font-family:monospace;margin-top:2px">每100m ${sp} · ${pc}</div></div></div><b style="color:#00f5d4;font-size:20px;font-family:monospace">${Number(x.s).toFixed(2)}s</b></div>`;
-  }).join('');
+  document.getElementById('logs').innerHTML=l.length?l.map((x,i)=>{
+    const m=parseInt(x.d)||100,sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),isPb=x.s===pbMap[x.d],chk=isSel?`<div class="chk ${selSet.has(i)?'on':''}">${selSet.has(i)?'✓':''}</div>`:'';
+    return `<div class="row" ${isSel?`onclick="toggleSel('logs',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><b>${x.d}</b>${isPb?'<span class="pbbadge">PB</span>':''} <span style="color:#8b95a5;font-size:12px">${x.t}</span><div style="color:#8b95a5;font-size:12px;font-family:monospace;margin-top:2px">每100m ${sp} · ${pc}</div></div></div><b style="color:#00f5d4;font-size:20px;font-family:monospace">${fmtResultTime(x.s,m)}</b></div>`;
+  }).join(''):'<div style="text-align:center;color:#8b95a5;padding:16px">尚無紀錄</div>';
 }
 renderDrops();renderSettings();sync();
 </script></body></html>
