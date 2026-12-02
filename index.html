@@ -92,6 +92,18 @@ input:disabled{opacity:.45;color:#94a3b8}
 <!-- 【第 6/16 段｜開始】 -->
 #toast{position:fixed;bottom:106px;left:50%;transform:translate(-50%,16px);background:#151922f2;color:#f1f5f9;border:1px solid #00f5d466;box-shadow:0 6px 20px #000a;padding:9px 16px;border-radius:20px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:99;white-space:nowrap}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+<!-- 【CSS 滿版與配色修補｜貼在 </style> 上方】 -->
+<style>
+.btn{display:block;width:100%;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;color:#fff;background:#202634;margin-top:8px;cursor:pointer;text-align:center}
+.btn:disabled{opacity:.35;cursor:default}
+.mint{background:#00f5d4 !important;color:#051614 !important}
+.out{background:#00f5d418 !important;color:#00f5d4 !important;border:1px solid #00f5d455 !important}
+.danger{background:#ef444422 !important;color:#f87171 !important;border:1px solid #ef444455 !important}
+.biggun{min-height:94px;font-size:24px;font-weight:900;border-radius:16px;letter-spacing:1px;margin-top:14px;box-shadow:0 8px 28px #00f5d438}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bgrid .btn{margin-top:0}
+.sbtn{display:inline-block;background:#202634;color:#cbd5e1;border:1px solid #30384a;border-radius:6px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.sbtn.mint{background:#00f5d422 !important;color:#00f5d4 !important;border-color:#00f5d455 !important}
 </style>
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
