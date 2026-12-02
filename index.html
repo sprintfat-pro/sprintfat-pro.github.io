@@ -487,9 +487,9 @@ function showPbMedalAnimation(sec,distLabel){
     if(isFront){
       const starPts=[];
       for(let k=0;k<10;k++){
-        const rad=k%2===0?34:14;
+        const rad=k%2===0?24:10;
         const ang=-Math.PI/2+k*Math.PI/5;
-        const p=project(Math.cos(ang)*rad,Math.sin(ang)*rad-28,fz+0.5,yaw,pitch,zShift);
+        const p=project(Math.cos(ang)*rad,Math.sin(ang)*rad-22,fz+0.5,yaw,pitch,zShift);
         starPts.push(p);
       }
       g.beginPath();
@@ -498,30 +498,30 @@ function showPbMedalAnimation(sec,distLabel){
       g.fillStyle='#fff6cc';
       g.fill();
 
-      const pbAnchor=project(0,26,fz+0.5,yaw,pitch,zShift);
+      const pbAnchor=project(0,16,fz+0.5,yaw,pitch,zShift);
       g.save();
       g.translate(pbAnchor.sx,pbAnchor.sy);
       g.scale(pbAnchor.scale,pbAnchor.scale);
-      g.font='900 44px sans-serif';
+      g.font='900 34px sans-serif';
       g.textAlign='center';
       g.textBaseline='middle';
       g.fillStyle='#5c3d00';
-      g.fillText('PB',0,2);
+      g.fillText('PB',0,1.5);
       g.fillStyle='#fff8d6';
-      g.fillText('PB',0,-1);
+      g.fillText('PB',0,-0.5);
       g.restore();
     }else{
       const sfAnchor=project(0,0,fz-0.5,yaw,pitch,zShift);
       g.save();
       g.translate(sfAnchor.sx,sfAnchor.sy);
-      g.scale(sfAnchor.scale,sfAnchor.scale);
-      g.font='900 48px monospace';
+      g.scale(-sfAnchor.scale,sfAnchor.scale);
+      g.font='900 36px monospace';
       g.textAlign='center';
       g.textBaseline='middle';
       g.fillStyle='#5c3d00';
-      g.fillText('SF|',0,2);
+      g.fillText('SF|',0,1.5);
       g.fillStyle='#fff8d6';
-      g.fillText('SF|',0,-1);
+      g.fillText('SF|',0,-0.5);
       g.restore();
     }
 
