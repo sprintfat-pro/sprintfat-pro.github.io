@@ -46,9 +46,10 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 .fbtn{background:#202634;color:#fff;border:1px solid #30384a;padding:10px 0;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer}
 .fbtn.half{border-color:#00f5d455;color:#00f5d4}
 .fbtn.fast{color:#cbd5e1}
-.mchips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
-.mchip{font-size:11px;font-family:monospace;padding:4px 8px;border-radius:6px;border:1px solid #30384a;background:#151922;color:#cbd5e1;cursor:pointer}
-.mchip.on{border-color:#00f5d4;background:#00f5d422;color:#00f5d4;font-weight:800}
+.mchips{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}
+.mchip{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:9px;border:1.5px solid #30384a;background:#151922;color:#e2e8f0;cursor:pointer;font-size:12px;font-weight:700;font-family:monospace}
+.mchip.on{border-color:#00f5d4;background:#00f5d4;color:#051614;font-weight:900;box-shadow:0 0 14px #00f5d444}
+.mchip-sub{font-size:10px;opacity:.85;font-weight:700}
 input,textarea{background:#0e1117;border:1px solid #2e3646;color:#fff;padding:10px;border-radius:8px;font-size:15px;width:100%;font-family:monospace}
 input[type=range]{padding:6px 0;accent-color:#00f5d4;background:transparent;border:none}
 input:disabled{opacity:.45;color:#94a3b8}
@@ -109,10 +110,10 @@ input:disabled{opacity:.45;color:#94a3b8}
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta v3.17</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta v3.18</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
 <div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="runGun()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="stopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
-<div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div id="finIntSw" class="int-sw-row" onclick="toggleFinInt()"><span>間歇長錄影</span><div class="dcat-box"><div id="finIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="finIntPanel" class="int-panel"><div><span class="lbl">組數</span><input type="number" id="finSetsIn" min="2" max="50" oninput="saveFinSets(false)" onblur="saveFinSets(true)"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:7px" onclick="importGunToTimeline()">先導入起跑時間</button><button class="sbtn" style="padding:7px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div></div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="rec()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb" style="left:0%"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="singleAct"><button class="btn mint" onclick="stashFinish()">確認壓線並暫存</button></div><div id="intAct" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px"><span class="lbl" style="margin:0">衝線標點（點選切換，微調後可更新）</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增</button><button class="sbtn" onclick="removeLongTag()">- 減少</button></div></div><div id="longTagChips" class="mchips"></div><div class="bgrid"><button class="btn out" onclick="updateCurLongTag()">更新目前標點幀</button><button class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">單次確認壓線暫存；長錄影停止後預設產生組數標點</div></div></div></div>
+<div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div id="finIntSw" class="int-sw-row" onclick="toggleFinInt()"><span>間歇長錄影</span><div class="dcat-box"><div id="finIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="finIntPanel" class="int-panel"><div><span class="lbl">組數</span><input type="number" id="finSetsIn" min="2" max="50" oninput="saveFinSets(false)" onblur="saveFinSets(true)"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:7px" onclick="importGunToTimeline()">先導入起跑時間</button><button class="sbtn" style="padding:7px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div></div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="rec()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb" style="left:0%"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="singleAct"><button class="btn mint" onclick="stashFinish()">確認壓線並暫存</button></div><div id="intAct" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="lbl" style="margin:0">選擇要修改的衝線標點</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標點</button><button class="sbtn" onclick="removeLongTag()">- 減少標點</button></div></div><div id="longTagChips" class="mchips"></div><div class="bgrid"><button class="btn out" onclick="updateCurLongTag()">確認目前標點時間</button><button class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">單次確認壓線暫存；長錄影停止後預設產生組數標點</div></div></div></div>
 <div id="p4" class="page"><div class="tabs"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding:10px 14px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 同距離智能配對結算</button></div><div id="matchCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#00f5d4">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
 <div id="p2" class="page"><div id="pbCard" class="card" style="display:none"><div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:8px">個人最佳紀錄 (PB)</div><div id="pbs" class="pbgrid"></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>歷史紀錄</b><div id="logTools" style="display:flex;gap:6px"></div></div><div id="logs"></div></div></div>
 <div id="p3" class="page">
@@ -149,100 +150,43 @@ function encodeSyncCode(sc,items){
   return buckets.map(b=>{
     const sorted=b.list.slice().sort((a,c)=>+a.ts-+c.ts),dc=D_MAP[b.d]||'1',gf=b.isGrp?'I':'S',base=Math.round(+sorted[0].ts);
     let code='S2'+kind+dc+gf+toB62(base,7),prev=base;
-    for(let i=1;i<sorted.length;i++){
-      let diff=Math.max(0,Math.round(+sorted[i].ts)-prev);
-      if(diff>14776335){code+='zzzz';prev+=14776335}
-      else{code+=toB62(diff,4);prev=Math.round(+sorted[i].ts)}
-    }
+    for(let i=1;i<sorted.length;i++){let diff=Math.max(0,Math.round(+sorted[i].ts)-prev);if(diff>14776335){code+='zzzz';prev+=14776335}else{code+=toB62(diff,4);prev=Math.round(+sorted[i].ts)}}
     return code;
   }).join(' ');
 }
 function stampToMin(t){const m=String(t||'').match(/(\d{4})\/(\d{2})\/(\d{2})\s+(\d{2}):(\d{2})/);if(!m)return Math.floor(Date.now()/60000);const ts=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime();return Number.isFinite(ts)?Math.floor(ts/60000):Math.floor(Date.now()/60000)}
 function minToStamp(mins){const d=new Date(mins*60000),p=n=>String(n).padStart(2,'0');if(isNaN(d.getTime()))return nowStamp();return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
-function encodeLogsCode(items){
-  return 'S2L'+items.filter(x=>x&&Number(x.s)>0).map(x=>{
-    const mins=stampToMin(x.t),dc=D_MAP[String(safeMeters(x.d))]||'1',cs=Math.min(238327,Math.max(1,Math.round(Number(x.s)*100)));
-    return toB62(mins,5)+dc+toB62(cs,3);
-  }).join('');
-}
+function encodeLogsCode(items){return 'S2L'+items.filter(x=>x&&Number(x.s)>0).map(x=>{const mins=stampToMin(x.t),dc=D_MAP[String(safeMeters(x.d))]||'1',cs=Math.min(238327,Math.max(1,Math.round(Number(x.s)*100)));return toB62(mins,5)+dc+toB62(cs,3)}).join('')}
 function decodeAnyCode(raw){
   const tokens=(raw||'').trim().split(/\s+/).filter(Boolean),res=[];
   tokens.forEach(tok=>{
     if(tok.startsWith('S2L')&&tok.length>=12){
       const body=tok.slice(3);if(body.length%9!==0||!B62_RE.test(body))return;
-      for(let i=0;i<body.length;i+=9){
-        const mins=fromB62(body.slice(i,i+5)),d=(D_REV[body[i+5]]||'100')+'m',cs=fromB62(body.slice(i+6,i+9));
-        if(!isNaN(mins)&&mins>0&&!isNaN(cs)&&cs>0){const s=+(cs/100).toFixed(2),m=safeMeters(d);res.push({kind:'logs',item:{t:minToStamp(mins),d,s,sp:fmtSplit(s,m),p:fmtPace(s,m)}})}
-      }
+      for(let i=0;i<body.length;i+=9){const mins=fromB62(body.slice(i,i+5)),d=(D_REV[body[i+5]]||'100')+'m',cs=fromB62(body.slice(i+6,i+9));if(!isNaN(mins)&&mins>0&&!isNaN(cs)&&cs>0){const s=+(cs/100).toFixed(2),m=safeMeters(d);res.push({kind:'logs',item:{t:minToStamp(mins),d,s,sp:fmtSplit(s,m),p:fmtPace(s,m)}})}}
     }else if(tok.startsWith('S2')&&tok.length>=12){
-      const kind=tok[2]==='G'?'guns':tok[2]==='F'?'fins':'';if(!kind)return;
-      const d=D_REV[tok[3]]||'100',isGrp=tok[4]==='I',base=fromB62(tok.slice(5,12));
-      if(!isValidMs(base))return;
-      const rest=tok.slice(12);if(rest.length%4!==0||(rest.length>0&&!B62_RE.test(rest)))return;
-      const tsList=[base];let cur=base;
+      const kind=tok[2]==='G'?'guns':tok[2]==='F'?'fins':'';if(!kind)return;const d=D_REV[tok[3]]||'100',isGrp=tok[4]==='I',base=fromB62(tok.slice(5,12));if(!isValidMs(base))return;
+      const rest=tok.slice(12);if(rest.length%4!==0||(rest.length>0&&!B62_RE.test(rest)))return;const tsList=[base];let cur=base;
       for(let i=0;i<rest.length;i+=4){const delta=fromB62(rest.slice(i,i+4));if(isNaN(delta)||delta<0)return;cur+=delta;if(!isValidMs(cur))return;tsList.push(cur)}
-      const gid=(isGrp&&tsList.length>=2)?('C'+toB62(Date.now(),7)+toB62(Math.floor(Math.random()*3844),2)):'';
-      const tot=tsList.length;
+      const gid=(isGrp&&tsList.length>=2)?('C'+toB62(Date.now(),7)+toB62(Math.floor(Math.random()*3844),2)):'';const tot=tsList.length;
       tsList.forEach((ts,idx)=>res.push({kind,item:{t:nowStamp(),d,ts:String(ts),lbl:(isGrp&&tot>=2)?`第 ${idx+1}/${tot} 組`:'短碼匯入',gid}}));
     }
-  });
-  return res;
+  });return res;
 }
-function formatPlainReport(items){
-  const all=getList('logs'),pbMap={};all.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});
-  return 'SprintFAT Pro 成績單\n'+items.map((x,i)=>{
-    const m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),pb=x.s===pbMap[x.d]?' [PB]':'';
-    return `#${i+1} ${x.d}｜${Number(x.s).toFixed(2)}s${pb}（每100m ${sp} · ${pc}）[${x.t}]`;
-  }).join('\n');
-}
-const DISTS=[
-  {v:'30',l:'30 公尺',cat:'short'},{v:'50',l:'50 公尺',cat:'short'},{v:'60',l:'60 公尺',cat:'short'},{v:'100',l:'100 公尺',cat:'short'},{v:'200',l:'200 公尺',cat:'short'},
-  {v:'400',l:'400 公尺',cat:'mid'},{v:'800',l:'800 公尺',cat:'mid'},{v:'1500',l:'1500 公尺',cat:'mid'},
-  {v:'3000',l:'3000 公尺',cat:'long'},{v:'5000',l:'5000 公尺',cat:'long'}
-];
+function formatPlainReport(items){const all=getList('logs'),pbMap={};all.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});return 'SprintFAT Pro 成績單\n'+items.map((x,i)=>{const m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),pb=x.s===pbMap[x.d]?' [PB]':'';return `#${i+1} ${x.d}｜${Number(x.s).toFixed(2)}s${pb}（每100m ${sp} · ${pc}）[${x.t}]`}).join('\n')}
+const DISTS=[{v:'30',l:'30 公尺',cat:'short'},{v:'50',l:'50 公尺',cat:'short'},{v:'60',l:'60 公尺',cat:'short'},{v:'100',l:'100 公尺',cat:'short'},{v:'200',l:'200 公尺',cat:'short'},{v:'400',l:'400 公尺',cat:'mid'},{v:'800',l:'800 公尺',cat:'mid'},{v:'1500',l:'1500 公尺',cat:'mid'},{v:'3000',l:'3000 公尺',cat:'long'},{v:'5000',l:'5000 公尺',cat:'long'}];
 const LINES=[{v:'30',l:'偏左 30%'},{v:'40',l:'微左 40%'},{v:'50',l:'正中央 50% (預設)'},{v:'60',l:'微右 60%'},{v:'70',l:'偏右 70%'}];
 let off=0,ctx,ana,mic,camStream=null,mr=null,cks=[],cam=0,rStart=0,realDur=0,ff=0,fps=60,wl=null,tt=null,selScope='',selSet=new Set(),rawCur='guns',matches=[],pendingMatchGid='',gunBusy=false,seqTimers=[],intTimer=null,intCur=0,curGid='',activeGunDist='',recTick=null,blobUrl='',latestCode='',purgeTimer=null,lastVibTs=0,importedGunTs=[],longMarks=[],curMarkIdx=0,tlRaf=null,scrubDragging=false;
 let cfg=Object.assign({dist:'100',gunDist:'',finDist:'',showShort:true,showMid:true,showLong:true,prep:5,autoCopy:true,micTrig:true,trigThresh:85,compMode:'auto',customComp:200,latLog:[],linePos:'50',gunIntEnabled:false,finIntEnabled:false,sets:3,finSets:3,rest:90,vibEnabled:true,sndEnabled:true},JSON.parse(localStorage.getItem('sp_cfg')||'{}'));
-if(!cfg.gunDist)cfg.gunDist=cfg.dist||'100';
-if(!cfg.finDist)cfg.finDist=cfg.dist||'100';
+if(!cfg.gunDist)cfg.gunDist=cfg.dist||'100';if(!cfg.finDist)cfg.finDist=cfg.dist||'100';
 function saveCfg(){localStorage.setItem('sp_cfg',JSON.stringify(cfg))}
-function getFilteredDists(){
-  const list=DISTS.filter(o=>(o.cat==='short'&&cfg.showShort)||(o.cat==='mid'&&cfg.showMid)||(o.cat==='long'&&cfg.showLong));
-  return list.length?list:DISTS.filter(o=>o.cat==='short');
-}
+function getFilteredDists(){const list=DISTS.filter(o=>(o.cat==='short'&&cfg.showShort)||(o.cat==='mid'&&cfg.showMid)||(o.cat==='long'&&cfg.showLong));return list.length?list:DISTS.filter(o=>o.cat==='short')}
 function getAutoComp(){if(!cfg.latLog||!cfg.latLog.length)return 200;return Math.round(cfg.latLog.reduce((a,b)=>a+b,0)/cfg.latLog.length)}
 function getActiveComp(){return cfg.compMode==='custom'?(Math.max(0,+cfg.customComp||0)):getAutoComp()}
 function getTrigThresh(){const n=Number(cfg.trigThresh);return Number.isFinite(n)?Math.max(20,Math.min(240,n)):85}
-function syncThreshLine(){
-  const pct=Math.max(5,Math.min(95,(getTrigThresh()/128)*100));
-  const tl=document.getElementById('threshLine');
-  if(tl){tl.style.left=pct+'%';tl.style.display=cfg.micTrig?'block':'none'}
-  const bw=document.getElementById('barWrap');
-  if(bw)bw.style.opacity=cfg.micTrig?'1':'0.35';
-}
-function tapVib(isErr){
-  if(!cfg.vibEnabled)return;
-  const t=performance.now();if(!isErr&&t-lastVibTs<45)return;lastVibTs=t;
-  try{if(navigator.vibrate)navigator.vibrate(isErr?[70,50,70]:60)}catch(e){}
-}
-function playUiTone(isErr){
-  if(!cfg.sndEnabled||gunBusy)return;
-  try{
-    if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
-    if(ctx.state==='suspended')ctx.resume();
-    const t=ctx.currentTime,o=ctx.createOscillator(),gn=ctx.createGain();
-    o.type='sine';
-    if(isErr){o.frequency.setValueAtTime(320,t);o.frequency.setValueAtTime(240,t+0.05)}
-    else{o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1180,t+0.035)}
-    gn.gain.setValueAtTime(0.14,t);gn.gain.exponentialRampToValueAtTime(0.001,t+0.09);
-    o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+0.09);
-  }catch(e){}
-}
-function msg(s){
-  const isErr=/無效|未偵測|請允許|找不到|失敗|需同時/.test(s);
-  tapVib(isErr);playUiTone(isErr);
-  const e=document.getElementById('toast');e.innerText=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200);
-}
+function syncThreshLine(){const pct=Math.max(5,Math.min(95,(getTrigThresh()/128)*100));const tl=document.getElementById('threshLine');if(tl){tl.style.left=pct+'%';tl.style.display=cfg.micTrig?'block':'none'}const bw=document.getElementById('barWrap');if(bw)bw.style.opacity=cfg.micTrig?'1':'0.35'}
+function tapVib(isErr){if(!cfg.vibEnabled)return;const t=performance.now();if(!isErr&&t-lastVibTs<45)return;lastVibTs=t;try{if(navigator.vibrate)navigator.vibrate(isErr?[70,50,70]:60)}catch(e){}}
+function playUiTone(isErr){if(!cfg.sndEnabled||gunBusy)return;try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();const t=ctx.currentTime,o=ctx.createOscillator(),gn=ctx.createGain();o.type='sine';if(isErr){o.frequency.setValueAtTime(320,t);o.frequency.setValueAtTime(240,t+0.05)}else{o.frequency.setValueAtTime(880,t);o.frequency.setValueAtTime(1180,t+0.035)}gn.gain.setValueAtTime(0.14,t);gn.gain.exponentialRampToValueAtTime(0.001,t+0.09);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+0.09)}catch(e){}}
+function msg(s){const isErr=/無效|未偵測|請允許|找不到|失敗|需同時/.test(s);tapVib(isErr);playUiTone(isErr);const e=document.getElementById('toast');e.innerText=s;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
 function nowStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
 function fmtTimeMs(ms){const d=new Date(Number(ms));if(!isValidMs(ms)||isNaN(d.getTime()))return '--:--:--.--';const p=n=>String(n).padStart(2,'0');return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3,'0').slice(0,2)}`}
 function fmtPace(sec,m){const meters=safeMeters(m),s=Number(sec);if(!isFinite(s)||s<=0)return "--'--\"/km";const spk=Math.round(s/(meters/1000)),mm=Math.floor(spk/60),ss=String(spk%60).padStart(2,'0');return `${mm}'${ss}"/km`}
@@ -250,25 +194,9 @@ function fmtSplit(sec,m){const meters=safeMeters(m),s=Number(sec);if(!isFinite(s
 function closeDrops(){document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open'))}
 document.addEventListener('click',e=>{if(!e.target.closest('.csel'))closeDrops()});
 function toggleDrop(id){const el=document.getElementById(id),was=el.classList.contains('open');closeDrops();if(!was)el.classList.add('open')}
-function buildDropHtml(id,curVal,scope){
-  const opts=getFilteredDists();
-  const curD=opts.find(x=>x.v===String(curVal))||DISTS.find(x=>x.v===String(curVal))||opts[0]||{v:'100',l:'100 公尺'};
-  return `<div class="csel-btn" onclick="toggleDrop('${id}')"><span>${curD.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${opts.map(o=>`<div class="csel-opt ${o.v===curD.v?'on':''}" onclick="setScopeDist('${scope}','${o.v}')"><span>${o.l}</span>${o.v===curD.v?'<span>✓</span>':''}</div>`).join('')}</div>`;
-}
-function renderDrops(){
-  document.getElementById('dd1').innerHTML=buildDropHtml('dd1',cfg.gunDist,'gun');
-  document.getElementById('dd2').innerHTML=buildDropHtml('dd2',cfg.finDist,'fin');
-  document.getElementById('dd3').innerHTML=buildDropHtml('dd3',cfg.dist,'default');
-  const curL=LINES.find(x=>x.v===cfg.linePos)||LINES[2];
-  document.getElementById('ddLine').innerHTML=`<div class="csel-btn" onclick="toggleDrop('ddLine')"><span>${curL.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${LINES.map(o=>`<div class="csel-opt ${o.v===cfg.linePos?'on':''}" onclick="setLine('${o.v}')"><span>${o.l}</span>${o.v===cfg.linePos?'<span>✓</span>':''}</div>`).join('')}</div>`;
-}
-function toggleDistCat(cat){
-  const key=cat==='short'?'showShort':cat==='mid'?'showMid':'showLong';const next=!cfg[key];
-  if(!next&&((key==='showShort'&&!cfg.showMid&&!cfg.showLong)||(key==='showMid'&&!cfg.showShort&&!cfg.showLong)||(key==='showLong'&&!cfg.showShort&&!cfg.showMid)))return msg('至少需保留一種距離類別');
-  cfg[key]=next;const opts=getFilteredDists(),fallback=opts[0].v;
-  if(!opts.some(o=>o.v===String(cfg.gunDist)))cfg.gunDist=fallback;if(!opts.some(o=>o.v===String(cfg.finDist)))cfg.finDist=fallback;if(!opts.some(o=>o.v===String(cfg.dist)))cfg.dist=fallback;
-  saveCfg();renderSettings();renderDrops();
-}
+function buildDropHtml(id,curVal,scope){const opts=getFilteredDists();const curD=opts.find(x=>x.v===String(curVal))||DISTS.find(x=>x.v===String(curVal))||opts[0]||{v:'100',l:'100 公尺'};return `<div class="csel-btn" onclick="toggleDrop('${id}')"><span>${curD.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${opts.map(o=>`<div class="csel-opt ${o.v===curD.v?'on':''}" onclick="setScopeDist('${scope}','${o.v}')"><span>${o.l}</span>${o.v===curD.v?'<span>✓</span>':''}</div>`).join('')}</div>`}
+function renderDrops(){document.getElementById('dd1').innerHTML=buildDropHtml('dd1',cfg.gunDist,'gun');document.getElementById('dd2').innerHTML=buildDropHtml('dd2',cfg.finDist,'fin');document.getElementById('dd3').innerHTML=buildDropHtml('dd3',cfg.dist,'default');const curL=LINES.find(x=>x.v===cfg.linePos)||LINES[2];document.getElementById('ddLine').innerHTML=`<div class="csel-btn" onclick="toggleDrop('ddLine')"><span>${curL.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${LINES.map(o=>`<div class="csel-opt ${o.v===cfg.linePos?'on':''}" onclick="setLine('${o.v}')"><span>${o.l}</span>${o.v===cfg.linePos?'<span>✓</span>':''}</div>`).join('')}</div>`}
+function toggleDistCat(cat){const key=cat==='short'?'showShort':cat==='mid'?'showMid':'showLong';const next=!cfg[key];if(!next&&((key==='showShort'&&!cfg.showMid&&!cfg.showLong)||(key==='showMid'&&!cfg.showShort&&!cfg.showLong)||(key==='showLong'&&!cfg.showShort&&!cfg.showMid)))return msg('至少需保留一種距離類別');cfg[key]=next;const opts=getFilteredDists(),fallback=opts[0].v;if(!opts.some(o=>o.v===String(cfg.gunDist)))cfg.gunDist=fallback;if(!opts.some(o=>o.v===String(cfg.finDist)))cfg.finDist=fallback;if(!opts.some(o=>o.v===String(cfg.dist)))cfg.dist=fallback;saveCfg();renderSettings();renderDrops()}
 function setScopeDist(scope,v){const val=String(safeMeters(v));if(scope==='gun')cfg.gunDist=val;else if(scope==='fin')cfg.finDist=val;else{cfg.dist=val;cfg.gunDist=val;cfg.finDist=val}saveCfg();closeDrops();renderDrops()}
 function setLine(v){tapVib(false);cfg.linePos=String(v);saveCfg();closeDrops();renderDrops();document.getElementById('fline').style.left=cfg.linePos+'%';msg('判定線已調整至 '+cfg.linePos+'%')}
 function savePrep(v){cfg.prep=v===''?0:Math.max(0,Math.min(60,+v));saveCfg()}
@@ -314,15 +242,9 @@ function renderSettings(){
   else{inp.value=cfg.customComp;inp.disabled=false;hint.innerText=`目前使用手動自訂補償 ${getActiveComp()}ms`}
   syncThreshLine();updateIntUI();
 }
-async function ensureAudio(needMic){
-  if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();
-  if(ctx.state==='suspended')await ctx.resume();
-  if(needMic&&!mic){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const src=ctx.createMediaStreamSource(mic);ana=ctx.createAnalyser();ana.fftSize=256;src.connect(ana);meter()}
-}
+async function ensureAudio(needMic){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();if(needMic&&!mic){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const src=ctx.createMediaStreamSource(mic);ana=ctx.createAnalyser();ana.fftSize=256;src.connect(ana);meter()}}
 async function testLatency(){
-  tapVib(false);wake();try{await ensureAudio(true)}catch(e){return msg('請允許麥克風權限')}
-  const btn=document.getElementById('tbtn');btn.disabled=true;btn.innerText='偵測聲學閉環中...';
-  const b=new Uint8Array(ana.frequencyBinCount);let ok=0,gp=performance.now();tone(2200,.14,0,'square',1);
+  tapVib(false);wake();try{await ensureAudio(true)}catch(e){return msg('請允許麥克風權限')}const btn=document.getElementById('tbtn');btn.disabled=true;btn.innerText='偵測聲學閉環中...';const b=new Uint8Array(ana.frequencyBinCount);let ok=0,gp=performance.now();tone(2200,.14,0,'square',1);
   const lp=setInterval(()=>{const el=performance.now()-gp;if(el<6)return;ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}if(pk>60&&!ok){ok=1;clearInterval(lp);const ms=Math.round(el);cfg.latLog=[ms];cfg.compMode='auto';saveCfg();renderSettings();btn.disabled=false;btn.innerText='測試本機音訊延遲';msg(`測得延遲 ${ms}ms · 已更新自動補償基準`)}},1);
   setTimeout(()=>{if(!ok){clearInterval(lp);btn.disabled=false;btn.innerText='測試本機音訊延遲';msg('未偵測到回音，請調高媒體音量後重試')}},500);
 }
@@ -334,12 +256,9 @@ function nav(id,el){closeDrops();exitSel();document.querySelectorAll('.page').fo
 function mode(m){closeDrops();document.getElementById('t1').className='tab'+(m===1?' on':'');document.getElementById('t2').className='tab'+(m===2?' on':'');document.getElementById('v1').style.display=m===1?'block':'none';document.getElementById('v2').style.display=m===2?'block':'none';if(m===2)initCam()}
 function tone(f,dur,dl=0,tp='sine',g=.9){const t=ctx.currentTime+dl,o=ctx.createOscillator(),gn=ctx.createGain();o.type=tp;o.frequency.setValueAtTime(f,t);gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+dur)}
 function gun(){
-  const t=ctx.currentTime,sr=ctx.sampleRate,blastLen=Math.floor(sr*.22),blastBuf=ctx.createBuffer(1,blastLen,sr),bd=blastBuf.getChannelData(0);
-  for(let i=0;i<blastLen;i++){const x=i/sr;bd[i]=(Math.random()*2-1)*Math.exp(-x*24)*(1+0.4*Math.sin(x*920))}
-  const blast=ctx.createBufferSource();blast.buffer=blastBuf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1450,t);bp.Q.setValueAtTime(0.75,t);
-  const bGain=ctx.createGain();bGain.gain.setValueAtTime(1.0,t);bGain.gain.exponentialRampToValueAtTime(0.001,t+.22);blast.connect(bp);bp.connect(bGain);bGain.connect(ctx.destination);blast.start(t);
-  const punch=ctx.createOscillator(),pGain=ctx.createGain();punch.type='triangle';punch.frequency.setValueAtTime(115,t);punch.frequency.exponentialRampToValueAtTime(38,t+.16);
-  pGain.gain.setValueAtTime(1.0,t);pGain.gain.exponentialRampToValueAtTime(0.001,t+.17);punch.connect(pGain);pGain.connect(ctx.destination);punch.start(t);punch.stop(t+.18);
+  const t=ctx.currentTime,sr=ctx.sampleRate,blastLen=Math.floor(sr*.22),blastBuf=ctx.createBuffer(1,blastLen,sr),bd=blastBuf.getChannelData(0);for(let i=0;i<blastLen;i++){const x=i/sr;bd[i]=(Math.random()*2-1)*Math.exp(-x*24)*(1+0.4*Math.sin(x*920))}
+  const blast=ctx.createBufferSource();blast.buffer=blastBuf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1450,t);bp.Q.setValueAtTime(0.75,t);const bGain=ctx.createGain();bGain.gain.setValueAtTime(1.0,t);bGain.gain.exponentialRampToValueAtTime(0.001,t+.22);blast.connect(bp);bp.connect(bGain);bGain.connect(ctx.destination);blast.start(t);
+  const punch=ctx.createOscillator(),pGain=ctx.createGain();punch.type='triangle';punch.frequency.setValueAtTime(115,t);punch.frequency.exponentialRampToValueAtTime(38,t+.16);pGain.gain.setValueAtTime(1.0,t);pGain.gain.exponentialRampToValueAtTime(0.001,t+.17);punch.connect(pGain);pGain.connect(ctx.destination);punch.start(t);punch.stop(t+.18);
   tone(3200,.06,0,'sawtooth',.85);tone(2400,.09,.012,'square',.75);
 }
 function addGunLog(ts,lbl,gid,dVal){const item={t:nowStamp(),d:String(safeMeters(dVal||cfg.gunDist||cfg.dist||'100')),ts:String(ts),lbl,gid:gid||''};const g=getList('guns');if(!g.some(x=>String(x.ts)===item.ts)){g.unshift(item);if(g.length>100)g.pop();setList('guns',g)}return item}
@@ -418,11 +337,33 @@ function startPlayLoop(){stopPlayLoop();const tick=()=>{const pb=document.getEle
 function togglePlay(){tapVib(false);const pb=document.getElementById('pb');if(!pb||!pb.src)return;if(pb.paused){pb.play().then(()=>{updateTimelineUI();startPlayLoop()}).catch(()=>{})}else{pb.pause();stopPlayLoop();updateTimelineUI()}}
 function seekByClientX(clientX){const pb=document.getElementById('pb'),wrap=document.getElementById('tlWrap'),dur=getClipDurSec();if(!pb||!wrap||dur<=0)return;const rect=wrap.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));pb.pause();stopPlayLoop();pb.currentTime=ratio*dur;updateTimelineUI()}
 (()=>{const bindTl=()=>{const wrap=document.getElementById('tlWrap');if(!wrap)return;wrap.addEventListener('pointerdown',e=>{scrubDragging=true;wrap.setPointerCapture(e.pointerId);seekByClientX(e.clientX)});wrap.addEventListener('pointermove',e=>{if(scrubDragging)seekByClientX(e.clientX)});const endDrag=e=>{if(!scrubDragging)return;scrubDragging=false;try{wrap.releasePointerCapture(e.pointerId)}catch(_){}};wrap.addEventListener('pointerup',endDrag);wrap.addEventListener('pointercancel',endDrag)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindTl);else bindTl()})();
+function clampMarkSec(idx,rawSec){
+  const gap=0.02,dur=getClipDurSec(),maxDur=dur>0?dur:99999;
+  const prevMin=idx>0?(+longMarks[idx-1]+gap):0;
+  const nextMax=idx<longMarks.length-1?(+longMarks[idx+1]-gap):maxDur;
+  const hi=Math.max(prevMin,Math.min(maxDur,nextMax));
+  return +Math.max(prevMin,Math.min(hi,Math.max(0,+rawSec||0))).toFixed(3);
+}
 function initDefaultLongTags(count,durSec){const n=Math.max(1,+count||3),d=isFinite(durSec)&&durSec>0?durSec:1;longMarks=Array.from({length:n},(_,i)=>+Math.min(d,((i+1)/(n+1))*d).toFixed(3));curMarkIdx=0;renderLongTagChips();renderTimelinePins()}
-function renderLongTagChips(){const box=document.getElementById('longTagChips');if(!box)return;if(!longMarks.length)longMarks=[0];if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;box.innerHTML=longMarks.map((sec,i)=>`<div class="mchip ${i===curMarkIdx?'on':''}" onclick="selectLongTag(${i})">#${i+1} ${sec.toFixed(2)}s</div>`).join('');renderTimelinePins()}
-function selectLongTag(idx){tapVib(false);curMarkIdx=idx;renderLongTagChips();const pb=document.getElementById('pb'),dur=getClipDurSec();if(pb&&dur>0){pb.pause();stopPlayLoop();pb.currentTime=Math.max(0,Math.min(dur,+longMarks[idx]||0));updateTimelineUI()}}
-function updateCurLongTag(){tapVib(false);const pb=document.getElementById('pb');if(!pb||!longMarks.length)return;pb.pause();stopPlayLoop();longMarks[curMarkIdx]=+Math.max(0,pb.currentTime||0).toFixed(3);renderLongTagChips();msg(`已更新 #${curMarkIdx+1} 為 ${longMarks[curMarkIdx].toFixed(2)}s`)}
-function addLongTag(){tapVib(false);const pb=document.getElementById('pb');const cur=+(pb&&isFinite(pb.currentTime)?pb.currentTime:0).toFixed(3);longMarks.push(cur);curMarkIdx=longMarks.length-1;renderLongTagChips();msg(`已新增標點 #${longMarks.length}`)}
+function renderLongTagChips(){
+  const box=document.getElementById('longTagChips');if(!box)return;if(!longMarks.length)longMarks=[0];if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;
+  box.innerHTML=longMarks.map((sec,i)=>`<div class="mchip ${i===curMarkIdx?'on':''}" onclick="selectLongTag(${i})"><span>改第 ${i+1} 標點 · ${sec.toFixed(2)}s</span><span class="mchip-sub">${i===curMarkIdx?'編輯中':'點選'}</span></div>`).join('');
+  renderTimelinePins();
+}
+function selectLongTag(idx){tapVib(false);curMarkIdx=idx;renderLongTagChips();const pb=document.getElementById('pb'),dur=getClipDurSec();if(pb&&dur>0){pb.pause();stopPlayLoop();pb.currentTime=Math.max(0,Math.min(dur,+longMarks[idx]||0));updateTimelineUI()}msg(`正在修改第 ${idx+1} 標點`)}
+function updateCurLongTag(){
+  tapVib(false);const pb=document.getElementById('pb');if(!pb||!longMarks.length)return;pb.pause();stopPlayLoop();
+  const raw=Math.max(0,pb.currentTime||0),clamped=clampMarkSec(curMarkIdx,raw);
+  longMarks[curMarkIdx]=clamped;renderLongTagChips();
+  msg(clamped!==+raw.toFixed(3)?`已限制在相鄰標點內：#${curMarkIdx+1} → ${clamped.toFixed(2)}s`:`已更新 #${curMarkIdx+1} 為 ${clamped.toFixed(2)}s`);
+}
+function addLongTag(){
+  tapVib(false);const pb=document.getElementById('pb'),dur=getClipDurSec(),maxDur=dur>0?dur:99999;
+  const lastSec=longMarks.length?+longMarks[longMarks.length-1]:0;
+  const cur=(pb&&isFinite(pb.currentTime))?pb.currentTime:lastSec+0.5;
+  const nextVal=+Math.min(maxDur,Math.max(lastSec+0.02,cur)).toFixed(3);
+  longMarks.push(nextVal);curMarkIdx=longMarks.length-1;renderLongTagChips();msg(`已新增標點 #${longMarks.length} (${nextVal.toFixed(2)}s)`);
+}
 function removeLongTag(){tapVib(false);if(longMarks.length<=1)return msg('至少需保留 1 個標點');longMarks.pop();if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;renderLongTagChips();msg(`已減少至 ${longMarks.length} 個標點`)}
 async function commitLongTags(){
   tapVib(false);const dur=getClipDurSec(),f=getList('fins'),gid='F'+Date.now();
@@ -545,4 +486,3 @@ function render(){
 }
 renderDrops();renderSettings();sync();
 </script></body></html>
-
