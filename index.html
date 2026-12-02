@@ -116,9 +116,9 @@ input:disabled{opacity:.45;color:#94a3b8}
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta v3.21</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta v3.22</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
-<div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="runGun()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="stopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
+<div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
 <div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div id="finIntSw" class="int-sw-row" onclick="toggleFinInt()"><span>間歇長錄影</span><div class="dcat-box"><div id="finIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="finIntPanel" class="int-panel"><div><span class="lbl">組數</span><input type="number" id="finSetsIn" min="2" max="50" oninput="saveFinSets(false)" onblur="saveFinSets(true)"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:7px" onclick="importGunToTimeline()">先導入起跑時間</button><button class="sbtn" style="padding:7px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div></div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="rec()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb" style="left:0%"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="singleAct"><button class="btn mint" onclick="stashFinish()">確認壓線並暫存</button></div><div id="intAct" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><span class="lbl" style="margin:0">選擇要修改的標點</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標點</button><button class="sbtn" onclick="removeLongTag()">- 減少標點</button></div></div><div id="longTagChips" class="mchips"></div><div class="bgrid"><button class="btn out" onclick="updateCurLongTag()">確認目前標點時間</button><button class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">單次確認壓線暫存；長錄影停止後預設產生組數標點</div></div></div></div>
 <div id="p4" class="page"><div class="tabs"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding:10px 14px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 同距離智能配對結算</button></div><div id="matchCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#00f5d4">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
 <div id="p2" class="page"><div id="pbCard" class="card" style="display:none"><div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:8px">個人最佳紀錄 (PB)</div><div id="pbs" class="pbgrid"></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>歷史紀錄</b><div id="logTools" style="display:flex;gap:6px"></div></div><div id="logs"></div></div></div>
@@ -126,10 +126,41 @@ input:disabled{opacity:.45;color:#94a3b8}
 <div class="card"><div class="sec-hd">距離設定</div><div><span class="lbl">預設測試距離</span><div id="dd3" class="csel"></div></div><div style="margin-top:12px"><span class="lbl">距離列表包含類別</span><div class="dcat-row"><div id="catShort" class="dcat-btn on" onclick="toggleDistCat('short')"><span>短距離</span><div class="dcat-box"><div class="dcat-dot"></div></div></div><div id="catMid" class="dcat-btn" onclick="toggleDistCat('mid')"><span>中距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div><div id="catLong" class="dcat-btn" onclick="toggleDistCat('long')"><span>長距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div></div></div></div>
 <div class="card"><div class="sec-hd">起點發令設定</div><div><span class="lbl">準備階段緩衝 (秒)</span><input type="number" id="prepSet" min="0" max="60" oninput="savePrep(this.value)"></div><div style="margin-top:12px"><span class="lbl">槍響後自動複製同步短碼</span><div class="seg"><div id="cpOn" class="seg-btn" onclick="setAutoCopy(true)">開啟</div><div id="cpOff" class="seg-btn" onclick="setAutoCopy(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">麥克風聲學收音觸發 (關閉則開槍直接套用補償)</span><div class="seg"><div id="micTrigOn" class="seg-btn" onclick="setMicTrig(true)">開啟偵測</div><div id="micTrigOff" class="seg-btn" onclick="setMicTrig(false)">直接補償</div></div></div><div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">聲音觸發門檻 (20~240)</span><span id="trigValLbl" style="font-size:12px;font-family:monospace;color:#00f5d4;font-weight:700">80</span></div><input type="range" id="trigRange" min="20" max="240" step="5" oninput="saveTrigThresh(this.value)"><div class="trig-scale"><div class="trig-mark80" onclick="snapTrig80()"><div class="trig-tick"></div><span class="trig-num">80</span></div></div></div><div style="margin-top:10px"><span class="lbl">時間補償 (ms)</span><div style="display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center"><div class="seg"><div id="mAuto" class="seg-btn" onclick="setCompMode('auto')">自動</div><div id="mCust" class="seg-btn" onclick="setCompMode('custom')">自訂</div></div><div style="position:relative"><input type="number" id="compVal" min="0" max="1000" oninput="saveCustomComp(this.value)" style="padding-right:32px;text-align:right"><span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#8b95a5;font-family:monospace">ms</span></div></div><div id="compHint" style="font-size:12px;color:#8b95a5;margin-top:8px;line-height:1.4"></div><button id="tbtn" class="btn out" onclick="testLatency()">測試本機音訊延遲</button></div></div>
 <div class="card"><div class="sec-hd">終點錄影設定</div><div><span class="lbl">終點青色判定線位置</span><div id="ddLine" class="csel"></div></div></div>
-<div class="card"><div class="sec-hd">操作反饋設定</div><div><span class="lbl">操作微震動反饋 (需開啟系統觸覺回饋)</span><div class="seg"><div id="vibOn" class="seg-btn" onclick="setVibEnabled(true)">開啟</div><div id="vibOff" class="seg-btn" onclick="setVibEnabled(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">操作輕量提示音 (發令時自動靜音)</span><div class="seg"><div id="sndOn" class="seg-btn" onclick="setSndEnabled(true)">開啟</div><div id="sndOff" class="seg-btn" onclick="setSndEnabled(false)">關閉</div></div></div></div>
+<div class="card"><div class="sec-hd">操作反饋設定</div><div><span class="lbl">操作微震動反饋 (需開啟系統觸覺回饋)</span><div class="seg"><function closeDrops(){document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open'))}
+document.addEventListener('click',e=>{if(!e.target.closest('.csel'))closeDrops()});
+function toggleDrop(id){const el=document.getElementById(id),was=el.classList.contains('open');closeDrops();if(!was)el.classList.add('open')}
+function buildDropHtml(id,curVal,scope){const opts=getFilteredDists();const curD=opts.find(x=>x.v===String(curVal))||DISTS.find(x=>x.v===String(curVal))||opts[0]||{v:'100',l:'100 公尺'};return `<div class="csel-btn" onclick="toggleDrop('${id}')"><span>${curD.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${opts.map(o=>`<div class="csel-opt ${o.v===curD.v?'on':''}" onclick="setScopeDist('${scope}','${o.v}')"><span>${o.l}</span>${o.v===curD.v?'<span>✓</span>':''}</div>`).join('')}</div>`}
+function renderDrops(){document.getElementById('dd1').innerHTML=buildDropHtml('dd1',cfg.gunDist,'gun');document.getElementById('dd2').innerHTML=buildDropHtml('dd2',cfg.finDist,'fin');document.getElementById('dd3').innerHTML=buildDropHtml('dd3',cfg.dist,'default');const curL=LINES.find(x=>x.v===cfg.linePos)||LINES[2];document.getElementById('ddLine').innerHTML=`<div class="csel-btn" onclick="toggleDrop('ddLine')"><span>${curL.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${LINES.map(o=>`<div class="csel-opt ${o.v===cfg.linePos?'on':''}" onclick="setLine('${o.v}')"><span>${o.l}</span>${o.v===cfg.linePos?'<span>✓</span>':''}</div>`).join('')}</div>`}
+function toggleDistCat(cat){const key=cat==='short'?'showShort':cat==='mid'?'showMid':'showLong';const next=!cfg[key];if(!next&&((key==='showShort'&&!cfg.showMid&&!cfg.showLong)||(key==='showMid'&&!cfg.showShort&&!cfg.showLong)||(key==='showLong'&&!cfg.showShort&&!cfg.showMid)))return msg('至少需保留一種距離類別');cfg[key]=next;const opts=getFilteredDists(),fallback=opts[0].v;if(!opts.some(o=>o.v===String(cfg.gunDist)))cfg.gunDist=fallback;if(!opts.some(o=>o.v===String(cfg.finDist)))cfg.finDist=fallback;if(!opts.some(o=>o.v===String(cfg.dist)))cfg.dist=fallback;saveCfg();renderSettings();renderDrops()}
+function setScopeDist(scope,v){const val=String(safeMeters(v));if(scope==='gun')cfg.gunDist=val;else if(scope==='fin')cfg.finDist=val;else{cfg.dist=val;cfg.gunDist=val;cfg.finDist=val}saveCfg();closeDrops();renderDrops()}
+function setLine(v){tapVib(false);cfg.linePos=String(v);saveCfg();closeDrops();renderDrops();document.getElementById('fline').style.left=cfg.linePos+'%';msg('判定線已調整至 '+cfg.linePos+'%')}
+function savePrep(v){cfg.prep=v===''?0:Math.max(0,Math.min(60,+v));saveCfg()}
+function setAutoCopy(v){cfg.autoCopy=!!v;saveCfg();renderSettings()}
+function setMicTrig(v){cfg.micTrig=!!v;saveCfg();renderSettings();msg(v?'已開啟麥克風聲學觸發':'已關閉收音，開槍直接套用補償')}
+function saveTrigThresh(v){
+  let next=v!==undefined?Math.max(20,Math.min(240,+v||80)):getTrigThresh();
+  if(next>=75&&next<=85)next=80;
+  const changed80=(next===80&&cfg.trigThresh!==80);
+  cfg.trigThresh=next;saveCfg();
+  const tr=document.getElementById('trigRange'),tl=document.getElementById('trigValLbl');
+  if(tr)tr.value=next;if(tl)tl.innerText=String(next);
+  if(changed80)tapVib(false);
+  syncThreshLine();
+}
+function snapTrig80(){if(!cfg.micTrig)return;saveTrigThresh(80);msg('觸發門檻已吸附至 80')}
+function setCompMode(m){cfg.compMode=m;saveCfg();renderSettings()}
+function saveCustomComp(v){cfg.customComp=v===''?0:Math.max(0,+v);saveCfg()}
+function toggleGunInt(){tapVib(false);cfg.gunIntEnabled=!cfg.gunIntEnabled;if(cfg.gunIntEnabled&&(+cfg.sets||1)<2)cfg.sets=3;saveCfg();updateIntUI()}
+function toggleFinInt(){tapVib(false);cfg.finIntEnabled=!cfg.finIntEnabled;if(cfg.finIntEnabled&&(+cfg.finSets||1)<2)cfg.finSets=Math.max(2,+cfg.sets||3);saveCfg();updateIntUI()}
+function setVibEnabled(v){cfg.vibEnabled=!!v;saveCfg();renderSettings();if(v){const ok=!!(navigator.vibrate&&navigator.vibrate(60));msg(ok?'已開啟微震動反饋':'已開啟（請確認系統觸覺回饋已開）')}else{msg('已關閉微震動反饋')}}
+function setSndEnabled(v){cfg.sndEnabled=!!v;saveCfg();renderSettings();msg(v?'已開啟輕量提示音':'已關閉輕量提示音')}
+function saveInterval(clamp){const se=document.getElementById('setsIn'),re=document.getElementById('restIn');let s=se.value===''?2:Math.min(50,+se.value),r=re.value===''?90:Math.min(1800,+re.value);if(clamp){s=Math.max(2,s||3);r=Math.max(5,r||90);se.value=s;re.value=r}cfg.sets=Math.max(2,s||3);cfg.rest=Math.max(5,r||90);saveCfg();updateIntUI()}
+function saveFinSets(clamp){const fe=document.getElementById('finSetsIn');let s=fe.value===''?2:Math.min(50,+fe.value);if(clamp){s=Math.max(2,s||3);fe.value=s}cfg.finSets=Math.max(2,s||3);saveCfg();updateIntUI()}
+div id="vibOn" class="seg-btn" onclick="setVibEnabled(true)">開啟</div><div id="vibOff" class="seg-btn" onclick="setVibEnabled(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">操作輕量提示音 (發令時自動靜音)</span><div class="seg"><div id="sndOn" class="seg-btn" onclick="setSndEnabled(true)">開啟</div><div id="sndOff" class="seg-btn" onclick="setSndEnabled(false)">關閉</div></div></div></div>
 <div class="card" style="border-color:#00f5d455"><div class="sec-hd">資料管理</div><div style="font-size:12px;color:#8b95a5;margin-bottom:10px;line-height:1.4">匯出或還原全部起點、終點與歷史成績；也可刪除全部資料並恢復預設設定。</div><div class="bgrid" style="margin-bottom:8px"><button class="btn out" onclick="exportAllData()">全部匯出</button><button class="btn mint" onclick="pasteCodeDirect()">全部匯入</button></div><button class="btn danger" style="margin-top:0" onclick="askPurgeAll()">刪除全部資料並恢復預設設定</button></div>
 </div>
 <div id="mbar" class="mbar"><button id="mExp" class="btn out" onclick="exportSel(false)">複製代碼 (0)</button><button id="mExpDel" class="btn mint" onclick="exportSel(true)">複製並刪除 (0)</button><button id="mDel" class="btn danger" onclick="askDelSel()">刪除 (0)</button></div>
+<div id="stopIntModal" class="modal-bg" onclick="closeStopIntModal()"><div class="modal" style="border-color:#ef444488" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f87171;margin-bottom:6px">確認停止間歇課表</div><div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5">確定要停止目前的間歇發令課表嗎？尚未完成的組數倒數將取消。</div><div class="bgrid"><button class="btn" onclick="closeStopIntModal()">取消</button><button class="btn danger" onclick="confirmStopInterval()">確認停止</button></div></div></div>
 <div id="delModal" class="modal-bg" onclick="closeDelModal()"><div class="modal" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f1f5f9;margin-bottom:6px">確認刪除</div><div id="delDesc" style="font-size:13px;color:#8b95a5;margin-bottom:14px"></div><div class="bgrid"><button class="btn" onclick="closeDelModal()">取消</button><button class="btn danger" onclick="confirmDelSel()">確認刪除</button></div></div></div>
 <div id="purgeModal" class="modal-bg" onclick="closePurgeModal()"><div class="modal" style="border-color:#ef444488" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#f87171;margin-bottom:6px">警告：刪除全部資料並恢復預設設定</div><div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5">此動作將永久刪除所有<b>起點發令</b>、<b>終點衝線暫存</b>與<b>歷史成績 PB</b>，並將所有設定恢復預設值，且無法復原。</div><div class="bgrid"><button class="btn" onclick="closePurgeModal()">取消</button><button id="purgeOkBtn" class="btn danger" onclick="confirmPurgeAll()" disabled>請等待 3 秒...</button></div></div></div>
 <div id="mismatchModal" class="modal-bg" onclick="closeMismatchModal()"><div class="modal" style="border-color:#fbbf2488" onclick="event.stopPropagation()"><div style="font-size:16px;font-weight:800;color:#fbbf24;margin-bottom:6px">起終點距離不同</div><div style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5">找不到相同距離的紀錄，但偵測到起點與終點的設定距離不一致。是否強制配對？（進入預覽後可手動點選要套用起點或終點距離）</div><div class="bgrid"><button class="btn" onclick="closeMismatchModal()">取消</button><button class="btn mint" onclick="forceMismatchMatch()">強制配對並選擇距離</button></div></div></div>
@@ -187,7 +218,7 @@ function formatPlainReport(items){const all=getList('logs'),pbMap={};all.forEach
 const DISTS=[{v:'30',l:'30 公尺',cat:'short'},{v:'50',l:'50 公尺',cat:'short'},{v:'60',l:'60 公尺',cat:'short'},{v:'100',l:'100 公尺',cat:'short'},{v:'200',l:'200 公尺',cat:'short'},{v:'400',l:'400 公尺',cat:'mid'},{v:'800',l:'800 公尺',cat:'mid'},{v:'1500',l:'1500 公尺',cat:'mid'},{v:'3000',l:'3000 公尺',cat:'long'},{v:'5000',l:'5000 公尺',cat:'long'}];
 const LINES=[{v:'30',l:'偏左 30%'},{v:'40',l:'微左 40%'},{v:'50',l:'正中央 50% (預設)'},{v:'60',l:'微右 60%'},{v:'70',l:'偏右 70%'}];
 const DEF_CFG={dist:'100',gunDist:'100',finDist:'100',showShort:true,showMid:false,showLong:false,prep:5,autoCopy:true,micTrig:true,trigThresh:80,compMode:'auto',customComp:200,latLog:[],linePos:'50',gunIntEnabled:false,finIntEnabled:false,sets:3,finSets:3,rest:90,vibEnabled:true,sndEnabled:true};
-let off=0,ctx,ana,mic,camStream=null,mr=null,cks=[],cam=0,rStart=0,realDur=0,ff=0,fps=60,wl=null,tt=null,selScope='',selSet=new Set(),rawCur='guns',matches=[],pendingMatchGid='',gunBusy=false,seqTimers=[],intTimer=null,intCur=0,curGid='',activeGunDist='',recTick=null,blobUrl='',latestCode='',purgeTimer=null,lastVibTs=0,importedGunTs=[],longMarks=[],curMarkIdx=0,tlRaf=null,scrubDragging=false;
+let off=0,ctx,ana,mic,camStream=null,mr=null,cks=[],cam=0,rStart=0,realDur=0,ff=0,fps=60,wl=null,tt=null,selScope='',selSet=new Set(),rawCur='guns',matches=[],pendingMatchGid='',gunBusy=false,intPaused=false,resumeFn=null,seqTimers=[],intTimer=null,intCur=0,curGid='',activeGunDist='',recTick=null,blobUrl='',latestCode='',purgeTimer=null,lastVibTs=0,importedGunTs=[],longMarks=[],curMarkIdx=0,tlRaf=null,scrubDragging=false;
 let cfg=Object.assign({},DEF_CFG,JSON.parse(localStorage.getItem('sp_cfg')||'{}'));
 if(!cfg.gunDist)cfg.gunDist=cfg.dist||'100';if(!cfg.finDist)cfg.finDist=cfg.dist||'100';
 function saveCfg(){localStorage.setItem('sp_cfg',JSON.stringify(cfg))}
@@ -203,36 +234,6 @@ function nowStamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `${
 function fmtTimeMs(ms){const d=new Date(Number(ms));if(!isValidMs(ms)||isNaN(d.getTime()))return '--:--:--.--';const p=n=>String(n).padStart(2,'0');return `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3,'0').slice(0,2)}`}
 function fmtPace(sec,m){const meters=safeMeters(m),s=Number(sec);if(!isFinite(s)||s<=0)return "--'--\"/km";const spk=Math.round(s/(meters/1000)),mm=Math.floor(spk/60),ss=String(spk%60).padStart(2,'0');return `${mm}'${ss}"/km`}
 function fmtSplit(sec,m){const meters=safeMeters(m),s=Number(sec);if(!isFinite(s)||s<=0)return '--.--s';return (s/(meters/100)).toFixed(2)+'s'}
-function closeDrops(){document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open'))}
-document.addEventListener('click',e=>{if(!e.target.closest('.csel'))closeDrops()});
-function toggleDrop(id){const el=document.getElementById(id),was=el.classList.contains('open');closeDrops();if(!was)el.classList.add('open')}
-function buildDropHtml(id,curVal,scope){const opts=getFilteredDists();const curD=opts.find(x=>x.v===String(curVal))||DISTS.find(x=>x.v===String(curVal))||opts[0]||{v:'100',l:'100 公尺'};return `<div class="csel-btn" onclick="toggleDrop('${id}')"><span>${curD.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${opts.map(o=>`<div class="csel-opt ${o.v===curD.v?'on':''}" onclick="setScopeDist('${scope}','${o.v}')"><span>${o.l}</span>${o.v===curD.v?'<span>✓</span>':''}</div>`).join('')}</div>`}
-function renderDrops(){document.getElementById('dd1').innerHTML=buildDropHtml('dd1',cfg.gunDist,'gun');document.getElementById('dd2').innerHTML=buildDropHtml('dd2',cfg.finDist,'fin');document.getElementById('dd3').innerHTML=buildDropHtml('dd3',cfg.dist,'default');const curL=LINES.find(x=>x.v===cfg.linePos)||LINES[2];document.getElementById('ddLine').innerHTML=`<div class="csel-btn" onclick="toggleDrop('ddLine')"><span>${curL.l}</span><span class="csel-arr">▼</span></div><div class="csel-list">${LINES.map(o=>`<div class="csel-opt ${o.v===cfg.linePos?'on':''}" onclick="setLine('${o.v}')"><span>${o.l}</span>${o.v===cfg.linePos?'<span>✓</span>':''}</div>`).join('')}</div>`}
-function toggleDistCat(cat){const key=cat==='short'?'showShort':cat==='mid'?'showMid':'showLong';const next=!cfg[key];if(!next&&((key==='showShort'&&!cfg.showMid&&!cfg.showLong)||(key==='showMid'&&!cfg.showShort&&!cfg.showLong)||(key==='showLong'&&!cfg.showShort&&!cfg.showMid)))return msg('至少需保留一種距離類別');cfg[key]=next;const opts=getFilteredDists(),fallback=opts[0].v;if(!opts.some(o=>o.v===String(cfg.gunDist)))cfg.gunDist=fallback;if(!opts.some(o=>o.v===String(cfg.finDist)))cfg.finDist=fallback;if(!opts.some(o=>o.v===String(cfg.dist)))cfg.dist=fallback;saveCfg();renderSettings();renderDrops()}
-function setScopeDist(scope,v){const val=String(safeMeters(v));if(scope==='gun')cfg.gunDist=val;else if(scope==='fin')cfg.finDist=val;else{cfg.dist=val;cfg.gunDist=val;cfg.finDist=val}saveCfg();closeDrops();renderDrops()}
-function setLine(v){tapVib(false);cfg.linePos=String(v);saveCfg();closeDrops();renderDrops();document.getElementById('fline').style.left=cfg.linePos+'%';msg('判定線已調整至 '+cfg.linePos+'%')}
-function savePrep(v){cfg.prep=v===''?0:Math.max(0,Math.min(60,+v));saveCfg()}
-function setAutoCopy(v){cfg.autoCopy=!!v;saveCfg();renderSettings()}
-function setMicTrig(v){cfg.micTrig=!!v;saveCfg();renderSettings();msg(v?'已開啟麥克風聲學觸發':'已關閉收音，開槍直接套用補償')}
-function saveTrigThresh(v){
-  let next=v!==undefined?Math.max(20,Math.min(240,+v||80)):getTrigThresh();
-  if(next>=75&&next<=85)next=80;
-  const changed80=(next===80&&cfg.trigThresh!==80);
-  cfg.trigThresh=next;saveCfg();
-  const tr=document.getElementById('trigRange'),tl=document.getElementById('trigValLbl');
-  if(tr)tr.value=next;if(tl)tl.innerText=String(next);
-  if(changed80)tapVib(false);
-  syncThreshLine();
-}
-function snapTrig80(){if(!cfg.micTrig)return;saveTrigThresh(80);msg('觸發門檻已吸附至 80')}
-function setCompMode(m){cfg.compMode=m;saveCfg();renderSettings()}
-function saveCustomComp(v){cfg.customComp=v===''?0:Math.max(0,+v);saveCfg()}
-function toggleGunInt(){tapVib(false);cfg.gunIntEnabled=!cfg.gunIntEnabled;if(cfg.gunIntEnabled&&(+cfg.sets||1)<2)cfg.sets=3;saveCfg();updateIntUI()}
-function toggleFinInt(){tapVib(false);cfg.finIntEnabled=!cfg.finIntEnabled;if(cfg.finIntEnabled&&(+cfg.finSets||1)<2)cfg.finSets=Math.max(2,+cfg.sets||3);saveCfg();updateIntUI()}
-function setVibEnabled(v){cfg.vibEnabled=!!v;saveCfg();renderSettings();if(v){const ok=!!(navigator.vibrate&&navigator.vibrate(60));msg(ok?'已開啟微震動反饋':'已開啟（請確認系統觸覺回饋已開）')}else{msg('已關閉微震動反饋')}}
-function setSndEnabled(v){cfg.sndEnabled=!!v;saveCfg();renderSettings();msg(v?'已開啟輕量提示音':'已關閉輕量提示音')}
-function saveInterval(clamp){const se=document.getElementById('setsIn'),re=document.getElementById('restIn');let s=se.value===''?2:Math.min(50,+se.value),r=re.value===''?90:Math.min(1800,+re.value);if(clamp){s=Math.max(2,s||3);r=Math.max(5,r||90);se.value=s;re.value=r}cfg.sets=Math.max(2,s||3);cfg.rest=Math.max(5,r||90);saveCfg();updateIntUI()}
-function saveFinSets(clamp){const fe=document.getElementById('finSetsIn');let s=fe.value===''?2:Math.min(50,+fe.value);if(clamp){s=Math.max(2,s||3);fe.value=s}cfg.finSets=Math.max(2,s||3);saveCfg();updateIntUI()}
 function updateIntUI(){
   const gOn=!!cfg.gunIntEnabled,fOn=!!cfg.finIntEnabled,gs=Math.max(2,+cfg.sets||3),fs=Math.max(2,+cfg.finSets||gs),r=Math.max(5,+cfg.rest||90);
   const gSw=document.getElementById('gunIntSw'),gDot=document.getElementById('gunIntDot'),gPan=document.getElementById('gunIntPanel');
@@ -243,7 +244,11 @@ function updateIntUI(){
   if(se&&document.activeElement!==se)se.value=gs;if(re&&document.activeElement!==re)re.value=r;if(fe&&document.activeElement!==fe)fe.value=fs;
   document.getElementById('intTag').innerText=gOn?`間歇 ${gs} 組 · 休 ${r}s`:'單次發令';
   document.getElementById('finIntTag').innerText=fOn?`長錄影 (${fs} 組)`:'單次錄影';
-  if(!gunBusy)document.getElementById('fbtn').innerText=gOn?`開始間歇發令 (共 ${gs} 組)`:'開始倒數發令';
+  const fb=document.getElementById('fbtn');
+  if(fb){
+    if(gunBusy&&gOn){fb.disabled=false;fb.innerText=intPaused?'繼續間歇發令':'暫停間歇'}
+    else if(!gunBusy){fb.disabled=false;fb.innerText=gOn?`開始間歇發令 (共 ${gs} 組)`:'開始倒數發令'}
+  }
   if(!mr||mr.state==='inactive'){document.getElementById('rbtn').innerText=fOn?`開始長錄影 (共 ${fs} 組)`:'開始終點錄影';document.getElementById('rbtn').className='btn mint'}
 }
 function renderSettings(){
@@ -288,33 +293,81 @@ function setLatestCode(items,info,autoCp){latestCode=encodeSyncCode('guns',items
 function copyShort(code){tapVib(false);if(!code||!code.startsWith('S2'))return msg('無有效代碼');try{navigator.clipboard.writeText(code)}catch(e){}msg(`已複製代碼 (${code.length}字元)`)}
 function copyLatestCode(){copyShort(latestCode)}
 function clearSeqTimers(){seqTimers.forEach(x=>clearTimeout(x));seqTimers=[];clearInterval(intTimer)}
-function stopInterval(){tapVib(false);gunBusy=false;curGid='';activeGunDist='';clearSeqTimers();document.getElementById('stopIntBtn').style.display='none';document.getElementById('fbtn').disabled=false;document.getElementById('st').style.color='#f1f5f9';document.getElementById('st').innerText='已停止發令';document.getElementById('hint').innerText='各就位 → 預備 → 開始';updateIntUI();msg('已停止發令')}
+function askStopInterval(){tapVib(true);if(!gunBusy)return;document.getElementById('stopIntModal').classList.add('open')}
+function closeStopIntModal(){document.getElementById('stopIntModal').classList.remove('open')}
+function confirmStopInterval(){
+  tapVib(false);closeStopIntModal();gunBusy=false;intPaused=false;resumeFn=null;curGid='';activeGunDist='';clearSeqTimers();
+  document.getElementById('stopIntBtn').style.display='none';document.getElementById('fbtn').disabled=false;
+  document.getElementById('st').style.color='#f1f5f9';document.getElementById('st').innerText='已停止發令';document.getElementById('hint').innerText='各就位 → 預備 → 開始';
+  updateIntUI();msg('已停止間歇課表');
+}
+function togglePauseInterval(){
+  tapVib(false);if(!gunBusy||!cfg.gunIntEnabled)return;
+  if(!intPaused){
+    intPaused=true;clearSeqTimers();
+    document.getElementById('st').style.color='#fbbf24';document.getElementById('st').innerText='間歇已暫停';
+    document.getElementById('hint').innerText='按「繼續間歇發令」從目前進度接續';
+    updateIntUI();msg('已暫停間歇發令');
+  }else{
+    intPaused=false;updateIntUI();msg('繼續間歇發令');
+    if(typeof resumeFn==='function')resumeFn();
+  }
+}
+function onGunMainBtn(){
+  if(gunBusy&&cfg.gunIntEnabled){togglePauseInterval();return}
+  runGun();
+}
 function fireOnce(lbl,gid,dVal,onDone){
   const st=document.getElementById('st');st.style.color='#f1f5f9';st.innerText=lbl?`${lbl} · 各就位`:'各就位';tone(1000,.75);
   seqTimers.push(setTimeout(()=>{
-    if(!gunBusy)return;st.innerText=lbl?`${lbl} · 預備`:'預備';tone(1400,.12,0);tone(1400,.12,.25);
+    if(!gunBusy||intPaused)return;st.innerText=lbl?`${lbl} · 預備`:'預備';tone(1400,.12,0);tone(1400,.12,.25);
     seqTimers.push(setTimeout(()=>{
-      if(!gunBusy)return;const comp=getActiveComp(),shotAt=now();gun();
+      if(!gunBusy||intPaused)return;const comp=getActiveComp(),shotAt=now();gun();
       const done=ts=>{const item=addGunLog(ts,lbl||'單次',gid,dVal);st.style.color='#00f5d4';st.innerText=lbl?`${lbl} 開始！`:'開始！';if(onDone)onDone(item)};
       if(!cfg.micTrig||!ana){done(String(Math.round(shotAt+comp)));return}
       const b=new Uint8Array(ana.frequencyBinCount),thresh=getTrigThresh(),lim=Math.max(400,comp+200);let ok=0,gp=performance.now();
-      const lp=setInterval(()=>{if(!gunBusy){clearInterval(lp);return}const el=performance.now()-gp;if(el<6)return;ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}if(pk>=thresh&&!ok){ok=1;clearInterval(lp);const ts=String(Math.round(now())),ms=Math.round(el);if(ms>=20&&ms<=450){cfg.latLog.push(ms);if(cfg.latLog.length>30)cfg.latLog.shift();saveCfg()}done(ts)}},1);
-      seqTimers.push(setTimeout(()=>{if(!ok&&gunBusy){clearInterval(lp);done(String(Math.round(shotAt+comp)))}},lim));
+      const lp=setInterval(()=>{if(!gunBusy||intPaused){clearInterval(lp);return}const el=performance.now()-gp;if(el<6)return;ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}if(pk>=thresh&&!ok){ok=1;clearInterval(lp);const ts=String(Math.round(now())),ms=Math.round(el);if(ms>=20&&ms<=450){cfg.latLog.push(ms);if(cfg.latLog.length>30)cfg.latLog.shift();saveCfg()}done(ts)}},1);
+      seqTimers.push(setTimeout(()=>{if(!ok&&gunBusy&&!intPaused){clearInterval(lp);done(String(Math.round(shotAt+comp)))}},lim));
     },1300+Math.random()*1100));
   },2500+Math.random()*1300));
 }
 async function runGun(){
   if(gunBusy)return;tapVib(false);wake();try{await ensureAudio(!!cfg.micTrig)}catch(e){return msg('請允許麥克風權限')}
-  gunBusy=true;clearSeqTimers();const btn=document.getElementById('fbtn'),st=document.getElementById('st'),hint=document.getElementById('hint');
+  gunBusy=true;intPaused=false;resumeFn=null;clearSeqTimers();const btn=document.getElementById('fbtn'),st=document.getElementById('st'),hint=document.getElementById('hint');
   const isInt=!!cfg.gunIntEnabled,total=isInt?Math.max(2,+cfg.sets||3):1,restSec=Math.max(5,+cfg.rest||90);
-  activeGunDist=String(safeMeters(cfg.gunDist||cfg.dist||'100'));let sec=Math.max(0,+cfg.prep||0);btn.disabled=true;st.style.color='#f1f5f9';
+  activeGunDist=String(safeMeters(cfg.gunDist||cfg.dist||'100'));let sec=Math.max(0,+cfg.prep||0);st.style.color='#f1f5f9';
   if(isInt){
-    curGid='G'+Date.now();intCur=1;const grpItems=[];document.getElementById('stopIntBtn').style.display='block';
-    const nextSet=()=>{if(!gunBusy)return;const lbl=`第 ${intCur}/${total} 組`;hint.innerText=`間歇課表進行中（${activeGunDist}m · 組休 ${restSec}s）`;fireOnce(lbl,curGid,activeGunDist,item=>{if(!gunBusy)return;grpItems.push(item);const doneAll=intCur>=total;setLatestCode(grpItems,doneAll?`整組 ${total} 發短碼`:`已發 ${intCur}/${total} 組`,doneAll);if(doneAll){gunBusy=false;curGid='';activeGunDist='';document.getElementById('stopIntBtn').style.display='none';btn.disabled=false;hint.innerText='已存入起終暫存頁';updateIntUI();msg(cfg.autoCopy?`已完成 ${total} 組並自動複製短碼`:`已完成全部 ${total} 組發令`);return}intCur++;let r=restSec;intTimer=setInterval(()=>{if(!gunBusy){clearInterval(intTimer);return}if(--r<=0){clearInterval(intTimer);nextSet()}else{st.style.color='#f1f5f9';st.innerText=`組休倒數 (${r}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`}},1000)})};
-    if(sec<=0){nextSet();return}st.innerText=`準備階段 (${sec}s)`;intTimer=setInterval(()=>{if(!gunBusy){clearInterval(intTimer);return}if(--sec<=0){clearInterval(intTimer);nextSet()}else{st.innerText=`準備階段 (${sec}s)`}},1000);
+    curGid='G'+Date.now();intCur=1;const grpItems=[];document.getElementById('stopIntBtn').style.display='block';updateIntUI();
+    const runRest=rSec=>{
+      let r=rSec;
+      const stepRest=()=>{
+        if(!gunBusy||intPaused)return;
+        if(--r<=0){clearInterval(intTimer);resumeFn=null;nextSet()}
+        else{st.style.color='#f1f5f9';st.innerText=`組休倒數 (${r}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`;resumeFn=()=>runRest(r)}
+      };
+      resumeFn=()=>runRest(r);
+      intTimer=setInterval(stepRest,1000);
+    };
+    const nextSet=()=>{
+      if(!gunBusy||intPaused)return;
+      const lbl=`第 ${intCur}/${total} 組`;hint.innerText=`間歇課表進行中（${activeGunDist}m · 組休 ${restSec}s）`;
+      resumeFn=nextSet;
+      fireOnce(lbl,curGid,activeGunDist,item=>{
+        if(!gunBusy)return;grpItems.push(item);const doneAll=intCur>=total;
+        setLatestCode(grpItems,doneAll?`整組 ${total} 發短碼`:`已發 ${intCur}/${total} 組`,doneAll);
+        if(doneAll){gunBusy=false;intPaused=false;resumeFn=null;curGid='';activeGunDist='';document.getElementById('stopIntBtn').style.display='none';hint.innerText='已存入起終暫存頁';updateIntUI();msg(cfg.autoCopy?`已完成 ${total} 組並自動複製短碼`:`已完成全部 ${total} 組發令`);return}
+        intCur++;st.style.color='#f1f5f9';st.innerText=`組休倒數 (${restSec}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`;runRest(restSec);
+      });
+    };
+    if(sec<=0){nextSet();return}
+    const runPrep=()=>{
+      st.innerText=`準備階段 (${sec}s)`;resumeFn=runPrep;
+      intTimer=setInterval(()=>{if(!gunBusy||intPaused)return;if(--sec<=0){clearInterval(intTimer);resumeFn=null;nextSet()}else{st.innerText=`準備階段 (${sec}s)`;resumeFn=runPrep}},1000);
+    };
+    runPrep();
   }else{
-    curGid='';hint.innerText='各就位 → 預備 → 開始';const go=()=>fireOnce('','',activeGunDist,item=>{gunBusy=false;activeGunDist='';setLatestCode([item],`${item.d}m · ${fmtTimeMs(item.ts)}`,true);hint.innerText='已存入起終暫存頁';btn.disabled=false;updateIntUI();if(cfg.autoCopy)msg('已自動複製起跑短碼')});
-    if(sec<=0){go();return}st.innerText=`準備階段 (${sec}s)`;intTimer=setInterval(()=>{if(!gunBusy){clearInterval(intTimer);return}if(--sec<=0){clearInterval(intTimer);go()}else{st.innerText=`準備階段 (${sec}s)`}},1000);
+    btn.disabled=true;curGid='';hint.innerText='各就位 → 預備 → 開始';const go=()=>fireOnce('','',activeGunDist,item=>{gunBusy=false;activeGunDist='';setLatestCode([item],`${item.d}m · ${fmtTimeMs(item.ts)}`,true);hint.innerText='已存入起終暫存頁';btn.disabled=false;updateIntUI();if(cfg.autoCopy)msg('已自動複製起跑短碼')});
+    if(sec<=0){go();return}st.innerText=`準備階段 (${sec}s)`;intTimer=setInterval(()=>{if(!gunBusy)return;if(--sec<=0){clearInterval(intTimer);go()}else{st.innerText=`準備階段 (${sec}s)`}},1000);
   }
 }
 function meter(){const b=new Uint8Array(ana.frequencyBinCount);(function l(){ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){let v=Math.abs(b[i]-128);if(v>pk)pk=v}document.getElementById('bar').style.width=Math.min(100,(pk/128)*100)+'%';requestAnimationFrame(l)})()}
@@ -489,7 +542,7 @@ function applyDecodedItems(parsed){
   if(!parsed.length)return {added:0,firstKind:''};let added=0;
   ['guns','fins'].forEach(k=>{const sub=parsed.filter(x=>x.kind===k).map(x=>x.item);if(!sub.length)return;const l=getList(k),seen=new Set(l.map(x=>String(x.ts))),fresh=[];sub.forEach(it=>{if(isValidMs(it.ts)&&!seen.has(it.ts)){seen.add(it.ts);fresh.push(it);added++}});if(fresh.length)setList(k,fresh.concat(l))});
   const subLogs=parsed.filter(x=>x.kind==='logs').map(x=>x.item);
-  if(subLogs.length){const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}`)),fresh=[];subLogs.forEach(it=>{const key=`${it.t}|${it.d}|${Number(it.s).toFixed(2)}`;if(Number(it.s)>0&&!seen.has(key)){seen.add(key);fresh.push(it);added++}});if(fresh.length)setList('logs',fresh.concat(l))}
+  if(subLogs.length){const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}`)),fresh=[];subLogs.forEach(it=>{const key=`${it.t}|${x.d}|${Number(it.s).toFixed(2)}`;if(Number(it.s)>0&&!seen.has(key)){seen.add(key);fresh.push(it);added++}});if(fresh.length)setList('logs',fresh.concat(l))}
   return {added,firstKind:parsed[0].kind};
 }
 function finishImportRoute(res){if(res.firstKind==='logs'){nav('p2',document.querySelectorAll('.nitem')[2]);msg(res.added?`已還原 ${res.added} 筆歷史成績`:'備份碼內成績皆已存在')}else{nav('p4',document.querySelectorAll('.nitem')[1]);if(res.firstKind!==rawCur)subTab(res.firstKind);else renderRaw();msg(res.added?`已還原 ${res.added} 筆同步數據`:'短碼內數據皆已存在')}}
