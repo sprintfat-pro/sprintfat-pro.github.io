@@ -446,6 +446,11 @@ function showPbMedalAnimation(sec,distLabel){
     return {sx:cx+x1*scale,sy:cy+y2*scale,scale,depth:z2};
   };
   const idxOrLine=(g,p,i)=>{if(i===0)g.moveTo(p.sx,p.sy);else g.lineTo(p.sx,p.sy)};
+  const traceOuterPts=(pts)=>{
+    g.beginPath();
+    pts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
+    g.closePath();
+  };
   const drawDiscFace=(isFront,yaw,pitch,zShift,sweepT)=>{
     const steps=64,fz=isFront?halfT:-halfT;
     const pts=[];
@@ -456,9 +461,7 @@ function showPbMedalAnimation(sec,distLabel){
       pts.push(project(wx,ly,fz,yaw,pitch,zShift));
     }
     g.save();
-    g.beginPath();
-    pts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
-    g.closePath();
+    traceOuterPts(pts);
     const grad=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
     grad.addColorStop(0,'#fff7c2');
     grad.addColorStop(0.45,'#ffd54f');
@@ -525,9 +528,7 @@ function showPbMedalAnimation(sec,distLabel){
     if(sweepT>0&&sweepT<1){
       const bandX=(sweepT*2.6-0.8)*R;
       g.save();
-      g.beginPath();
-      pts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
-      g.closePath();
+      traceOuterPts(pts);
       g.clip();
       g.translate(cx,cy);
       g.rotate(-0.45);
@@ -905,8 +906,30 @@ async function stashFinish(){tapVib(false);const pb=document.getElementById('pb'
 function subTab(k){exitSel();rawCur=k;document.getElementById('st1').className='tab'+(k==='guns'?' on':'');document.getElementById('st2').className='tab'+(k==='fins'?' on':'');renderRaw()}
 function getWindowForMeters(m){if(m<=60)return [0.5,35];if(m<=200)return [1.5,90];if(m<=400)return [10,240];return [30,7200]}
 function buildMatches(g,f,allowMismatch){
-  const usedFin=new Set(),out=[];let minFinIdx=0;
-  g.forEach(s=>{const st=+s.ts,gm=safeMeters(s.d);let bestIdx=-1,bestDt=Infinity,bestFm=gm;for(let idx=minFinIdx;idx<f.length;idx++){if(usedFin.has(idx))continue;const fm=safeMeters(f[idx].d);if(!allowMismatch&&gm!==fm)continue;const win=getWindowForMeters(allowMismatch?Math.min(gm,fm):gm),maxWin=allowMismatch?Math.max(getWindowForMeters(gm)[1],getWindowForMeters(fm)[1]):win[1],dt=(+f[idx].ts-st)/1000;if(dt<win[0])continue;if(dt>maxWin){if(!allowMismatch)break;continue}if(dt<bestDt){bestDt=dt;bestIdx=idx;bestFm=fm;break}}if(bestIdx>=0){usedFin.add(bestIdx);while(minFinIdx<f.length&&usedFin.has(minFinIdx))minFinIdx++;const dtVal=Math.max(0.01,+bestDt.toFixed(2));out.push({t:f[bestIdx].t||s.t,d:gm+'m',m:gm,gm,fm:bestFm,mismatch:gm!==fm,s:dtVal,st:s.ts,ft:f[bestIdx].ts,gid:s.gid||f[bestIdx].gid||'',on:true})}});
+  const usedFin=new Set(),out=[];
+  g.forEach(s=>{
+    const st=+s.ts,gm=safeMeters(s.d);
+    let bestIdx=-1,bestScore=Infinity,bestDt=0,bestFm=gm;
+    for(let idx=0;idx<f.length;idx++){
+      if(usedFin.has(idx))continue;
+      const fm=safeMeters(f[idx].d);
+      if(!allowMismatch&&gm!==fm)continue;
+      const winG=getWindowForMeters(gm),winF=getWindowForMeters(fm);
+      const minWin=allowMismatch?Math.min(winG[0],winF[0]):winG[0];
+      const maxWin=allowMismatch?Math.max(winG[1],winF[1]):winG[1];
+      const dt=(+f[idx].ts-st)/1000;
+      if(dt<minWin||dt>maxWin)continue;
+      const mid=(winG[0]+winG[1])*0.5;
+      const distPenalty=(gm===fm)?0:15;
+      const score=Math.abs(dt-mid)+distPenalty;
+      if(score<bestScore){bestScore=score;bestDt=dt;bestIdx=idx;bestFm=fm}
+    }
+    if(bestIdx>=0){
+      usedFin.add(bestIdx);
+      const dtVal=Math.max(0.01,+bestDt.toFixed(2));
+      out.push({t:f[bestIdx].t||s.t,d:gm+'m',m:gm,gm,fm:bestFm,mismatch:gm!==bestFm,s:dtVal,st:s.ts,ft:f[bestIdx].ts,gid:s.gid||f[bestIdx].gid||'',on:true});
+    }
+  });
   return out;
 }
 function openMatch(targetGid,force){
@@ -978,7 +1001,7 @@ function applyDecodedItems(parsed){
   if(!parsed.length)return {added:0,firstKind:''};let added=0;
   ['guns','fins'].forEach(k=>{const sub=parsed.filter(x=>x.kind===k).map(x=>x.item);if(!sub.length)return;const l=getList(k),seen=new Set(l.map(x=>String(x.ts))),fresh=[];sub.forEach(it=>{if(isValidMs(it.ts)&&!seen.has(it.ts)){seen.add(it.ts);fresh.push(it);added++}});if(fresh.length)setList(k,fresh.concat(l))});
   const subLogs=parsed.filter(x=>x.kind==='logs').map(x=>x.item);
-  if(subLogs.length){const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}`)),fresh=[];subLogs.forEach(it=>{const key=`${it.t}|${x.d}|${Number(it.s).toFixed(2)}`;if(Number(it.s)>0&&!seen.has(key)){seen.add(key);fresh.push(it);added++}});if(fresh.length)setList('logs',fresh.concat(l))}
+  if(subLogs.length){const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}`)),fresh=[];subLogs.forEach(it=>{const key=`${it.t}|${it.d}|${Number(it.s).toFixed(2)}`;if(Number(it.s)>0&&!seen.has(key)){seen.add(key);fresh.push(it);added++}});if(fresh.length)setList('logs',fresh.concat(l))}
   return {added,firstKind:parsed[0].kind};
 }
 function finishImportRoute(res){if(res.firstKind==='logs'){nav('p2',document.querySelectorAll('.nitem')[2]);msg(res.added?`已還原 ${res.added} 筆歷史成績`:'備份碼內成績皆已存在')}else{nav('p4',document.querySelectorAll('.nitem')[1]);if(res.firstKind!==rawCur)subTab(res.firstKind);else renderRaw();msg(res.added?`已還原 ${res.added} 筆同步數據`:'短碼內數據皆已存在')}}
