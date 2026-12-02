@@ -135,7 +135,7 @@ input:disabled{opacity:.45;color:#94a3b8}
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.5.1</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.5.2</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
 <div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
 <div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div id="finIntSw" class="int-sw-row" onclick="toggleFinInt()"><span>間歇長錄影</span><div class="dcat-box"><div id="finIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="finIntPanel" class="int-panel"><div><span class="lbl">組數</span><input type="number" id="finSetsIn" min="2" max="50" oninput="saveFinSets(false)" onblur="saveFinSets(true)"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:7px" onclick="importGunToTimeline()">先導入起跑時間</button><button class="sbtn" style="padding:7px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div></div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="rec()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb" style="left:0%"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="singleAct"><button class="btn mint" onclick="stashFinish()">確認壓線並暫存</button></div><div id="intAct" style="display:none"><div id="gunDeltaLive" class="dt-live">未導入開槍時間 · 標記時間 0.00s</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="lbl" style="margin:0">拖動進度條或標記數字以調整衝線時間</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標記</button><button class="sbtn" onclick="removeLongTag()">- 減少標記</button></div></div><div id="longTagChips" class="mchips"></div><button class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">單次確認壓線暫存；長錄影停止後預設產生後段標記</div></div></div></div>
@@ -143,23 +143,16 @@ input:disabled{opacity:.45;color:#94a3b8}
 <div id="p2" class="page"><div id="pbCard" class="card" style="display:none"><div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:8px">個人最佳紀錄 (PB)</div><div id="pbs" class="pbgrid"></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>歷史紀錄</b><div id="logTools" style="display:flex;gap:6px"></div></div><div id="logs"></div></div></div>
 
 <div id="p3" class="page">
-<!-- 1. 距離 -->
 <div class="card"><div class="sec-hd">距離</div><div><span class="lbl">預設測試距離</span><div id="dd3" class="csel"></div></div><div style="margin-top:12px"><span class="lbl">距離列表包含類別</span><div class="dcat-row"><div id="catShort" class="dcat-btn on" onclick="toggleDistCat('short')"><span>短距離</span><div class="dcat-box"><div class="dcat-dot"></div></div></div><div id="catMid" class="dcat-btn" onclick="toggleDistCat('mid')"><span>中距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div><div id="catLong" class="dcat-btn" onclick="toggleDistCat('long')"><span>長距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div></div></div></div>
-<!-- 2. 時間 -->
 <div class="card"><div class="sec-hd">時間</div><div><span class="lbl">時間格式</span><div class="seg"><div id="fmtByDist" class="seg-btn" onclick="setTimeFormatMode('byDistance')">根據距離</div><div id="fmtFull" class="seg-btn" onclick="setTimeFormatMode('fullPrecision')">全精準</div></div></div><div style="margin-top:12px"><span class="lbl">單位顯示</span><div class="seg seg-3"><div id="unitOff" class="seg-btn" onclick="setUnitMode('off')">關</div><div id="unitS" class="seg-btn" onclick="setUnitMode('s')">s</div><div id="unitZh" class="seg-btn" onclick="setUnitMode('zh')">秒</div></div></div></div>
-<!-- 3. 訓練 -->
 <div class="card"><div class="sec-hd">訓練</div><div><span class="lbl">間歇訓練開關</span><div class="seg"><div id="intSwOn" class="seg-btn" onclick="setTrainIntEnabled(true)">開啟</div><div id="intSwOff" class="seg-btn" onclick="setTrainIntEnabled(false)">關閉</div></div></div></div>
-<!-- 4. 起點發令 -->
 <div class="card"><div class="sec-hd">起點發令</div><div><span class="lbl">準備階段緩衝 (秒)</span><input type="number" id="prepSet" min="0" max="60" oninput="savePrep(this.value)"></div><div style="margin-top:12px"><span class="lbl">槍響後自動複製同步短碼</span><div class="seg"><div id="cpOn" class="seg-btn" onclick="setAutoCopy(true)">開啟</div><div id="cpOff" class="seg-btn" onclick="setAutoCopy(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">麥克風聲學收音觸發 (關閉則開槍直接套用補償)</span><div class="seg"><div id="micTrigOn" class="seg-btn" onclick="setMicTrig(true)">開啟偵測</div><div id="micTrigOff" class="seg-btn" onclick="setMicTrig(false)">直接補償</div></div></div><div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">聲音觸發門檻 (20~240)</span><span id="trigValLbl" style="font-size:12px;font-family:monospace;color:#00f5d4;font-weight:700">80</span></div><input type="range" id="trigRange" min="20" max="240" step="5" oninput="saveTrigThresh(this.value)"><div class="trig-scale"><div class="trig-mark80" onclick="snapTrig80()"><div class="trig-tick"></div><span class="trig-num">80</span></div></div></div><div style="margin-top:10px"><span class="lbl">時間補償 (ms)</span><div style="display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center"><div class="seg"><div id="mAuto" class="seg-btn" onclick="setCompMode('auto')">自動</div><div id="mCust" class="seg-btn" onclick="setCompMode('custom')">自訂</div></div><div style="position:relative"><input type="number" id="compVal" min="0" max="1000" oninput="saveCustomComp(this.value)" style="padding-right:32px;text-align:right"><span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#8b95a5;font-family:monospace">ms</span></div></div><div id="compHint" style="font-size:12px;color:#8b95a5;margin-top:8px;line-height:1.4"></div><button id="tbtn" class="btn out" onclick="testLatency()">測試本機音訊延遲</button></div></div>
-<!-- 5. 終點錄影 -->
 <div class="card"><div class="sec-hd">終點錄影</div><div><span class="lbl">終點青色判定線位置</span><div id="ddLine" class="csel"></div></div></div>
-<!-- 6. 反饋 -->
 <div class="card"><div class="sec-hd">反饋</div><div><span class="lbl">操作微震動反饋 (需開啟系統觸覺回饋)</span><div class="seg"><div id="vibOn" class="seg-btn" onclick="setVibEnabled(true)">開啟</div><div id="vibOff" class="seg-btn" onclick="setVibEnabled(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">操作輕量提示音 (發令時自動靜音)</span><div class="seg"><div id="sndOn" class="seg-btn" onclick="setSndEnabled(true)">開啟</div><div id="sndOff" class="seg-btn" onclick="setSndEnabled(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">個人最佳獎牌動畫</span><div class="seg"><div id="pbAnimOn" class="seg-btn" onclick="setPbAnimEnabled(true)">開啟</div><div id="pbAnimOff" class="seg-btn" onclick="setPbAnimEnabled(false)">關閉</div></div><div id="pbAnimSubPanel" class="pb-subpanel" style="display:none"><div class="pb-subrow"><span style="font-size:12px;font-weight:700;color:#e2e8f0">音效</span><div class="seg" style="width:128px"><div id="pbSndOn" class="seg-btn" onclick="setPbSoundEnabled(true)">開啟</div><div id="pbSndOff" class="seg-btn" onclick="setPbSoundEnabled(false)">關閉</div></div></div><div class="pb-subrow"><span style="font-size:12px;font-weight:700;color:#e2e8f0">震動</span><div class="seg" style="width:128px"><div id="pbVibOn" class="seg-btn" onclick="setPbVibrationEnabled(true)">開啟</div><div id="pbVibOff" class="seg-btn" onclick="setPbVibrationEnabled(false)">關閉</div></div></div></div></div></div>
-<!-- 7. 資料 -->
 <div class="card" style="border-color:#00f5d455"><div class="sec-hd">資料</div><div style="font-size:12px;color:#8b95a5;margin-bottom:10px;line-height:1.4">匯出或還原全部起點、終點與歷史成績；也可刪除全部資料並恢復預設設定。</div><div class="bgrid" style="margin-bottom:8px"><button class="btn out" onclick="exportAllData()">全部匯出</button><button class="btn mint" onclick="pasteCodeDirect()">全部匯入</button></div><button class="btn danger" style="margin-top:0" onclick="askPurgeAll()">刪除全部資料並恢復預設設定</button></div>
 </div>
 
-<!-- 3D PB 純金獎牌覆蓋層 -->
+<!-- 真 3D WebGL PB 純金獎牌覆蓋層 -->
 <div id="pbMedalLayer" onclick="closePbMedalOverlay()">
   <canvas id="pbMedalCanvas" class="pb-medal-canvas" width="600" height="600"></canvas>
   <div id="pbMedalInfo" class="pb-medal-info">
@@ -381,7 +374,7 @@ function renderSettings(){
   syncThreshLine();updateIntUI();
 }
 
-/* 3D PB 純金獎牌（正面 PB、背面 SF| Logo、10px 厚邊、360° 畫家演算法、翻轉後正面 PB 朝向觀眾、停穩「叮—叮！」雙聲與雙段震動） */
+/* 原生 WebGL 真 3D PB 純金獎牌（圓柱體厚邊 + 正面 PB 紋理 + 背面 SF| 紋理 + 金屬掃光 + 停穩「叮—叮！」雙聲與雙段震動） */
 function playMedalLockFeedback(){
   if(cfg.pbSoundEnabled){
     try{
@@ -415,6 +408,54 @@ function closePbMedalOverlay(){
   document.getElementById('pbMedalLayer').classList.remove('show');
   document.getElementById('pbMedalInfo').classList.remove('show');
 }
+function makeFaceTexture(gl,label,isFront){
+  const sz=512,c=document.createElement('canvas');
+  c.width=c.height=sz;
+  const g=c.getContext('2d');
+  const cx=sz/2,cy=sz/2,r=sz*0.48;
+  const grad=g.createLinearGradient(0,0,sz,sz);
+  grad.addColorStop(0,'#fff7c2');
+  grad.addColorStop(0.45,'#ffd54f');
+  grad.addColorStop(1,'#d99610');
+  g.fillStyle=grad;
+  g.beginPath();g.arc(cx,cy,r,0,Math.PI*2);g.fill();
+
+  g.strokeStyle='#fff3b0';g.lineWidth=10;
+  g.beginPath();g.arc(cx,cy,r*0.86,0,Math.PI*2);g.stroke();
+
+  g.save();
+  g.translate(cx,cy);
+  if(!isFront)g.scale(-1,1);
+  if(isFront){
+    g.fillStyle='#fff8d6';
+    g.beginPath();
+    for(let k=0;k<10;k++){
+      const rad=k%2===0?56:24,ang=-Math.PI/2+k*Math.PI/5;
+      const px=Math.cos(ang)*rad,py=Math.sin(ang)*rad-64;
+      k===0?g.moveTo(px,py):g.lineTo(px,py);
+    }
+    g.closePath();g.fill();
+  }
+  g.font='900 '+(isFront?'104px sans-serif':'112px monospace');
+  g.textAlign='center';
+  g.textBaseline='middle';
+  const yOff=isFront?42:0;
+  g.fillStyle='#5c3d00';
+  g.fillText(label,0,yOff+4);
+  g.fillStyle='#fff9dc';
+  g.fillText(label,0,yOff-2);
+  g.restore();
+
+  const tex=gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  return tex;
+}
 function showPbMedalAnimation(sec,distLabel){
   if(!cfg.pbAnimEnabled)return;
   if(medalRaf){cancelAnimationFrame(medalRaf);medalRaf=null}
@@ -426,142 +467,139 @@ function showPbMedalAnimation(sec,distLabel){
 
   const layer=document.getElementById('pbMedalLayer');
   const canvas=document.getElementById('pbMedalCanvas');
-  const g=canvas.getContext('2d');
   layer.classList.add('show');
 
-  const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,R=118,fov=680;
-  const rimThick=10,halfT=rimThick*0.85;
+  const gl=canvas.getContext('webgl',{alpha:true,antialias:true});
+  if(!gl)return;
+
+  const vsSrc=`
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUv;
+    uniform mat4 uMVP;
+    uniform mat4 uModel;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    varying vec3 vPos;
+    void main(){
+      vec4 wp=uModel*vec4(aPos,1.0);
+      vPos=wp.xyz;
+      vNorm=mat3(uModel)*aNorm;
+      vUv=aUv;
+      gl_Position=uMVP*vec4(aPos,1.0);
+    }`;
+  const fsSrc=`
+    precision mediump float;
+    uniform sampler2D uTex;
+    uniform float uUseTex;
+    uniform float uSweep;
+    varying vec3 vNorm;
+    varying vec2 vUv;
+    varying vec3 vPos;
+    void main(){
+      vec3 n=normalize(vNorm);
+      vec3 l1=normalize(vec3(0.45,0.65,0.85));
+      float diff=max(dot(n,l1),0.0)*0.55+0.55;
+      vec3 h=normalize(l1+normalize(vec3(0.0,0.0,1.0)));
+      float spec=pow(max(dot(n,h),0.0),36.0)*0.45;
+      vec3 baseCol=uUseTex>0.5?texture2D(uTex,vUv).rgb:vec3(0.96,0.76,0.18);
+      vec3 col=baseCol*diff+vec3(1.0,0.95,0.75)*spec;
+      if(uSweep>0.0&&uSweep<1.0){
+        float d=(vPos.x*0.85+vPos.y*0.52)*0.008-(uSweep*2.4-1.2);
+        float b1=exp(-pow(d/0.14,2.0))*0.55;
+        float b2=exp(-pow((d+0.24)/0.07,2.0))*0.38;
+        col+=vec3(1.0,0.98,0.85)*(b1+b2);
+      }
+      gl_FragColor=vec4(col,1.0);
+    }`;
+  const compile=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);return sh};
+  const prog=gl.createProgram();
+  gl.attachShader(prog,compile(gl.VERTEX_SHADER,vsSrc));
+  gl.attachShader(prog,compile(gl.FRAGMENT_SHADER,fsSrc));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+
+  const R=125,halfZ=10,segs=64;
+  const frontV=[],frontN=[],frontUv=[],backV=[],backN=[],backUv=[],rimV=[],rimN=[],rimUv=[];
+  for(let i=0;i<segs;i++){
+    const a0=(i/segs)*Math.PI*2,a1=((i+1)/segs)*Math.PI*2;
+    const x0=Math.cos(a0)*R,y0=Math.sin(a0)*R,x1=Math.cos(a1)*R,y1=Math.sin(a1)*R;
+    frontV.push(0,0,halfZ,x0,y0,halfZ,x1,y1,halfZ);
+    frontN.push(0,0,1,0,0,1,0,0,1);
+    frontUv.push(0.5,0.5,0.5+Math.cos(a0)*0.48,0.5+Math.sin(a0)*0.48,0.5+Math.cos(a1)*0.48,0.5+Math.sin(a1)*0.48);
+
+    backV.push(0,0,-halfZ,x1,y1,-halfZ,x0,y0,-halfZ);
+    backN.push(0,0,-1,0,0,-1,0,0,-1);
+    backUv.push(0.5,0.5,0.5+Math.cos(a1)*0.48,0.5+Math.sin(a1)*0.48,0.5+Math.cos(a0)*0.48,0.5+Math.sin(a0)*0.48);
+
+    rimV.push(x0,y0,halfZ,x0,y0,-halfZ,x1,y1,-halfZ,x0,y0,halfZ,x1,y1,-halfZ,x1,y1,halfZ);
+    const nx0=Math.cos(a0),ny0=Math.sin(a0),nx1=Math.cos(a1),ny1=Math.sin(a1);
+    rimN.push(nx0,ny0,0,nx0,ny0,0,nx1,ny1,0,nx0,ny0,0,nx1,ny1,0,nx1,ny1,0);
+    rimUv.push(0,0,0,0,0,0,0,0,0,0,0,0);
+  }
+  const makeBuf=(arr)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW);return b};
+  const vPosBuf=makeBuf([...frontV,...backV,...rimV]);
+  const vNormBuf=makeBuf([...frontN,...backN,...rimN]);
+  const vUvBuf=makeBuf([...frontUv,...backUv,...rimUv]);
+
+  const aPos=gl.getAttribLocation(prog,'aPos');
+  const aNorm=gl.getAttribLocation(prog,'aNorm');
+  const aUv=gl.getAttribLocation(prog,'aUv');
+  gl.enableVertexAttribArray(aPos);gl.enableVertexAttribArray(aNorm);gl.enableVertexAttribArray(aUv);
+  gl.bindBuffer(gl.ARRAY_BUFFER,vPosBuf);gl.vertexAttribPointer(aPos,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,vNormBuf);gl.vertexAttribPointer(aNorm,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,vUvBuf);gl.vertexAttribPointer(aUv,2,gl.FLOAT,false,0,0);
+
+  const uMVP=gl.getUniformLocation(prog,'uMVP');
+  const uModel=gl.getUniformLocation(prog,'uModel');
+  const uTex=gl.getUniformLocation(prog,'uTex');
+  const uUseTex=gl.getUniformLocation(prog,'uUseTex');
+  const uSweep=gl.getUniformLocation(prog,'uSweep');
+  const texFront=makeFaceTexture(gl,'PB',true);
+  const texBack=makeFaceTexture(gl,'SF|',false);
+
+  const mulMat=(a,b)=>{
+    const r=new Float32Array(16);
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++)r[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];
+    return r;
+  };
+  const persp=(fov,asp,n,f)=>{
+    const t=1/Math.tan(fov/2),nf=1/(n-f);
+    return new Float32Array([t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0]);
+  };
+  const rotY=(ang)=>{
+    const c=Math.cos(ang),s=Math.sin(ang);
+    return new Float32Array([c,0,-s,0, 0,1,0,0, s,0,c,0, 0,0,0,1]);
+  };
+  const rotX=(ang)=>{
+    const c=Math.cos(ang),s=Math.sin(ang);
+    return new Float32Array([1,0,0,0, 0,c,s,0, 0,-s,c,0, 0,0,0,1]);
+  };
+  const trans=(x,y,z)=>new Float32Array([1,0,0,0, 0,1,0,0, 0,0,1,0, x,y,z,1]);
+
+  gl.enable(gl.DEPTH_TEST);
+  gl.viewport(0,0,canvas.width,canvas.height);
+  const proj=persp(Math.PI/4,canvas.width/canvas.height,10,2000);
+  const view=trans(0,0,-440);
+  const vp=mulMat(proj,view);
+
   const flipDur=1350,settleDur=320,sweepDur=720;
   const t0=performance.now();
   let locked=false,sweepStart=0;
-
-  const project=(x,y,z,yaw,pitch,zShift)=>{
-    const cyaw=Math.cos(yaw),syaw=Math.sin(yaw);
-    const cpitch=Math.cos(pitch),spitch=Math.sin(pitch);
-    const x1=x*cyaw+z*syaw;
-    const z1=-x*syaw+z*cyaw;
-    const y2=y*cpitch-z1*spitch;
-    const z2=y*spitch+z1*cpitch+zShift;
-    const scale=fov/Math.max(120,fov+z2);
-    return {sx:cx+x1*scale,sy:cy+y2*scale,scale,depth:z2};
-  };
-  const idxOrLine=(g,p,i)=>{if(i===0)g.moveTo(p.sx,p.sy);else g.lineTo(p.sx,p.sy)};
-  const traceOuterPts=(pts)=>{
-    g.beginPath();
-    pts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
-    g.closePath();
-  };
-  const drawDiscFace=(isFront,yaw,pitch,zShift,sweepT)=>{
-    const steps=64,fz=isFront?halfT:-halfT;
-    const pts=[];
-    for(let i=0;i<steps;i++){
-      const a=(i/steps)*Math.PI*2;
-      const lx=Math.cos(a)*R,ly=Math.sin(a)*R;
-      const wx=isFront?lx:-lx;
-      pts.push(project(wx,ly,fz,yaw,pitch,zShift));
-    }
-    g.save();
-    traceOuterPts(pts);
-    const grad=g.createLinearGradient(cx-R,cy-R,cx+R,cy+R);
-    grad.addColorStop(0,'#fff7c2');
-    grad.addColorStop(0.45,'#ffd54f');
-    grad.addColorStop(1,'#e6a817');
-    g.fillStyle=grad;
-    g.fill();
-    g.lineWidth=3;
-    g.strokeStyle='#fff3b0';
-    g.stroke();
-
-    g.beginPath();
-    for(let i=0;i<steps;i++){
-      const a=(i/steps)*Math.PI*2,ir=R*0.84;
-      const wx=isFront?Math.cos(a)*ir:-Math.cos(a)*ir;
-      const p=project(wx,Math.sin(a)*ir,fz,yaw,pitch,zShift);
-      idxOrLine(g,p,i);
-    }
-    g.closePath();
-    g.lineWidth=2;
-    g.strokeStyle='#ffe89c';
-    g.stroke();
-
-    if(isFront){
-      const starPts=[];
-      for(let k=0;k<10;k++){
-        const rad=k%2===0?24:10;
-        const ang=-Math.PI/2+k*Math.PI/5;
-        const p=project(Math.cos(ang)*rad,Math.sin(ang)*rad-22,fz+0.5,yaw,pitch,zShift);
-        starPts.push(p);
-      }
-      g.beginPath();
-      starPts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
-      g.closePath();
-      g.fillStyle='#fff6cc';
-      g.fill();
-
-      const pbAnchor=project(0,16,fz+0.5,yaw,pitch,zShift);
-      g.save();
-      g.translate(pbAnchor.sx,pbAnchor.sy);
-      g.scale(pbAnchor.scale,pbAnchor.scale);
-      g.font='900 34px sans-serif';
-      g.textAlign='center';
-      g.textBaseline='middle';
-      g.fillStyle='#5c3d00';
-      g.fillText('PB',0,1.5);
-      g.fillStyle='#fff8d6';
-      g.fillText('PB',0,-0.5);
-      g.restore();
-    }else{
-      const sfAnchor=project(0,0,fz-0.5,yaw,pitch,zShift);
-      g.save();
-      g.translate(sfAnchor.sx,sfAnchor.sy);
-      g.scale(sfAnchor.scale,sfAnchor.scale);
-      g.font='900 36px monospace';
-      g.textAlign='center';
-      g.textBaseline='middle';
-      g.fillStyle='#5c3d00';
-      g.fillText('SF|',0,1.5);
-      g.fillStyle='#fff8d6';
-      g.fillText('SF|',0,-0.5);
-      g.restore();
-    }
-
-    if(sweepT>0&&sweepT<1){
-      const bandX=(sweepT*2.6-0.8)*R;
-      g.save();
-      traceOuterPts(pts);
-      g.clip();
-      g.translate(cx,cy);
-      g.rotate(-0.45);
-      const sw1=g.createLinearGradient(bandX-26,0,bandX+26,0);
-      sw1.addColorStop(0,'rgba(255,255,255,0)');
-      sw1.addColorStop(0.5,'rgba(255,255,255,0.65)');
-      sw1.addColorStop(1,'rgba(255,255,255,0)');
-      g.fillStyle=sw1;
-      g.fillRect(bandX-30,-R*1.6,60,R*3.2);
-
-      const b2=bandX-44;
-      const sw2=g.createLinearGradient(b2-14,0,b2+14,0);
-      sw2.addColorStop(0,'rgba(255,250,210,0)');
-      sw2.addColorStop(0.5,'rgba(255,250,210,0.45)');
-      sw2.addColorStop(1,'rgba(255,250,210,0)');
-      g.fillStyle=sw2;
-      g.fillRect(b2-16,-R*1.6,32,R*3.2);
-      g.restore();
-    }
-    g.restore();
-  };
+  const frontCount=segs*3,backCount=segs*3,rimCount=segs*6;
 
   const frame=(nowMs)=>{
-    g.clearRect(0,0,W,H);
+    gl.clearColor(0,0,0,0);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const el=nowMs-t0;
     const u=Math.min(1,el/flipDur);
     const easeInOut=u<0.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
     let yaw=easeInOut*Math.PI*2;
     let zShift=0;
-    let pitch=0.06*Math.sin(u*Math.PI);
+    let pitch=0.05*Math.sin(u*Math.PI);
 
     if(u<1){
-      zShift=-48*Math.sin(u*Math.PI);
+      zShift=-45*Math.sin(u*Math.PI);
     }else{
       const sEl=el-flipDur;
       if(!locked){
@@ -572,52 +610,28 @@ function showPbMedalAnimation(sec,distLabel){
       }
       if(sEl<settleDur){
         const k=sEl/settleDur;
-        zShift=-24*Math.sin(k*Math.PI)*(1-k*0.6);
-        pitch=0.04*Math.sin(k*Math.PI*2)*(1-k);
+        zShift=-20*Math.sin(k*Math.PI)*(1-k*0.6);
+        pitch=0.03*Math.sin(k*Math.PI*2)*(1-k);
       }
     }
 
-    const segs=48;
-    const rimQuads=[];
-    for(let i=0;i<segs;i++){
-      const a0=(i/segs)*Math.PI*2,a1=((i+1)/segs)*Math.PI*2;
-      const p0f=project(Math.cos(a0)*R,Math.sin(a0)*R,halfT,yaw,pitch,zShift);
-      const p1f=project(Math.cos(a1)*R,Math.sin(a1)*R,halfT,yaw,pitch,zShift);
-      const p1b=project(Math.cos(a1)*R,Math.sin(a1)*R,-halfT,yaw,pitch,zShift);
-      const p0b=project(Math.cos(a0)*R,Math.sin(a0)*R,-halfT,yaw,pitch,zShift);
-      const avgZ=(p0f.depth+p1f.depth+p1b.depth+p0b.depth)/4;
-      const shade=0.72+0.28*Math.cos(a0+yaw);
-      rimQuads.push({pts:[p0f,p1f,p1b,p0b],avgZ,shade});
-    }
+    const model=mulMat(trans(0,0,zShift),mulMat(rotY(yaw),rotX(pitch)));
+    const mvp=mulMat(vp,model);
+    gl.uniformMatrix4fv(uModel,false,model);
+    gl.uniformMatrix4fv(uMVP,false,mvp);
+    const sweepVal=locked?((nowMs-sweepStart)/sweepDur):0;
+    gl.uniform1f(uSweep,sweepVal);
 
-    const frontDepth=project(0,0,halfT,yaw,pitch,zShift).depth;
-    const backDepth=project(0,0,-halfT,yaw,pitch,zShift).depth;
-    const sweepT=locked?((nowMs-sweepStart)/sweepDur):0;
+    gl.uniform1f(uUseTex,1.0);
+    gl.bindTexture(gl.TEXTURE_2D,texFront);
+    gl.uniform1i(uTex,0);
+    gl.drawArrays(gl.TRIANGLES,0,frontCount);
 
-    const layers=[
-      {type:'face',isFront:true,depth:frontDepth},
-      {type:'face',isFront:false,depth:backDepth},
-      ...rimQuads.map(q=>({type:'rim',q,depth:q.avgZ}))
-    ].sort((a,b)=>b.depth-a.depth);
+    gl.bindTexture(gl.TEXTURE_2D,texBack);
+    gl.drawArrays(gl.TRIANGLES,frontCount,backCount);
 
-    layers.forEach(item=>{
-      if(item.type==='rim'){
-        const {pts,shade}=item.q;
-        g.beginPath();
-        pts.forEach((p,idx)=>idx===0?g.moveTo(p.sx,p.sy):g.lineTo(p.sx,p.sy));
-        g.closePath();
-        const r=Math.min(255,Math.round(245*shade));
-        const gr=Math.min(255,Math.round(196*shade));
-        const bl=Math.min(255,Math.round(48*shade));
-        g.fillStyle=`rgb(${r},${gr},${bl})`;
-        g.fill();
-        g.strokeStyle=`rgba(255,232,140,${0.35+0.35*shade})`;
-        g.lineWidth=1;
-        g.stroke();
-      }else{
-        drawDiscFace(item.isFront,yaw,pitch,zShift,sweepT);
-      }
-    });
+    gl.uniform1f(uUseTex,0.0);
+    gl.drawArrays(gl.TRIANGLES,frontCount+backCount,rimCount);
 
     medalRaf=requestAnimationFrame(frame);
   };
