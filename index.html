@@ -117,7 +117,8 @@ input:disabled{opacity:.45;color:#94a3b8}
 .seg.seg-3{grid-template-columns:repeat(3,1fr)}
 .seg-btn{padding:8px;text-align:center;border-radius:7px;font-size:13px;font-weight:700;color:#8b95a5;cursor:pointer}
 .seg-btn.on{background:#00f5d422;color:#00f5d4;border:1px solid #00f5d455}
-.seg-btn.gray-locked{background:#1a202c;color:#525d73;border:1px solid #262e3d;cursor:default}
+.seg-btn.gray-on{background:#334155;color:#cbd5e1;border:1px solid #64748b;cursor:default}
+.seg-btn.gray-off{background:transparent;color:#525d73;border:1px solid transparent;cursor:default}
 .dpick{display:inline-flex;gap:4px;margin-top:4px}
 .dpill{font-size:11px;font-family:monospace;padding:2px 7px;border-radius:5px;border:1px solid #30384a;background:#151922;color:#94a3b8;cursor:pointer}
 .dpill.on{border-color:#00f5d4;background:#00f5d422;color:#00f5d4;font-weight:800}
@@ -396,7 +397,7 @@ function renderSettings(){
   const pbSndOn=!!cfg.pbSoundEnabled;
   const pbVibOn=!!cfg.pbVibrationEnabled;
   [['fmtByDist',cfg.timeFormatMode==='byDistance'],['fmtFull',cfg.timeFormatMode==='fullPrecision'],['unitOff',cfg.unitMode==='off'],['unitS',cfg.unitMode==='s'],['unitZh',cfg.unitMode==='zh'],['intSwOn',cfg.trainIntEnabled],['intSwOff',!cfg.trainIntEnabled],['cpOn',cfg.autoCopy],['cpOff',!cfg.autoCopy],['micTrigOn',cfg.micTrig],['micTrigOff',!cfg.micTrig],['mAuto',cfg.compMode==='auto'],['mCust',cfg.compMode==='custom'],['vibOn',vibOn],['vibOff',!vibOn],['sndOn',cfg.sndEnabled],['sndOff',!cfg.sndEnabled],['pbAnimOn',pbOn],['pbAnimOff',!pbOn]].forEach(([id,on])=>{const el=document.getElementById(id);if(el)el.className='seg-btn'+(on?' on':'')});
-  const setSubBtn=(id,isSelected)=>{const el=document.getElementById(id);if(!el)return;el.className='seg-btn'+(!pbOn?' gray-locked':(isSelected?' on':''))};
+  const setSubBtn=(id,isSelected)=>{const el=document.getElementById(id);if(!el)return;if(!pbOn)el.className='seg-btn '+(isSelected?'gray-on':'gray-off');else el.className='seg-btn'+(isSelected?' on':'')};
   setSubBtn('pbSndOn',pbSndOn);setSubBtn('pbSndOff',!pbSndOn);
   setSubBtn('pbVibOn',pbVibOn);setSubBtn('pbVibOff',!pbVibOn);
   const vRange=document.getElementById('vibLvlRange'),vLbl=document.getElementById('vibLvlLbl'),vTicks=document.getElementById('vibTicks');
@@ -541,7 +542,7 @@ async function runGun(){
   if(isInt){
     curGid='G'+Date.now();intCur=1;const grpItems=[];document.getElementById('stopIntBtn').style.display='block';updateIntUI();
     const runRest=rSec=>{let r=rSec;const stepRest=()=>{if(!gunBusy||intPaused)return;if(--r<=0){clearInterval(intTimer);intTimer=null;resumeFn=null;nextSet()}else{st.style.color='#f1f5f9';st.innerText=`組休倒數 (${r}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`;resumeFn=()=>runRest(r)}};resumeFn=()=>runRest(r);intTimer=setInterval(stepRest,1000)};
-    const nextSet=()=>{if(!gunBusy||intPaused)return;const lbl=`第 ${intCur}/${total} 組`;hint.innerText=`間歇課表進行中（${activeGunDist}m · 組休 ${restSec}s）`;resumeFn=nextSet;fireOnce(lbl,curGid,activeGunDist,item=>{if(!gunBusy)return;grpItems.push(item);const doneAll=intCur>=total;setLatestCode(grpItems,doneAll?`整組 ${total} 發短碼`:`已發 ${intCur}/${total} 組`,doneAll);if(doneAll){gunBusy=false;intPaused=false;resumeFn=null;curGid='';activeGunDist='';document.getElementById('stopIntBtn').style.display='none';hint.innerText='已存入起終暫存頁';updateIntUI();scheduleReadyReset(12000);msg(cfg.autoCopy?`已完成 ${total} 組並自動複製短碼`:`已完成全部 ${total} 組發令`);return}intCur++;st.style.color='#f1f5f9';st.innerText=`組休倒數 (${restSec}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`;runRest(restSec)},intCur)};
+    const nextSet=()=>{if(!gunBusy||intPaused)return;const lbl=`第 ${intCur}/${total} 組`;hint.innerText=`間歇課表進行中（${activeGunDist}m · 組休 ${restSec}s）`;resumeFn=nextSet;fireOnce(lbl,curGid,activeGunDist,item=>{if(!gunBusy)return;grpItems.push(item);const doneAll=intCur>=total;setLatestCode(grpItems,doneAll?`整組 ${total} 發短碼`:`已發 ${intCur}/${total} 組`,doneAll);if(doneAll){gunBusy=false;intPaused=false;resumeFn=null;curGid='';activeGunDist='';document.getElementById('stopIntBtn').style.display='none';hint.innerText='已存入起終暫存頁';updateIntUI();scheduleReadyReset(12000);msg(cfg.autoCopy?`已完成 ${total} 組並自動複製短碼`:`已完成全部 ${total} 組發令`);return}intCur++;st.style.color='#f1f5f9';st.innerText=`組休倒數 (${rSec}s)`;hint.innerText=`即將開始第 ${intCur}/${total} 組`;runRest(restSec)},intCur)};
     if(sec<=0){nextSet();return}
     const runPrep=()=>{st.innerText=`準備階段 (${sec}s)`;resumeFn=runPrep;intTimer=setInterval(()=>{if(!gunBusy||intPaused)return;if(--sec<=0){clearInterval(intTimer);intTimer=null;resumeFn=null;nextSet()}else{st.innerText=`準備階段 (${sec}s)`;resumeFn=runPrep}},1000)};runPrep();
   }else{
