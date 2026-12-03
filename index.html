@@ -231,7 +231,7 @@ const DEF_CFG={
   linePos:'50',gunIntEnabled:false,finIntEnabled:false,sets:3,finSets:3,rest:90,
   vibEnabled:true,sndEnabled:true,pbAnimEnabled:true,pbSoundEnabled:true,pbVibrationEnabled:true,medalRim:10
 };
-let off=0,ctx,ana,mic,camStream=null,mr=null,cks=[],cam=0,rStart=0,realDur=0,ff=0,fps=60,wl=null,tt=null,selScope='',selSet=new Set(),rawCur='guns',matches=[],pendingMatchGid='',gunBusy=false,intPaused=false,resumeFn=null,seqTimers=[],intTimer=null,intCur=0,curGid='',activeGunDist='',recTick=null,blobUrl='',latestCode='',purgeTimer=null,lastVibTs=0,importedGunTs=[],longMarks=[],curMarkIdx=0,tlRaf=null,scrubDragging=false,draggingMarkIdx=-1,medalRaf=null,medalAudioCtx=null;
+let off=0,ctx,ana,mic,camStream=null,mr=null,cks=[],cam=0,rStart=0,realDur=0,ff=0,fps=60,wl=null,tt=null,selScope='',selSet=new Set(),rawCur='guns',matches=[],pendingMatchGid='',gunBusy=false,intPaused=false,resumeFn=null,seqTimers=[],intTimer=null,intCur=0,curGid='',activeGunDist='',recTick=null,blobUrl='',latestCode='',purgeTimer=null,lastVibTs=0,importedGunTs=[],longMarks=[],curMarkIdx=0,tlRaf=null,scrubDragging=false,draggingMarkIdx=-1,medalRaf=null,medalAudioCtx=null,pbAnimQueue=[],pendingMatchMsg='';
 let cfg=Object.assign({},DEF_CFG,JSON.parse(localStorage.getItem('sp_cfg')||'{}'));
 if(!cfg.gunDist)cfg.gunDist=cfg.dist||'100';if(!cfg.finDist)cfg.finDist=cfg.dist||'100';
 if(!['byDistance','fullPrecision'].includes(cfg.timeFormatMode))cfg.timeFormatMode='byDistance';
@@ -413,10 +413,29 @@ function playMedalLockFeedback(){
     }catch(e){}
   }
 }
-function closePbMedalOverlay(){
+function flushPendingMatchMsg(){
+  if(pendingMatchMsg){
+    const text=pendingMatchMsg;
+    pendingMatchMsg='';
+    msg(text);
+  }
+}
+function stopMedalRenderLoop(){
   if(medalRaf){cancelAnimationFrame(medalRaf);medalRaf=null}
+}
+function playNextPbInQueue(){
+  if(pbAnimQueue.length){
+    const nextItem=pbAnimQueue.shift();
+    runSinglePbMedalAnimation(nextItem.s,nextItem.d,nextItem.t,nextItem.isNewPb!==false);
+    return;
+  }
+  stopMedalRenderLoop();
   document.getElementById('pbMedalLayer').classList.remove('show');
   document.getElementById('pbMedalInfo').classList.remove('show');
+  flushPendingMatchMsg();
+}
+function closePbMedalOverlay(){
+  playNextPbInQueue();
 }
 function uploadCanvasTex(gl,c){
   const tex=gl.createTexture();
@@ -489,9 +508,8 @@ function makeBackGoldLogoTex(gl){
   g.restore();
   return uploadCanvasTex(gl,c);
 }
-function showPbMedalAnimation(sec,distLabel,dateStamp,isNewPb=true){
-  if(!cfg.pbAnimEnabled)return;
-  if(medalRaf){cancelAnimationFrame(medalRaf);medalRaf=null}
+function runSinglePbMedalAnimation(sec,distLabel,dateStamp,isNewPb=true){
+  stopMedalRenderLoop();
   const m=safeMeters(distLabel);
   document.getElementById('pbMedalBadge').innerText=isNewPb?'NEW PERSONAL BEST':'PERSONAL BEST';
   document.getElementById('pbMedalTime').innerText=fmtResultTime(sec,m);
@@ -671,6 +689,24 @@ function showPbMedalAnimation(sec,distLabel,dateStamp,isNewPb=true){
     medalRaf=requestAnimationFrame(frame);
   };
   medalRaf=requestAnimationFrame(frame);
+}
+function showPbMedalAnimation(sec,distLabel,dateStamp,isNewPb=true){
+  if(!cfg.pbAnimEnabled){
+    flushPendingMatchMsg();
+    return;
+  }
+  pbAnimQueue=[];
+  runSinglePbMedalAnimation(sec,distLabel,dateStamp,isNewPb);
+}
+function enqueuePbMedalAnimations(items){
+  if(!cfg.pbAnimEnabled||!items||!items.length){
+    flushPendingMatchMsg();
+    return;
+  }
+  const sorted=items.slice().sort((a,b)=>(Number(a.st)||0)-(Number(b.st)||0));
+  pbAnimQueue=sorted.slice(1);
+  const first=sorted[0];
+  runSinglePbMedalAnimation(first.s,first.d,first.t,first.isNewPb!==false);
 }
 
 function inspectPbMedal(distKey){
@@ -1013,21 +1049,30 @@ function commitMatch(){
   tapVib(false);const picked=matches.filter(x=>x.on);if(!picked.length)return;
   const l=getList('logs'),seen=new Set(l.map(x=>`${x.t}|${x.d}|${Number(x.s).toFixed(2)}|${x.st||''}|${x.ft||''}`));const usedSt=new Set(picked.map(x=>String(x.st))),usedFt=new Set(picked.map(x=>String(x.ft)));
   const pbMap={};l.forEach(x=>{if(!pbMap[x.d]||x.s<pbMap[x.d])pbMap[x.d]=x.s});
-  const batchGid=picked.length>=2?('L'+Date.now()):'';let addedCnt=0,bestNewPb=null;
-  picked.slice().reverse().forEach(x=>{
+  const batchGid=picked.length>=2?('L'+Date.now()):'';let addedCnt=0;const newPbItems=[];
+  const orderedPicked=picked.slice().sort((a,b)=>(Number(a.st)||0)-(Number(b.st)||0));
+  orderedPicked.forEach(x=>{
     const sNum=+Number(x.s).toFixed(2);
     const prevBest=pbMap[x.d];
     if(prevBest===undefined||sNum<prevBest){
       pbMap[x.d]=sNum;
-      if(!bestNewPb||sNum<bestNewPb.s)bestNewPb={s:sNum,d:x.d,t:x.t||nowStamp()};
+      newPbItems.push({s:sNum,d:x.d,t:x.t||nowStamp(),st:Number(x.st)||0,isNewPb:true});
     }
+  });
+  picked.slice().reverse().forEach(x=>{
+    const sNum=+Number(x.s).toFixed(2);
     const key=`${x.t}|${x.d}|${sNum.toFixed(2)}|${x.st||''}|${x.ft||''}`;
     if(!seen.has(key)){seen.add(key);l.unshift({t:x.t,d:x.d,s:sNum,sp:fmtSplit(sNum,x.m),p:fmtPace(sNum,x.m),st:x.st,ft:x.ft,gid:batchGid});addedCnt++}
   });
   setList('logs',l);setList('guns',getList('guns').filter(x=>!usedSt.has(String(x.ts))));setList('fins',getList('fins').filter(x=>!usedFt.has(String(x.ts))));
-  closeMatch();renderRaw();if(selScope==='logs')render();msg(addedCnt?`已寫入 ${addedCnt} 筆成績並清除已配對暫存`:'所選成績已存在，未重複寫入');
-  if(bestNewPb&&cfg.pbAnimEnabled){
-    setTimeout(()=>showPbMedalAnimation(bestNewPb.s,bestNewPb.d,bestNewPb.t,true),220);
+  closeMatch();renderRaw();if(selScope==='logs')render();
+  const statusMsg=addedCnt?`已寫入 ${addedCnt} 筆成績並清除已配對暫存`:'所選成績已存在，未重複寫入';
+  if(newPbItems.length&&cfg.pbAnimEnabled){
+    pendingMatchMsg=statusMsg;
+    setTimeout(()=>enqueuePbMedalAnimations(newPbItems),220);
+  }else{
+    pendingMatchMsg='';
+    msg(statusMsg);
   }
 }
 function getList(sc){try{const arr=JSON.parse(localStorage.getItem(sc==='guns'?'sp_guns':sc==='fins'?'sp_fins':'sp_logs')||'[]');return Array.isArray(arr)?arr:[]}catch(e){return []}}
