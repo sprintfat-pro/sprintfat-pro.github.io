@@ -140,7 +140,7 @@ input:disabled{opacity:.45;color:#94a3b8}
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.6.6</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.6.7</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
 <div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
 <div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:8px" onclick="importGunToTimeline()">導入起跑時間</button><button class="sbtn" style="padding:8px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="onRecBtnClick()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="intAct"><div id="gunDeltaLive" class="dt-live">未導入開槍時間 · 標記時間 0.00s</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="lbl" style="margin:0">點選或拖動標記／進度條調整衝線</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標記</button><button class="sbtn" onclick="removeLongTag()">- 減少標記</button></div></div><div id="longTagChips" class="mchips"></div><button id="saveLongTagsBtn" class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">有匯入開槍時間直接存歷史紀錄；未匯入則存暫存</div></div></div></div>
@@ -635,13 +635,11 @@ function initDefaultLongTags(count,durSec){const n=Math.max(1,+count||1),d=isFin
 function renderLongTagChips(){const box=document.getElementById('longTagChips');if(!box)return;if(!longMarks.length)longMarks=[0];if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;box.innerHTML=longMarks.map((sec,i)=>`<div class="mchip ${i===curMarkIdx?'on':''}" onclick="selectLongTag(${i})"><span>第 ${i+1} 標記 · ${sec.toFixed(2)}s</span><span class="mchip-tag">${i===curMarkIdx?'調整中':'選取'}</span></div>`).join('');renderTimelinePins();updateGunDeltaLive(longMarks[curMarkIdx]);updateSaveLongBtnLabel()}
 function selectLongTag(idx){tapVib(false);jumpToMarkPoint(idx)}
 
-/* 新增一律從結尾新增，並把原本最後一個往前擠 */
 function addLongTag(){
   tapVib(false);
   const pb=document.getElementById('pb'),dur=getClipDurSec(),maxDur=dur>0?dur:99999,gap=0.02;
   if(!longMarks.length){longMarks=[+Math.min(maxDur,0.2).toFixed(3)];curMarkIdx=0;renderLongTagChips();return}
-  const n=longMarks.length;
-  const minRequiredEnd=n*gap;
+  const n=longMarks.length,minRequiredEnd=n*gap;
   if(maxDur<minRequiredEnd)return msg('影片長度不足以容納更多標記');
   const lastIdx=n-1;
   let newEndSec=(pb&&isFinite(pb.currentTime))?+pb.currentTime:(+longMarks[lastIdx]+0.2);
@@ -649,20 +647,11 @@ function addLongTag(){
   const nextArr=longMarks.slice();
   nextArr[lastIdx]=+Math.min(nextArr[lastIdx],newEndSec-gap).toFixed(3);
   nextArr.push(+newEndSec.toFixed(3));
-  for(let k=nextArr.length-2;k>=0;k--){
-    const upper=+nextArr[k+1]-gap;
-    if(nextArr[k]>upper)nextArr[k]=+upper.toFixed(3);
-  }
-  for(let k=0;k<nextArr.length;k++){
-    const minFloor=k===0?Math.max(0,getGunMinSecForMark(0)):Math.max(getGunMinSecForMark(k),+nextArr[k-1]+gap);
-    if(nextArr[k]<minFloor)nextArr[k]=+minFloor.toFixed(3);
-  }
-  longMarks=nextArr;
-  curMarkIdx=longMarks.length-1;
+  for(let k=nextArr.length-2;k>=0;k--){const upper=+nextArr[k+1]-gap;if(nextArr[k]>upper)nextArr[k]=+upper.toFixed(3)}
+  for(let k=0;k<nextArr.length;k++){const minFloor=k===0?Math.max(0,getGunMinSecForMark(0)):Math.max(getGunMinSecForMark(k),+nextArr[k-1]+gap);if(nextArr[k]<minFloor)nextArr[k]=+minFloor.toFixed(3)}
+  longMarks=nextArr;curMarkIdx=longMarks.length-1;
   if(pb&&dur>0){pb.pause();stopPlayLoop();try{pb.currentTime=longMarks[curMarkIdx]}catch(_){}}
-  renderLongTagChips();
-  updateTimelineUI();
-  msg(`於結尾新增第 ${longMarks.length} 標記`);
+  renderLongTagChips();updateTimelineUI();msg(`於結尾新增第 ${longMarks.length} 標記`);
 }
 function removeLongTag(){tapVib(false);if(longMarks.length<=1)return msg('至少保留 1 個標記');longMarks.pop();if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;renderLongTagChips();msg(`剩餘 ${longMarks.length} 個標記`)}
 
@@ -678,24 +667,49 @@ async function saveImportedMarksDirectlyToLogs(){
   const statusMsg=addedCnt?`已寫入 ${addedCnt} 筆成績至歷史紀錄`:'成績已存在，未重複寫入';
   if(newPbItems.length&&cfg.pbAnimEnabled){pendingMatchMsg=statusMsg;setTimeout(()=>enqueuePbMedalAnimations(newPbItems),220)}else{pendingMatchMsg='';msg(statusMsg)}
 }
-async function saveLongMarksToFins(asSingle){
-  if(importedGunTs.length&&!asSingle){await saveImportedMarksDirectlyToLogs();return}
-  const f=getList('fins'),usedTs=new Set(f.map(x=>String(x.ts))),gid=(!asSingle&&longMarks.length>=2)?('F'+Date.now()):'',baseTs=isValidMs(rStart)?rStart:now(),clipDur=getClipDurSec();
+async function saveLongMarksToFins(){
+  if(importedGunTs.length){await saveImportedMarksDirectlyToLogs();return}
+  const f=getList('fins'),usedTs=new Set(f.map(x=>String(x.ts))),gid=longMarks.length>=2?('F'+Date.now()):'',baseTs=isValidMs(rStart)?rStart:now(),clipDur=getClipDurSec();
   let lastTs=0,savedCnt=0;
-  longMarks.forEach((sec,i)=>{const offsetMs=(clipDur>0&&realDur>0)?((Number(sec)||0)/clipDur)*realDur:(Number(sec)||0)*1000;let tsNum=Math.round(baseTs+offsetMs);if(tsNum<=lastTs)tsNum=lastTs+10;while(usedTs.has(String(tsNum)))tsNum+=1;lastTs=tsNum;const ts=String(tsNum);usedTs.add(ts);const slotNum=(!asSingle&&longMarks.length>=2)?(i+1):0;f.unshift({t:nowStamp(),d:String(safeMeters(cfg.finDist||cfg.dist||'100')),ts,lbl:asSingle?'單次':(longMarks.length>=2?`第 ${slotNum}/${longMarks.length} 組`:'單次'),gid,slotIdx:slotNum});savedCnt++});
-  if(f.length>100)f.length=100;setList('fins',f);document.getElementById('finHint').innerHTML=asSingle?'已改以單次衝線存入（前往起終暫存配對）':`已存入 <b style="color:#00f5d4">${savedCnt}</b> 筆衝線標記`;await clearVidClip();msg(asSingle?'已改以單次衝線存入並清除影片':`已存入 ${savedCnt} 筆衝線標記`);
+  longMarks.forEach((sec,i)=>{const offsetMs=(clipDur>0&&realDur>0)?((Number(sec)||0)/clipDur)*realDur:(Number(sec)||0)*1000;let tsNum=Math.round(baseTs+offsetMs);if(tsNum<=lastTs)tsNum=lastTs+10;while(usedTs.has(String(tsNum)))tsNum+=1;lastTs=tsNum;const ts=String(tsNum);usedTs.add(ts);const slotNum=longMarks.length>=2?(i+1):0;f.unshift({t:nowStamp(),d:String(safeMeters(cfg.finDist||cfg.dist||'100')),ts,lbl:longMarks.length>=2?`第 ${slotNum}/${longMarks.length} 組`:'單次',gid,slotIdx:slotNum});savedCnt++});
+  if(f.length>100)f.length=100;setList('fins',f);document.getElementById('finHint').innerHTML=`已存入 <b style="color:#00f5d4">${savedCnt}</b> 筆衝線標記`;await clearVidClip();msg(`已存入 ${savedCnt} 筆衝線標記`);
 }
-async function commitLongTags(){tapVib(false);if(longMarks.length===1){openConfirmModal('間歇長錄影僅剩 1 個標記','目前只保留 1 個衝線標記（可能忘記切換單次錄影）。要改為「單次衝線」存入，以便與單次發令配對嗎？','改以單次存入','mint',()=>saveLongMarksToFins(true));return}await saveLongMarksToFins(false)}
-async function clearVidClip(){stopPlayLoop();resetDragState();hasClipReview=false;const pb=document.getElementById('pb'),pre=document.getElementById('pre');cks=[];realDur=0;ff=0;longMarks=[];curMarkIdx=0;pb.pause();pb.style.display='none';if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}pb.removeAttribute('src');pb.load();document.getElementById('scrub').style.display='none';pre.style.display='block';try{await pre.play()}catch(e){}updateTimelineUI();renderTimelinePins();updateIntUI()}
-function onRecBtnClick(){if((!mr||mr.state==='inactive')&&hasClipReview){tapVib(true);openConfirmModal('確認重新錄影','目前正在調整或檢視錄影標記，確定要放棄目前影片與標記並重新錄影嗎？','確認重新錄影','danger',async()=>{tapVib(false);await clearVidClip();rec()});return}rec()}
+async function commitLongTags(){tapVib(false);await saveLongMarksToFins()}
+async function clearVidClip(keepGunPins=false){
+  stopPlayLoop();resetDragState();hasClipReview=false;
+  const pb=document.getElementById('pb'),pre=document.getElementById('pre');
+  cks=[];realDur=0;ff=0;longMarks=[];curMarkIdx=0;
+  if(!keepGunPins)importedGunTs=[];
+  pb.pause();pb.style.display='none';if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}pb.removeAttribute('src');pb.load();
+  document.getElementById('scrub').style.display='none';pre.style.display='block';try{await pre.play()}catch(e){}
+  updateTimelineUI();renderTimelinePins();updateIntUI();
+}
+async function onRecBtnClick(){
+  if((!mr||mr.state==='inactive')&&hasClipReview){
+    tapVib(false);
+    await clearVidClip(false);
+    document.getElementById('rbtn').innerText='開始終點錄影';
+    document.getElementById('rbtn').className='btn mint';
+    msg('已取消本次錄影');
+    return;
+  }
+  rec();
+}
 async function rec(){
   tapVib(false);await initCam();if(!camStream)return;const b=document.getElementById('rbtn'),pre=document.getElementById('pre'),pb=document.getElementById('pb'),rtag=document.getElementById('recTag');
   if(!mr||mr.state==='inactive'){
-    clearInterval(recTick);await clearVidClip();const total=importedGunTs.length>=2?importedGunTs.length:1;
+    clearInterval(recTick);await clearVidClip(false);
     mr=new MediaRecorder(camStream);mr.ondataavailable=e=>{if(e.data.size>0)cks.push(e.data)};
     mr.onstart=()=>{rStart=now();if('requestVideoFrameCallback'in pre)pre.requestVideoFrameCallback(()=>{if(!ff){rStart=now();ff=1}})};
-    mr.onstop=()=>{realDur=now()-rStart;clearInterval(recTick);rtag.style.display='none';pre.style.display='none';pb.style.display='block';blobUrl=URL.createObjectURL(new Blob(cks,{type:'video/mp4'}));pb.src=blobUrl;hasClipReview=true;const initMarks=()=>{if(importedGunTs.length>=2)syncMarksToImportedGunCount();else initDefaultLongTags(total,getClipDurSec()||(realDur/1000));renderTimelinePins();updateTimelineUI()};pb.onloadedmetadata=initMarks;document.getElementById('scrub').style.display='block';initMarks();b.innerText='重新錄影';b.className='btn mint';updateSaveLongBtnLabel()};
-    mr.start();let el=0;b.innerText='結束錄影';b.className='btn danger';rtag.style.display='block';rtag.innerText='● 錄影中 00:00';recTick=setInterval(()=>{el++;const mm=String(Math.floor(el/60)).padStart(2,'0'),ss=String(el%60).padStart(2,'0');rtag.innerText=`● 錄影中 ${mm}:${ss}`},1000);
+    mr.onstop=()=>{
+      realDur=now()-rStart;clearInterval(recTick);rtag.style.display='none';pre.style.display='none';pb.style.display='block';
+      blobUrl=URL.createObjectURL(new Blob(cks,{type:'video/mp4'}));pb.src=blobUrl;hasClipReview=true;
+      const initMarks=()=>{initDefaultLongTags(1,getClipDurSec()||(realDur/1000));renderTimelinePins();updateTimelineUI()};
+      pb.onloadedmetadata=initMarks;document.getElementById('scrub').style.display='block';initMarks();
+      b.innerText='取消本次錄影';b.className='btn danger';updateSaveLongBtnLabel();
+    };
+    mr.start();let el=0;b.innerText='結束錄影';b.className='btn danger';rtag.style.display='block';rtag.innerText='● 錄影中 00:00';
+    recTick=setInterval(()=>{el++;const mm=String(Math.floor(el/60)).padStart(2,'0'),ss=String(el%60).padStart(2,'0');rtag.innerText=`● 錄影中 ${mm}:${ss}`},1000);
   }else{clearInterval(recTick);mr.stop()}
 }
 function step(d){const pb=document.getElementById('pb');pb.pause();stopPlayLoop();setClampedTime(Math.max(0,(pb.currentTime||0)+d/fps),true)}
