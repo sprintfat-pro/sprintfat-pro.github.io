@@ -78,6 +78,7 @@ input:disabled{opacity:.45;color:#94a3b8}
 .man-item.dim{opacity:.35;pointer-events:none;filter:grayscale(.5)}
 .pbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
 .pbbox{background:#0e1117;border:1px solid #fbbf2444;border-radius:10px;padding:8px;text-align:center;cursor:pointer}
+.pbbox:active{transform:scale(.97);border-color:#fff3b0}
 .pbd{font-size:11px;color:#fbbf24cc;font-weight:700}
 .pbs{font-size:16px;font-weight:800;color:#fbbf24;font-family:monospace;margin-top:2px}
 .pbbadge{font-size:10px;font-family:monospace;font-weight:800;color:#141005;background:#fbbf24;padding:1px 5px;border-radius:4px;margin-left:5px;vertical-align:middle}
@@ -110,6 +111,7 @@ input:disabled{opacity:.45;color:#94a3b8}
 .dpill.on{border-color:#00f5d4;background:#00f5d422;color:#00f5d4;font-weight:800}
 .dcat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .dcat-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;background:#0e1117;border:1px solid #2e3646;border-radius:9px;padding:8px 9px;font-size:12px;font-weight:700;color:#cbd5e1;cursor:pointer}
+.dcat-btn.on{border-color:#00f5d466;background:#00f5d414;color:#fff}
 .dcat-box{width:16px;height:16px;border-radius:4px;border:1.5px solid #475569;background:#151922;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .dcat-btn.on .dcat-box{border-color:#00f5d4;background:#00f5d422}
 .dcat-dot{width:8px;height:8px;border-radius:2px;background:#00f5d4}
@@ -138,11 +140,11 @@ input:disabled{opacity:.45;color:#94a3b8}
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.6.3</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.6.4</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
 <div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
 <div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:8px" onclick="importGunToTimeline()">導入起跑時間</button><button class="sbtn" style="padding:8px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="onRecBtnClick()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb" style="left:0%"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="intAct"><div id="gunDeltaLive" class="dt-live">未導入開槍時間 · 標記時間 0.00s</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="lbl" style="margin:0">點選或拖動標記／進度條調整衝線</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標記</button><button class="sbtn" onclick="removeLongTag()">- 減少標記</button></div></div><div id="longTagChips" class="mchips"></div><button id="saveLongTagsBtn" class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">有匯入開槍時間直接存歷史紀錄；未匯入則存暫存</div></div></div></div>
-<div id="p4" class="page"><div class="tabs"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding:10px 14px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 同距離智能配對結算</button><button class="btn out" style="padding:11px" onclick="openManualMatch()">手動配對</button></div><div id="manualCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b id="manPromptTitle" style="color:#00f5d4;font-size:14px">請選擇一筆發令記錄</b><div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn mint" onclick="manualImportStep()">匯入</button><button class="sbtn" onclick="clearManualCurrentPick()">取消選擇</button><button class="sbtn" onclick="closeManualMatch()">關閉</button></div></div><div id="manSelectedSummary" style="font-size:12px;color:#cbd5e1;font-family:monospace;margin-bottom:6px"></div><div id="manList"></div><div id="manConfirmArea" style="margin-top:8px"></div></div><div id="matchCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#00f5d4">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
+<div id="p4" class="page"><div class="tabs"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding:10px 14px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 同距離智能配對結算</button><button class="btn out" style="padding:11px" onclick="openManualMatch()">手動配對</button></div><div id="manualCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b id="manPromptTitle" style="color:#00f5d4;font-size:14px">請選擇一筆發令記錄</b><div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn mint" onclick="manualImportStep()">匯入</button><button id="manClearPickBtn" class="sbtn" onclick="clearManualCurrentPick()">取消選擇</button><button class="sbtn" onclick="closeManualMatch()">關閉</button></div></div><div id="manSelectedSummary" style="font-size:12px;color:#cbd5e1;font-family:monospace;margin-bottom:6px"></div><div id="manList"></div><div id="manConfirmArea" style="margin-top:8px"></div></div><div id="matchCard" class="card" style="display:none;border-color:#00f5d466"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#00f5d4">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
 <div id="p2" class="page"><div id="pbCard" class="card" style="display:none"><div style="font-size:12px;color:#fbbf24;font-weight:700;margin-bottom:8px">個人最佳紀錄 (PB) · 點選查看獎牌</div><div id="pbs" class="pbgrid"></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>歷史紀錄</b><div id="logTools" style="display:flex;gap:6px"></div></div><div id="logs"></div></div></div>
 
 <div id="p3" class="page">
@@ -229,7 +231,6 @@ function openConfirmModal(title,desc,okText,btnClass,cb){
 function closeConfirmModal(){confirmCallback=null;document.getElementById('confirmModal').classList.remove('open')}
 function runConfirmAction(){const cb=confirmCallback;closeConfirmModal();if(typeof cb==='function')cb()}
 
-/* 短碼編解碼（支援間歇總槍數 xN） */
 function encodeSyncCode(sc,items){
   const kind=sc==='guns'?'G':'F',buckets=[],bmap={};
   items.forEach(x=>{
@@ -269,7 +270,6 @@ function decodeAnyCode(raw){
   return res;
 }
 
-/* 下拉與設定 */
 function closeDrops(){document.querySelectorAll('.csel.open').forEach(x=>x.classList.remove('open'))}
 document.addEventListener('click',e=>{if(!e.target.closest('.csel'))closeDrops()});
 function toggleDrop(id){const el=document.getElementById(id),was=el.classList.contains('open');closeDrops();if(!was)el.classList.add('open')}
@@ -321,7 +321,6 @@ function renderSettings(){
   syncThreshLine();updateIntUI();
 }
 
-/* PB 獎牌佇列與 WebGL 渲染 */
 function playMedalLockFeedback(){
   if(cfg.pbSoundEnabled){try{if(!medalAudioCtx)medalAudioCtx=new(window.AudioContext||window.webkitAudioContext)();if(medalAudioCtx.state==='suspended')medalAudioCtx.resume();const b=medalAudioCtx.currentTime,ding=(at,f1,f2)=>{const o1=medalAudioCtx.createOscillator(),o2=medalAudioCtx.createOscillator(),g=medalAudioCtx.createGain();o1.type='sine';o2.type='triangle';o1.frequency.setValueAtTime(f1,at);o2.frequency.setValueAtTime(f2,at);g.gain.setValueAtTime(0.001,at);g.gain.linearRampToValueAtTime(0.32,at+0.01);g.gain.exponentialRampToValueAtTime(0.0008,at+0.42);o1.connect(g);o2.connect(g);g.connect(medalAudioCtx.destination);o1.start(at);o2.start(at);o1.stop(at+0.44);o2.stop(at+0.44)};ding(b,1760,2637.02);ding(b+0.24,2093,3135.96)}catch(e){}}
   if(cfg.pbVibrationEnabled)try{navigator.vibrate&&navigator.vibrate([260,50,320,50,220])}catch(e){}
@@ -362,7 +361,6 @@ function showPbMedalAnimation(sec,distLabel,dateStamp,isNewPb=true){if(!cfg.pbAn
 function enqueuePbMedalAnimations(items){if(!cfg.pbAnimEnabled||!items||!items.length){flushPendingMatchMsg();return}const sorted=items.slice().sort((a,b)=>(Number(a.st)||0)-(Number(b.st)||0));pbAnimQueue=sorted.slice(1);const first=sorted[0];runSinglePbMedalAnimation(first.s,first.d,first.t,first.isNewPb!==false)}
 function inspectPbMedal(distKey){tapVib(false);const hits=getList('logs').filter(x=>x.d===distKey&&Number(x.s)>0).sort((a,b)=>a.s-b.s);if(hits.length)showPbMedalAnimation(hits[0].s,hits[0].d,hits[0].t,false)}
 
-/* 音訊、對時與發令 */
 async function ensureAudio(needMic){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')await ctx.resume();if(needMic&&!mic){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});const src=ctx.createMediaStreamSource(mic);ana=ctx.createAnalyser();ana.fftSize=256;src.connect(ana);meter()}}
 async function testLatency(){
   tapVib(false);wake();try{await ensureAudio(true)}catch(e){return msg('請允許麥克風權限')}const btn=document.getElementById('tbtn');btn.disabled=true;btn.innerText='偵測聲學閉環中...';const b=new Uint8Array(ana.frequencyBinCount);let ok=0,gp=performance.now();tone(2200,.14,0,'square',1);
@@ -375,7 +373,7 @@ async function sync(){const p=document.getElementById('pill');p.className='pill'
 function nav(id,el){closeDrops();exitSel();document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nitem').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='p2')render();if(id==='p3')renderSettings();if(id==='p4')renderRaw()}
 function mode(m){closeDrops();document.getElementById('t1').className='tab'+(m===1?' on':'');document.getElementById('t2').className='tab'+(m===2?' on':'');document.getElementById('v1').style.display=m===1?'block':'none';document.getElementById('v2').style.display=m===2?'block':'none';if(m===2)initCam()}
 function tone(f,dur,dl=0,tp='sine',g=.9){const t=ctx.currentTime+dl,o=ctx.createOscillator(),gn=ctx.createGain();o.type=tp;o.frequency.setValueAtTime(f,t);gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+dur)}
-function gun(){const t=ctx.currentTime,sr=ctx.sampleRate,len=Math.floor(sr*.22),buf=ctx.createBuffer(1,len,sr),bd=buf.getChannelData(0);for(let i=0;i<len;i++){const x=i/sr;bd[i]=(Math.random()*2-1)*Math.exp(-x*24)*(1+0.4*Math.sin(x*920))}const blast=ctx.createBufferSource();blast.buffer=buf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1450,t);bp.Q.setValueAtTime(0.75,t);const bg=ctx.createGain();bg.gain.setValueAtTime(1.0,t);bg.gain.exponentialRampToValueAtTime(0.001,t+.22);blast.connect(bp);bp.connect(bg);bg.connect(ctx.destination);blast.start(t);const punch=ctx.createOscillator(),pg=ctx.createGain();punch.type='triangle';punch.frequency.setValueAtTime(115,t);punch.frequency.exponentialRampToValueAtTime(38,t+.16);pg.gain.setValueAtTime(1.0,t);pg.gain.exponentialRampToValueAtTime(0.001,t+.17);punch.connect(pg);pg.connect(ctx.destination);punch.start(t);punch.stop(t+.18);tone(3200,.06,0,'sawtooth',.85);tone(2400,.09,.012,'square',.75)}
+function gun(){const t=ctx.currentTime,sr=ctx.sampleRate,len=Math.floor(sr*.22),buf=ctx.createBuffer(1,len,sr),bd=buf.getChannelData(0);for(let i=0;i<len;i++){const x=i/sr;bd[i]=(Math.random()*2-1)*Math.exp(-x*24)*(1+0.4*Math.sin(x*920))}const blast=ctx.createBufferSource();blast.buffer=buf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1450,t);bp.Q.setValueAtTime(0.75,t);const bg=ctx.createGain();bg.gain.setValueAtTime(1.0,t);bg.gain.exponentialRampToValueAtTime(0.001,t+.22);blast.connect(bp);bp.connect(bg);bg.connect(ctx.destination);blast.start(t);const punch=ctx.createOscillator(),pg=ctx.createGain();punch.type='triangle';punch.frequency.setValueAtTime(115,t);punch.frequency.exponentialRampToValueAtTime(38,t+.16);pg.gain.setValueAtTime(1.0,t);pg.gain.exponentialRampToValueAtTime(0.001,t+.17);punch.connect(pGain);pGain.connect(ctx.destination);punch.start(t);punch.stop(t+.18);tone(3200,.06,0,'sawtooth',.85);tone(2400,.09,.012,'square',.75)}
 function addGunLog(ts,lbl,gid,dVal,slotIdx){const item={t:nowStamp(),d:String(safeMeters(dVal||cfg.gunDist||cfg.dist||'100')),ts:String(ts),lbl,gid:gid||'',slotIdx:slotIdx||0},g=getList('guns');if(!g.some(x=>String(x.ts)===item.ts)){g.unshift(item);if(g.length>100)g.pop();setList('guns',g)}return item}
 function setLatestCode(items,info,autoCp){latestCode=encodeSyncCode('guns',items);document.getElementById('codeOut').innerText=latestCode;document.getElementById('codeInfo').innerText=info;document.getElementById('copyCodeBtn').disabled=false;if(autoCp&&cfg.autoCopy)try{navigator.clipboard.writeText(latestCode)}catch(e){}}
 function copyShort(code){tapVib(false);if(!code||!code.startsWith('S2'))return msg('無有效代碼');try{navigator.clipboard.writeText(code)}catch(e){}msg(`已複製代碼 (${code.length}字元)`)}
@@ -420,7 +418,6 @@ async function runGun(){
 }
 function meter(){const b=new Uint8Array(ana.frequencyBinCount);(function l(){ana.getByteTimeDomainData(b);let pk=0;for(let i=0;i<b.length;i++){const v=Math.abs(b[i]-128);if(v>pk)pk=v}document.getElementById('bar').style.width=Math.min(100,(pk/128)*100)+'%';requestAnimationFrame(l)})()}
 
-/* 終點錄影、超流暢標記點擊與 X 軸拖曳 */
 async function initCam(){wake();if(cam&&camStream&&camStream.active)return;let s=null;for(const v of[{facingMode:'environment',width:{ideal:1280},height:{ideal:720},frameRate:{min:60,ideal:240}},{facingMode:'environment',frameRate:{ideal:120}},{facingMode:'environment'}]){try{s=await navigator.mediaDevices.getUserMedia({video:v,audio:false});if(s)break}catch(e){}}if(!s)return msg('請允許相機權限');camStream=s;const st=s.getVideoTracks()[0].getSettings();if(st&&st.frameRate)fps=Math.round(st.frameRate);document.getElementById('fpsTag').innerText=fps+' FPS';const pre=document.getElementById('pre');pre.srcObject=s;try{await pre.play()}catch(e){}cam=1}
 function getClipDurSec(){const pb=document.getElementById('pb');if(pb&&isFinite(pb.duration)&&pb.duration>0)return pb.duration;if(realDur>0)return realDur/1000;return 0}
 function getGunSecInClip(ts){const durMs=realDur>0?realDur:getClipDurSec()*1000;return (!rStart||!durMs)?null:(+ts-rStart)/1000}
@@ -436,6 +433,12 @@ function clampSecForMark(rawSec,idx){
   if(!longMarks.length)return raw;
   const b=getMarkBounds(idx,false);
   return Math.max(b.min,Math.min(b.max,raw));
+}
+function resetDragState(){
+  if(dragRaf){cancelAnimationFrame(dragRaf);dragRaf=null}
+  pendingDragSec=null;
+  scrubDragging=false;
+  draggingMarkIdx=-1;
 }
 function updateGunDeltaLive(curSec){
   const el=document.getElementById('gunDeltaLive');if(!el)return;
@@ -458,37 +461,40 @@ function syncVisualPositionsOnly(sec,idx){
 }
 function flushDragFrame(){
   dragRaf=null;
-  if(pendingDragSec===null)return;
+  if(pendingDragSec===null||(!scrubDragging&&draggingMarkIdx<0))return;
   const sec=pendingDragSec,idx=draggingMarkIdx>=0?draggingMarkIdx:curMarkIdx;
   if(draggingMarkIdx>=0&&longMarks.length)longMarks[idx]=+sec.toFixed(3);
   syncVisualPositionsOnly(sec,idx);
 }
-function applyClientXToDrag(clientX,isPinDrag){
-  const wrap=document.getElementById('tlWrap'),dur=getClipDurSec();if(!wrap||dur<=0)return;
+function calcSecFromClientX(clientX){
+  const wrap=document.getElementById('tlWrap'),dur=getClipDurSec();
+  if(!wrap||dur<=0)return 0;
   const rect=wrap.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));
-  const rawSec=ratio*dur;
+  return ratio*dur;
+}
+function applyClientXToDrag(clientX,isPinDrag){
+  if(!scrubDragging&&draggingMarkIdx<0)return;
+  const rawSec=calcSecFromClientX(clientX);
   const idx=isPinDrag?draggingMarkIdx:curMarkIdx;
   pendingDragSec=isPinDrag?clampSecForMark(rawSec,idx):rawSec;
   if(!dragRaf)dragRaf=requestAnimationFrame(flushDragFrame);
 }
 function finalizeDrag(clientX,isPinDrag){
-  if(dragRaf){cancelAnimationFrame(dragRaf);dragRaf=null}
-  const wrap=document.getElementById('tlWrap'),pb=document.getElementById('pb'),dur=getClipDurSec();
-  if(!wrap||dur<=0)return;
-  const rect=wrap.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(clientX-rect.left)/rect.width));
-  const rawSec=pendingDragSec!==null?pendingDragSec:(ratio*dur);
-  pendingDragSec=null;
+  const rawSec=calcSecFromClientX(clientX);
   const idx=isPinDrag?draggingMarkIdx:curMarkIdx;
+  resetDragState();
   const finalSec=isPinDrag?clampSecForMark(rawSec,idx):rawSec;
   if(isPinDrag&&longMarks.length){longMarks[idx]=+finalSec.toFixed(3);renderLongTagChips()}
   else{renderTimelinePins();updateGunDeltaLive(finalSec)}
-  if(pb){pb.pause();stopPlayLoop();pb.currentTime=finalSec}
+  const pb=document.getElementById('pb');
+  if(pb){pb.pause();stopPlayLoop();try{pb.currentTime=finalSec}catch(_){}}
   updateTimelineUI();
 }
 function jumpToMarkPoint(idx){
+  resetDragState();
   const pb=document.getElementById('pb'),dur=getClipDurSec(),targetSec=Math.max(0,Math.min(dur||99999,+longMarks[idx]||0));
   curMarkIdx=idx;
-  if(pb&&dur>0){pb.pause();stopPlayLoop();pb.currentTime=targetSec}
+  if(pb&&dur>0){pb.pause();stopPlayLoop();try{pb.currentTime=targetSec}catch(_){}}
   renderLongTagChips();
   updateTimelineUI();
 }
@@ -510,6 +516,7 @@ function renderTimelinePins(){
       let downX=0,moved=false;
       pin.addEventListener('pointerdown',e=>{
         e.stopPropagation();e.preventDefault();
+        resetDragState();
         downX=e.clientX;moved=false;draggingMarkIdx=i;curMarkIdx=i;pendingDragSec=+longMarks[i]||0;
         const pb=document.getElementById('pb');if(pb){pb.pause();stopPlayLoop()}
         try{pin.setPointerCapture(e.pointerId)}catch(_){}
@@ -523,14 +530,22 @@ function renderTimelinePins(){
       const finishPin=e=>{
         if(draggingMarkIdx!==i)return;
         e.stopPropagation();
-        const wasTap=!moved;
-        const cx=e.clientX;
-        draggingMarkIdx=-1;
+        const wasTap=!moved,cx=e.clientX;
         try{pin.releasePointerCapture(e.pointerId)}catch(_){}
-        if(wasTap){pendingDragSec=null;jumpToMarkPoint(i)}
+        if(wasTap)jumpToMarkPoint(i);
         else finalizeDrag(cx,true);
       };
-      pin.addEventListener('pointerup',finishPin);pin.addEventListener('pointercancel',finishPin);
+      const cancelPin=e=>{
+        if(draggingMarkIdx!==i)return;
+        e.stopPropagation();
+        const cx=e.clientX;
+        try{pin.releasePointerCapture(e.pointerId)}catch(_){}
+        if(moved)finalizeDrag(cx,true);
+        else resetDragState();
+      };
+      pin.addEventListener('pointerup',finishPin);
+      pin.addEventListener('pointercancel',cancelPin);
+      pin.addEventListener('lostpointercapture',()=>{if(draggingMarkIdx===i)resetDragState()});
       wrap.appendChild(pin);
     });
   }
@@ -559,6 +574,7 @@ async function importGunToTimeline(){
 }
 function clearGunPins(){tapVib(false);importedGunTs=[];renderTimelinePins();updateGunDeltaLive();updateIntUI();msg('已清除槍點標示')}
 function updateTimelineUI(){
+  if(scrubDragging||draggingMarkIdx>=0)return;
   const pb=document.getElementById('pb'),fill=document.getElementById('tlFill'),thumb=document.getElementById('tlThumb'),lbl=document.getElementById('tlTimeLbl'),pbtn=document.getElementById('playToggleBtn');if(!pb)return;
   const dur=getClipDurSec(),cur=Math.max(0,pb.currentTime||0),pct=dur>0?Math.max(0,Math.min(100,(cur/dur)*100)):0;
   if(fill)fill.style.width=pct+'%';if(thumb)thumb.style.left=pct+'%';if(lbl)lbl.innerText=`${cur.toFixed(2)}s / ${dur.toFixed(2)}s`;if(pbtn)pbtn.innerText=pb.paused?'播放':'暫停';
@@ -568,12 +584,13 @@ function stopPlayLoop(){if(tlRaf){cancelAnimationFrame(tlRaf);tlRaf=null}}
 function startPlayLoop(){stopPlayLoop();const tick=()=>{const pb=document.getElementById('pb');if(!pb||pb.paused||pb.ended){updateTimelineUI();stopPlayLoop();return}updateTimelineUI();tlRaf=requestAnimationFrame(tick)};tlRaf=requestAnimationFrame(tick)}
 function togglePlay(){tapVib(false);const pb=document.getElementById('pb');if(!pb||!pb.src)return;if(pb.paused){pb.play().then(()=>{updateTimelineUI();startPlayLoop()}).catch(()=>{})}else{pb.pause();stopPlayLoop();updateTimelineUI()}}
 function setClampedTime(targetSec,commitToMark,targetIdx){
+  resetDragState();
   const pb=document.getElementById('pb'),dur=getClipDurSec();if(!pb||dur<=0)return targetSec;
   const idx=(typeof targetIdx==='number'&&targetIdx>=0)?targetIdx:curMarkIdx;
   const val=longMarks.length?clampSecForMark(targetSec,idx):Math.max(0,Math.min(dur,+targetSec||0));
   pb.currentTime=val;if(commitToMark&&longMarks.length){longMarks[idx]=+val.toFixed(3);renderLongTagChips()}updateTimelineUI();return val;
 }
-(()=>{const bindTl=()=>{const wrap=document.getElementById('tlWrap');if(!wrap)return;wrap.addEventListener('pointerdown',e=>{if(draggingMarkIdx>=0)return;scrubDragging=true;const pb=document.getElementById('pb');if(pb){pb.pause();stopPlayLoop()}try{wrap.setPointerCapture(e.pointerId)}catch(_){}applyClientXToDrag(e.clientX,false)});wrap.addEventListener('pointermove',e=>{if(draggingMarkIdx>=0||!scrubDragging)return;applyClientXToDrag(e.clientX,false)});const endScrub=e=>{if(!scrubDragging)return;scrubDragging=false;try{wrap.releasePointerCapture(e.pointerId)}catch(_){}finalizeDrag(e.clientX,false)};wrap.addEventListener('pointerup',endScrub);wrap.addEventListener('pointercancel',endScrub)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindTl);else bindTl()})();
+(()=>{const bindTl=()=>{const wrap=document.getElementById('tlWrap');if(!wrap)return;wrap.addEventListener('pointerdown',e=>{if(draggingMarkIdx>=0)return;resetDragState();scrubDragging=true;const pb=document.getElementById('pb');if(pb){pb.pause();stopPlayLoop()}try{wrap.setPointerCapture(e.pointerId)}catch(_){}applyClientXToDrag(e.clientX,false)});wrap.addEventListener('pointermove',e=>{if(draggingMarkIdx>=0||!scrubDragging)return;applyClientXToDrag(e.clientX,false)});const endScrub=e=>{if(!scrubDragging)return;const cx=e.clientX;try{wrap.releasePointerCapture(e.pointerId)}catch(_){}finalizeDrag(cx,false)};wrap.addEventListener('pointerup',endScrub);wrap.addEventListener('pointercancel',endScrub);wrap.addEventListener('lostpointercapture',()=>{if(scrubDragging)resetDragState()})};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindTl);else bindTl()})();
 function initDefaultLongTags(count,durSec){const n=Math.max(1,+count||1),d=isFinite(durSec)&&durSec>0?durSec:1,stepSec=0.2,startSec=Math.max(0,d-0.2-(n-1)*stepSec);longMarks=Array.from({length:n},(_,i)=>+Math.min(d,startSec+i*stepSec).toFixed(3));curMarkIdx=0;renderLongTagChips()}
 function renderLongTagChips(){const box=document.getElementById('longTagChips');if(!box)return;if(!longMarks.length)longMarks=[0];if(curMarkIdx>=longMarks.length)curMarkIdx=longMarks.length-1;box.innerHTML=longMarks.map((sec,i)=>`<div class="mchip ${i===curMarkIdx?'on':''}" onclick="selectLongTag(${i})"><span>第 ${i+1} 標記 · ${sec.toFixed(2)}s</span><span class="mchip-tag">${i===curMarkIdx?'調整中':'選取'}</span></div>`).join('');renderTimelinePins();updateGunDeltaLive(longMarks[curMarkIdx]);updateSaveLongBtnLabel()}
 function selectLongTag(idx){tapVib(false);jumpToMarkPoint(idx)}
@@ -600,7 +617,7 @@ async function saveLongMarksToFins(asSingle){
   if(f.length>100)f.length=100;setList('fins',f);document.getElementById('finHint').innerHTML=asSingle?'已改以單次衝線存入（前往起終暫存配對）':`已存入 <b style="color:#00f5d4">${savedCnt}</b> 筆衝線標記`;await clearVidClip();msg(asSingle?'已改以單次衝線存入並清除影片':`已存入 ${savedCnt} 筆衝線標記`);
 }
 async function commitLongTags(){tapVib(false);if(longMarks.length===1){openConfirmModal('間歇長錄影僅剩 1 個標記','目前只保留 1 個衝線標記（可能忘記切換單次錄影）。要改為「單次衝線」存入，以便與單次發令配對嗎？','改以單次存入','mint',()=>saveLongMarksToFins(true));return}await saveLongMarksToFins(false)}
-async function clearVidClip(){stopPlayLoop();if(dragRaf){cancelAnimationFrame(dragRaf);dragRaf=null}pendingDragSec=null;hasClipReview=false;const pb=document.getElementById('pb'),pre=document.getElementById('pre');cks=[];realDur=0;ff=0;longMarks=[];curMarkIdx=0;pb.pause();pb.style.display='none';if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}pb.removeAttribute('src');pb.load();document.getElementById('scrub').style.display='none';pre.style.display='block';try{await pre.play()}catch(e){}updateTimelineUI();renderTimelinePins();updateIntUI()}
+async function clearVidClip(){stopPlayLoop();resetDragState();hasClipReview=false;const pb=document.getElementById('pb'),pre=document.getElementById('pre');cks=[];realDur=0;ff=0;longMarks=[];curMarkIdx=0;pb.pause();pb.style.display='none';if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=''}pb.removeAttribute('src');pb.load();document.getElementById('scrub').style.display='none';pre.style.display='block';try{await pre.play()}catch(e){}updateTimelineUI();renderTimelinePins();updateIntUI()}
 function onRecBtnClick(){if((!mr||mr.state==='inactive')&&hasClipReview){tapVib(true);openConfirmModal('確認重新錄影','目前正在調整或檢視錄影標記，確定要放棄目前影片與標記並重新錄影嗎？','確認重新錄影','danger',async()=>{tapVib(false);await clearVidClip();rec()});return}rec()}
 async function rec(){
   tapVib(false);await initCam();if(!camStream)return;const b=document.getElementById('rbtn'),pre=document.getElementById('pre'),pb=document.getElementById('pb'),rtag=document.getElementById('recTag');
@@ -614,7 +631,6 @@ async function rec(){
 }
 function step(d){const pb=document.getElementById('pb');pb.pause();stopPlayLoop();setClampedTime(Math.max(0,(pb.currentTime||0)+d/fps),true)}
 
-/* 智能配對與手動配對 */
 function subTab(k){exitSel();rawCur=k;document.getElementById('st1').className='tab'+(k==='guns'?' on':'');document.getElementById('st2').className='tab'+(k==='fins'?' on':'');renderRaw()}
 function getWindowForMeters(m){if(m<=60)return [0.5,35];if(m<=200)return [1.5,90];if(m<=400)return [10,240];return [30,7200]}
 function getSlotNumber(item,fallbackIdx){const n=Number(item&&item.slotIdx);if(Number.isFinite(n)&&n>0)return Math.floor(n);const m=String(item&&item.lbl||'').match(/第\s*(\d+)\s*\//);return m?parseInt(m[1],10):fallbackIdx+1}
@@ -676,7 +692,6 @@ function commitMatch(){
   if(newPbItems.length&&cfg.pbAnimEnabled){pendingMatchMsg=statusMsg;setTimeout(()=>enqueuePbMedalAnimations(newPbItems),220)}else{pendingMatchMsg='';msg(statusMsg)}
 }
 
-/* 手動配對 */
 function openManualMatch(){tapVib(false);closeMatch();const g=getList('guns').filter(x=>isValidMs(x.ts)),f=getList('fins').filter(x=>isValidMs(x.ts));if(!g.length)return msg('尚無起點發令紀錄可配對');if(!f.length)return msg('尚無終點衝線紀錄可配對');manActive=true;manStage='gun';manPickedGunTs='';manPickedFinTs='';document.getElementById('manualCard').style.display='block';renderManualMatch()}
 function closeManualMatch(){manActive=false;manStage='gun';manPickedGunTs='';manPickedFinTs='';manImportTarget='';const mc=document.getElementById('manualCard');if(mc)mc.style.display='none'}
 function clearManualCurrentPick(){tapVib(false);if(manStage==='gun')manPickedGunTs='';else manPickedFinTs='';renderManualMatch()}
@@ -721,7 +736,6 @@ function renderManualMatch(){
   document.getElementById('manConfirmArea').innerHTML=isGun?`<button class="btn mint" onclick="confirmManualStep()" ${manPickedGunTs?'':'disabled'}>確定選擇發令</button>`:`<div class="bgrid"><button class="btn" onclick="manStage='gun';renderManualMatch()">返回重選發令</button><button class="btn mint" onclick="confirmManualStep()" ${manPickedFinTs?'':'disabled'}>確定並寫入歷史紀錄</button></div>`;
 }
 
-/* 儲存、匯出匯入與列表渲染 */
 const getList=sc=>{try{const a=JSON.parse(localStorage.getItem(sc==='guns'?'sp_guns':sc==='fins'?'sp_fins':'sp_logs')||'[]');return Array.isArray(a)?a:[]}catch(e){return []}};
 const setList=(sc,arr)=>localStorage.setItem(sc==='guns'?'sp_guns':sc==='fins'?'sp_fins':'sp_logs',JSON.stringify(arr));
 function enterSel(sc){selScope=sc;selSet.clear();refreshScope(sc)}
