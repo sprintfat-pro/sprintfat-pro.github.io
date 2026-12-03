@@ -67,7 +67,7 @@ input:disabled{opacity:.45;color:#94a3b8}
 .vib-ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px;padding:0 2px}
 .vib-tick-btn{text-align:center;font-size:11px;font-weight:700;color:#94a3b8;padding:3px 2px;border-radius:5px;cursor:pointer}
 .vib-tick-btn.on{color:#00f5d4;background:#00f5d414}
-.vib-ticks.disabled .vib-tick-btn{color:#64748b;background:transparent;opacity:.55;cursor:default}
+.vib-ticks.disabled .vib-tick-btn{color:#64748b;background:transparent;opacity:.65;cursor:default}
 .lbl{font-size:11px;color:#8b95a5;margin-bottom:4px;display:block}
 .sec-hd{font-size:13px;font-weight:700;color:#00f5d4;margin-bottom:10px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#151922f2;border-top:1px solid #252b38;display:flex;padding:12px 0 14px;z-index:50}
@@ -117,8 +117,8 @@ input:disabled{opacity:.45;color:#94a3b8}
 .seg.seg-3{grid-template-columns:repeat(3,1fr)}
 .seg-btn{padding:8px;text-align:center;border-radius:7px;font-size:13px;font-weight:700;color:#8b95a5;cursor:pointer}
 .seg-btn.on{background:#00f5d422;color:#00f5d4;border:1px solid #00f5d455}
-.seg-btn.gray-on{background:#334155;color:#cbd5e1;border:1px solid #64748b;cursor:default}
-.seg-btn.gray-off{background:transparent;color:#525d73;border:1px solid transparent;cursor:default}
+.seg-btn.gray-on{background:#2b3342;color:#94a3b8;border:1px solid #475569;cursor:default}
+.seg-btn.gray-off{background:transparent;color:#64748b;border:1px solid transparent;cursor:default}
 .dpick{display:inline-flex;gap:4px;margin-top:4px}
 .dpill{font-size:11px;font-family:monospace;padding:2px 7px;border-radius:5px;border:1px solid #30384a;background:#151922;color:#94a3b8;cursor:pointer}
 .dpill.on{border-color:#00f5d4;background:#00f5d422;color:#00f5d4;font-weight:800}
@@ -149,7 +149,7 @@ input:disabled{opacity:.45;color:#94a3b8}
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#00f5d4';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#0b0d12",theme_color:"#0b0d12",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.6.17</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div class="top"><div class="brand"><svg width="24" height="24" viewBox="0 0 512 512" style="border-radius:6px;background:#151922;border:1px solid #252b38"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#00f5d4"/></svg><b>Sprint<span style="color:#00f5d4">FAT Pro</span></b><span class="ver">beta3.6.18</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
 <div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
 <div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f1f5f9">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8b95a5;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#8b95a5">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8b95a5">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
 <div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:8px" onclick="importGunToTimeline()">導入起跑時間</button><button class="sbtn" style="padding:8px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8b95a5;margin-top:6px;font-family:monospace">尚未導入起跑時間</div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="onRecBtnClick()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="intAct"><div id="gunDeltaLive" class="dt-live">未導入開槍時間 · 標記時間 0.00s</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="lbl" style="margin:0">點選或拖動標記／進度條調整衝線</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標記</button><button class="sbtn" onclick="removeLongTag()">- 減少標記</button></div></div><div id="longTagChips" class="mchips"></div><button id="saveLongTagsBtn" class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div><div id="finHint" style="font-size:12px;color:#8b95a5;text-align:center;margin-top:10px">有匯入開槍時間直接存歷史紀錄；未匯入則存暫存</div></div></div></div>
@@ -239,7 +239,6 @@ function fmtResultTime(sec,meters){
   return val.toFixed(decimals)+suffix;
 }
 
-/* 總開關關閉或強度為 0 時完全不震動，並依強度檔位調整脈衝 */
 function getEffectiveVibLevel(){
   if(!cfg.vibEnabled)return 0;
   const lv=parseInt(cfg.vibLevel,10);
@@ -338,7 +337,6 @@ function setCompMode(m){cfg.compMode=m;saveCfg();renderSettings()}
 function saveCustomComp(v){cfg.customComp=v===''?0:Math.max(0,+v);saveCfg()}
 function toggleGunInt(){if(!cfg.trainIntEnabled||gunBusy)return;tapVib(false);cfg.gunIntEnabled=!cfg.gunIntEnabled;if(cfg.gunIntEnabled&&(+cfg.sets||1)<2)cfg.sets=3;saveCfg();updateIntUI()}
 
-/* 震動開關與四檔強度拉桿：關閉時保留先前檔位與動畫震動開關記憶，拉桿停在 0 */
 function setVibEnabled(v){
   const on=!!v;
   cfg.vibEnabled=on;
@@ -376,7 +374,11 @@ function pickVibTick(lv){
   saveVibLevel(n);
 }
 
-function setSndEnabled(v){cfg.sndEnabled=!!v;saveCfg();renderSettings();msg(v?'已開啟輕量提示音':'已關閉輕量提示音')}
+function setSndEnabled(v){
+  cfg.sndEnabled=!!v;
+  saveCfg();renderSettings();
+  msg(v?'已開啟輕量提示音':'已關閉輕量提示音');
+}
 
 function setPbAnimEnabled(v){
   const on=!!v;
@@ -385,7 +387,7 @@ function setPbAnimEnabled(v){
   msg(on?'已開啟個人最佳獎牌動畫':'已關閉個人最佳獎牌動畫');
 }
 function onPbSubSndClick(v){
-  if(!cfg.pbAnimEnabled)return;
+  if(!cfg.pbAnimEnabled||!cfg.sndEnabled)return;
   cfg.pbSoundEnabled=!!v;
   saveCfg();renderSettings();
 }
@@ -416,18 +418,20 @@ function renderSettings(){
   document.getElementById('prepSet').value=cfg.prep;document.getElementById('fline').style.left=cfg.linePos+'%';
   [['catShort',cfg.showShort],['catMid',cfg.showMid],['catLong',cfg.showLong]].forEach(([id,on])=>{const el=document.getElementById(id);if(el){el.className='dcat-btn'+(on?' on':'');el.querySelector('.dcat-dot').style.display=on?'block':'none'}});
   const vibOn=!!cfg.vibEnabled;
+  const sndOn=!!cfg.sndEnabled;
   const lv=vibOn?([1,2,3].includes(+cfg.vibLevel)?+cfg.vibLevel:([1,2,3].includes(+cfg.lastActiveVibLevel)?+cfg.lastActiveVibLevel:2)):0;
   const pbOn=!!cfg.pbAnimEnabled;
   const pbSndOn=!!cfg.pbSoundEnabled;
   const pbVibOn=!!cfg.pbVibrationEnabled;
-  [['fmtByDist',cfg.timeFormatMode==='byDistance'],['fmtFull',cfg.timeFormatMode==='fullPrecision'],['unitOff',cfg.unitMode==='off'],['unitS',cfg.unitMode==='s'],['unitZh',cfg.unitMode==='zh'],['intSwOn',cfg.trainIntEnabled],['intSwOff',!cfg.trainIntEnabled],['cpOn',cfg.autoCopy],['cpOff',!cfg.autoCopy],['micTrigOn',cfg.micTrig],['micTrigOff',!cfg.micTrig],['mAuto',cfg.compMode==='auto'],['mCust',cfg.compMode==='custom'],['vibOn',vibOn],['vibOff',!vibOn],['sndOn',cfg.sndEnabled],['sndOff',!cfg.sndEnabled],['pbAnimOn',pbOn],['pbAnimOff',!pbOn]].forEach(([id,on])=>{const el=document.getElementById(id);if(el)el.className='seg-btn'+(on?' on':'')});
+  [['fmtByDist',cfg.timeFormatMode==='byDistance'],['fmtFull',cfg.timeFormatMode==='fullPrecision'],['unitOff',cfg.unitMode==='off'],['unitS',cfg.unitMode==='s'],['unitZh',cfg.unitMode==='zh'],['intSwOn',cfg.trainIntEnabled],['intSwOff',!cfg.trainIntEnabled],['cpOn',cfg.autoCopy],['cpOff',!cfg.autoCopy],['micTrigOn',cfg.micTrig],['micTrigOff',!cfg.micTrig],['mAuto',cfg.compMode==='auto'],['mCust',cfg.compMode==='custom'],['vibOn',vibOn],['vibOff',!vibOn],['sndOn',sndOn],['sndOff',!sndOn],['pbAnimOn',pbOn],['pbAnimOff',!pbOn]].forEach(([id,on])=>{const el=document.getElementById(id);if(el)el.className='seg-btn'+(on?' on':'')});
   const applySubState=(id,isSelected,isEnabled)=>{
     const el=document.getElementById(id);if(!el)return;
     if(!isEnabled)el.className='seg-btn '+(isSelected?'gray-on':'gray-off');
     else el.className='seg-btn'+(isSelected?' on':'');
   };
-  applySubState('pbSndOn',pbSndOn,pbOn);
-  applySubState('pbSndOff',!pbSndOn,pbOn);
+  const pbSndEnabled=pbOn&&sndOn;
+  applySubState('pbSndOn',pbSndOn,pbSndEnabled);
+  applySubState('pbSndOff',!pbSndOn,pbSndEnabled);
   const pbVibEnabled=pbOn&&vibOn;
   applySubState('pbVibOn',pbVibOn,pbVibEnabled);
   applySubState('pbVibOff',!pbVibOn,pbVibEnabled);
@@ -444,7 +448,7 @@ function renderSettings(){
 
 function playMedalLockFeedback(){
   if(!cfg.pbAnimEnabled)return;
-  if(cfg.pbSoundEnabled){try{if(!medalAudioCtx)medalAudioCtx=new(window.AudioContext||window.webkitAudioContext)();if(medalAudioCtx.state==='suspended')medalAudioCtx.resume();const b=medalAudioCtx.currentTime,ding=(at,f1,f2)=>{const o1=medalAudioCtx.createOscillator(),o2=medalAudioCtx.createOscillator(),g=medalAudioCtx.createGain();o1.type='sine';o2.type='triangle';o1.frequency.setValueAtTime(f1,at);o2.frequency.setValueAtTime(f2,at);g.gain.setValueAtTime(0.001,at);g.gain.linearRampToValueAtTime(0.32,at+0.01);g.gain.exponentialRampToValueAtTime(0.0008,at+0.42);o1.connect(g);o2.connect(g);g.connect(medalAudioCtx.destination);o1.start(at);o2.start(at);o1.stop(at+0.44);o2.stop(at+0.44)};ding(b,1760,2637.02);ding(b+0.24,2093,3135.96)}catch(e){}}
+  if(cfg.pbSoundEnabled&&cfg.sndEnabled){try{if(!medalAudioCtx)medalAudioCtx=new(window.AudioContext||window.webkitAudioContext)();if(medalAudioCtx.state==='suspended')medalAudioCtx.resume();const b=medalAudioCtx.currentTime,ding=(at,f1,f2)=>{const o1=medalAudioCtx.createOscillator(),o2=medalAudioCtx.createOscillator(),g=medalAudioCtx.createGain();o1.type='sine';o2.type='triangle';o1.frequency.setValueAtTime(f1,at);o2.frequency.setValueAtTime(f2,at);g.gain.setValueAtTime(0.001,at);g.gain.linearRampToValueAtTime(0.32,at+0.01);g.gain.exponentialRampToValueAtTime(0.0008,at+0.42);o1.connect(g);o2.connect(g);g.connect(medalAudioCtx.destination);o1.start(at);o2.start(at);o1.stop(at+0.44);o2.stop(at+0.44)};ding(b,1760,2637.02);ding(b+0.24,2093,3135.96)}catch(e){}}
   if(cfg.pbVibrationEnabled&&cfg.vibEnabled&&getEffectiveVibLevel()>0)triggerHaptic('pb');
 }
 function flushPendingMatchMsg(){if(pendingMatchMsg){const t=pendingMatchMsg;pendingMatchMsg='';msg(t)}}
