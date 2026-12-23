@@ -1,79 +1,100 @@
-<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#090a0d"><title>SprintFAT Pro</title><link id="ml" rel="manifest">
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#090a0d"><meta name="view-transition" content="same-origin"><title>SprintFAT Pro</title><link id="ml" rel="manifest">
 <style>
 :root{
   --bg:#090a0d;
-  --surface:#111318;
-  --surface-2:#171a21;
-  --surface-3:#0c0e12;
-  --line:#232833;
-  --line-strong:#343b49;
+  --surface:#0f1116;
+  --surface-2:#161920;
+  --line:#1e232d;
+  --line-strong:#2f3646;
   --text:#f3f4f6;
-  --muted:#8a92a2;
+  --muted:#8790a0;
   --accent:#10b981;
-  --accent-dim:#10b9811a;
-  --accent-line:#10b98152;
+  --accent-soft:#10b9811f;
   --amber:#f59e0b;
-  --amber-dim:#f59e0b1a;
   --danger:#ef4444;
-  --danger-dim:#ef44441c;
-  --ease:cubic-bezier(.22,1,.36,1);
+  --spring:cubic-bezier(.16,1,.3,1);
+  --tap:cubic-bezier(.2,0,0,1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:0 0 82px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;background:var(--bg);color:var(--text);user-select:none;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-@keyframes pageIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
-@keyframes modalIn{from{opacity:0;transform:scale(.96) translate3d(0,6px,0)}to{opacity:1;transform:scale(1) translate3d(0,0,0)}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
+html,body{background:var(--bg)}
+body{margin:0;padding:0 0 86px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;color:var(--text);user-select:none;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 
-.top{position:sticky;top:0;z-index:50;background:#090a0df0;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;justify-content:space-between;align-items:center}
+@keyframes pageEnter{
+  0%{opacity:0;transform:translate3d(14px,0,0)}
+  100%{opacity:1;transform:translate3d(0,0,0)}
+}
+@keyframes sheetEnter{
+  0%{opacity:0;transform:translate3d(0,22px,0) scale(.985)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+@keyframes backdropEnter{
+  0%{opacity:0}
+  100%{opacity:1}
+}
+@keyframes recBlink{
+  0%,100%{opacity:1}
+  50%{opacity:.35}
+}
+
+/* 頂部列：純平面＋底線 */
+.top{position:sticky;top:0;z-index:50;background:#090a0deb;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;justify-content:space-between;align-items:center}
 .brand{display:flex;align-items:center;gap:8px;font-size:16px;letter-spacing:-.2px}
-.ver{font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:2px 6px;border-radius:4px;font-weight:700}
-.pill{font-size:11px;padding:5px 10px;border-radius:6px;background:var(--surface-2);color:var(--text);border:1px solid var(--line);font-weight:700;cursor:pointer;transition:border-color .18s var(--ease),background .18s var(--ease),transform .15s var(--ease)}
-.pill:active{transform:scale(.96)}
-.pill.ok{background:var(--accent-dim);color:#34d399;border-color:var(--accent-line)}
+.ver{font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);padding:1px 0;font-weight:700}
+.pill{font-size:11px;padding:5px 10px;border-radius:999px;background:var(--surface-2);color:var(--text);border:1px solid var(--line);font-weight:700;cursor:pointer;transition:transform .28s var(--spring),background .2s var(--tap),border-color .2s var(--tap)}
+.pill:active{transform:scale(.94)}
+.pill.ok{background:var(--accent-soft);color:#34d399;border-color:#10b98144}
 
-.page{display:none;padding:14px;max-width:480px;margin:0 auto}
-.page.active{display:block;animation:pageIn .24s var(--ease) both}
+/* 頁面容器：無外框，靠留白與分隔線切分 */
+.page{display:none;padding:0 16px 16px;max-width:520px;margin:0 auto}
+.page.active{display:block;animation:pageEnter .32s var(--spring) both}
+.card{background:transparent;border:none;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0;margin-bottom:0}
+.card:last-child{border-bottom:none}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface-3);border:1px solid var(--line);border-radius:10px;padding:3px;margin-bottom:12px}
-.tab{background:transparent;border:1px solid transparent;border-radius:7px;padding:9px 8px;text-align:center;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease)}
-.tab:active{transform:scale(.98)}
-.tab.on{background:var(--surface-2);border-color:var(--line-strong);color:#fff}
+/* 滑動底條 Tabs */
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--line);margin:0 -16px 4px;padding:0 16px}
+.tabs::after{content:'';position:absolute;left:16px;bottom:-1px;width:calc((100% - 32px) / 2);height:2px;background:var(--accent);transform:translate3d(calc(var(--tab-i,0) * 100%),0,0);transition:transform .34s var(--spring);will-change:transform}
+.tab{background:none;border:none;border-radius:0;padding:12px 6px;text-align:center;color:var(--muted);font-weight:700;font-size:13px;cursor:pointer;transition:color .22s var(--tap)}
+.tab:active{opacity:.7}
+.tab.on{color:#fff}
 
-.btn{display:block;width:100%;border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:14px;font-weight:700;color:var(--text);background:var(--surface-2);margin-top:8px;cursor:pointer;text-align:center;transition:transform .14s var(--ease),background .18s var(--ease),border-color .18s var(--ease),opacity .18s var(--ease)}
-.btn:active:not(:disabled){transform:scale(.975)}
-.btn:disabled{opacity:.35;cursor:default}
-.mint{background:var(--accent);color:#04150f;border-color:#0ea572}
+/* 按鈕：原生實心／文字感，避免滿版重框 */
+.btn{display:block;width:100%;border:none;border-radius:999px;padding:12px 16px;font-size:14px;font-weight:700;color:var(--text);background:var(--surface-2);margin-top:10px;cursor:pointer;text-align:center;transition:transform .26s var(--spring),background .2s var(--tap),opacity .2s var(--tap)}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn:disabled{opacity:.32;cursor:default}
+.mint{background:var(--accent);color:#04150f}
 .mint:active:not(:disabled){background:#0ea572}
-.out{background:transparent;color:#34d399;border-color:var(--accent-line)}
-.danger{background:var(--danger-dim);color:#f87171;border-color:#ef44444d}
-.biggun{min-height:82px;font-size:20px;font-weight:800;border-radius:10px;letter-spacing:.5px;margin-top:14px}
+.out{background:transparent;color:#34d399;border:1px solid #10b98144}
+.danger{background:#ef44441a;color:#f87171}
+.biggun{min-height:68px;border-radius:12px;font-size:18px;font-weight:800;letter-spacing:.4px;margin-top:14px}
 
-.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .bgrid .btn{margin-top:0}
 
-.box{text-align:center;padding:18px 10px;border-radius:9px;background:var(--surface-3);border:1px solid var(--line);margin:12px 0 6px}
-.bar-w{height:5px;background:#1b1f27;border-radius:3px;overflow:hidden;margin-top:12px;position:relative}
-.bar{height:100%;width:0;background:var(--accent);transition:width 60ms linear}
-.thresh{position:absolute;top:0;bottom:0;left:62.5%;width:2px;background:#f3f4f6}
-.ts{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;font-weight:800;color:#34d399;text-align:center;margin:8px 0 4px;cursor:pointer;word-break:break-all;letter-spacing:.4px}
+/* 儀表顯示區：無虛線框，只用上下髮絲線 */
+.box{text-align:center;padding:22px 6px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:14px 0 6px}
+.bar-w{height:3px;background:#1a1e26;border-radius:999px;overflow:visible;margin-top:14px;position:relative}
+.bar{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width 50ms linear}
+.thresh{position:absolute;top:-4px;bottom:-4px;left:62.5%;width:2px;background:#f3f4f6;border-radius:1px}
+.ts{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:18px;font-weight:800;color:#34d399;text-align:center;margin:10px 0 6px;cursor:pointer;word-break:break-all;letter-spacing:.3px;transition:opacity .16s var(--tap)}
+.ts:active{opacity:.65}
 
-.stage{position:relative;width:100%;background:#000;border:1px solid var(--line);border-radius:9px;overflow:hidden;aspect-ratio:16/10}
+/* 錄影舞台 */
+.stage{position:relative;width:100%;background:#000;border-radius:4px;overflow:hidden;aspect-ratio:16/10}
 video{width:100%;height:100%;object-fit:cover;display:block}
-.line{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--accent);z-index:10;pointer-events:none}
-.fps-tag,.rec-tag{position:absolute;top:8px;background:#090a0dd9;color:#e5e7eb;border:1px solid #ffffff1a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;z-index:10}
+.line{position:absolute;top:0;bottom:0;left:50%;width:1.5px;background:var(--accent);z-index:10;pointer-events:none}
+.fps-tag,.rec-tag{position:absolute;top:8px;background:#090a0dcc;color:#e5e7eb;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:700;padding:3px 7px;border-radius:4px;z-index:10}
 .fps-tag{right:8px}
-.rec-tag{left:8px;display:none;color:#f87171;border-color:#ef444455;animation:pulseDot 1.2s ease-in-out infinite}
+.rec-tag{left:8px;display:none;color:#f87171;animation:recBlink 1.1s ease-in-out infinite}
 
-.aplayer{background:var(--surface-3);border:1px solid var(--line);border-radius:9px;padding:12px 10px 14px;margin-top:8px}
-.aplayer-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.aplayer-play{background:var(--accent);color:#04150f;border:none;border-radius:6px;padding:5px 12px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0;transition:transform .12s var(--ease)}
-.aplayer-play:active{transform:scale(.94)}
+/* 時間軸播放器 */
+.aplayer{padding:12px 0 6px;margin-top:8px;border-top:1px solid var(--line)}
+.aplayer-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.aplayer-play{background:var(--accent);color:#04150f;border:none;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer;flex-shrink:0;transition:transform .24s var(--spring)}
+.aplayer-play:active{transform:scale(.92)}
 .aplayer-time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#cbd5e1;flex:1;text-align:right}
-.tl-wrap{position:relative;height:28px;background:#161920;border:1px solid var(--line-strong);border-radius:6px;margin:10px 0 18px;cursor:pointer;overflow:visible;touch-action:none}
-.tl-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:#10b98126;border-radius:5px;pointer-events:none;transform-origin:left center;transform:scaleX(0);will-change:transform}
-.tl-thumb{position:absolute;top:-3px;bottom:-3px;left:0;width:3px;background:#f3f4f6;border-radius:1px;z-index:6;pointer-events:none;transform:translate3d(-1.5px,0,0);will-change:transform}
+.tl-wrap{position:relative;height:26px;background:var(--surface-2);border-radius:4px;margin:10px 0 20px;cursor:pointer;overflow:visible;touch-action:none}
+.tl-fill{position:absolute;left:0;top:0;bottom:0;width:100%;background:#10b9812e;border-radius:4px;pointer-events:none;transform-origin:left center;transform:scaleX(0);will-change:transform}
+.tl-thumb{position:absolute;top:-3px;bottom:-3px;left:0;width:2.5px;background:#fff;z-index:6;pointer-events:none;transform:translate3d(-1.25px,0,0);will-change:transform}
 .gun-pin{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--amber);z-index:4;pointer-events:none;will-change:transform}
 .gun-pin::after{content:'槍';position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;color:#110d02;background:var(--amber);padding:1px 4px;border-radius:2px;line-height:1.2;white-space:nowrap}
 .mark-pin{position:absolute;top:-4px;bottom:-4px;left:0;width:28px;background:transparent;z-index:5;cursor:ew-resize;touch-action:none;will-change:transform}
@@ -83,159 +104,165 @@ video{width:100%;height:100%;object-fit:cover;display:block}
 .mark-pin.active::before{width:3px;background:#34d399}
 .mark-pin.active::after{background:#34d399}
 
-.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 6px}
-.fbtn{background:var(--surface-2);color:var(--text);border:1px solid var(--line);padding:9px 0;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;transition:transform .1s var(--ease),border-color .15s var(--ease)}
-.fbtn:active{transform:scale(.94)}
-.fbtn.half{border-color:var(--accent-line);color:#34d399}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0 6px}
+.fbtn{background:var(--surface-2);color:var(--text);border:none;padding:9px 0;border-radius:6px;font-weight:700;font-size:11px;cursor:pointer;transition:transform .2s var(--spring),background .16s var(--tap)}
+.fbtn:active{transform:scale(.92)}
+.fbtn.half{color:#34d399}
 .fbtn.fast{color:#cbd5e1}
 
-.mchips{display:grid;grid-template-columns:1fr;gap:5px;margin:8px 0}
-.mchip{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:7px;border:1px solid var(--line);background:var(--surface-3);color:#e2e8f0;cursor:pointer;font-size:12px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;transition:background .16s var(--ease),border-color .16s var(--ease),transform .12s var(--ease)}
-.mchip:active{transform:scale(.985)}
-.mchip.on{border-color:var(--accent);background:var(--accent-dim);color:#34d399;font-weight:800}
-.mchip-tag{font-size:10px;padding:2px 6px;border-radius:4px;background:#ffffff0f;color:var(--muted)}
-.mchip.on .mchip-tag{background:var(--accent);color:#04150f}
+.mchips{display:grid;grid-template-columns:1fr;margin:8px 0;border-top:1px solid var(--line)}
+.mchip{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);color:#e2e8f0;cursor:pointer;font-size:12px;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap;transition:color .18s var(--tap),padding-left .26s var(--spring)}
+.mchip:active{padding-left:8px}
+.mchip.on{color:#34d399;font-weight:800}
+.mchip-tag{font-size:10px;color:var(--muted)}
+.mchip.on .mchip-tag{color:#34d399}
 
-.dt-live{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--amber);background:var(--amber-dim);border:1px solid #f59e0b44;border-radius:7px;padding:7px 10px;margin-top:6px;text-align:center;font-weight:700}
+.dt-live{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#fbbf24;padding:8px 0;margin-top:6px;text-align:left;font-weight:700;border-bottom:1px solid var(--line)}
 
-input,textarea{background:var(--surface-3);border:1px solid var(--line);color:#fff;padding:10px;border-radius:7px;font-size:14px;width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;outline:none;transition:border-color .16s var(--ease)}
-input:focus,textarea:focus{border-color:var(--accent)}
-input[type=range]{padding:6px 0 2px;accent-color:var(--accent);background:transparent;border:none;margin:0}
+input,textarea{background:var(--surface-2);border:none;border-bottom:1.5px solid var(--line-strong);color:#fff;padding:10px 10px;border-radius:4px 4px 0 0;font-size:14px;width:100%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;outline:none;transition:border-color .22s var(--spring),background .2s var(--tap)}
+input:focus,textarea:focus{border-bottom-color:var(--accent);background:#1b2029}
+input[type=range]{padding:8px 0 2px;accent-color:var(--accent);background:transparent;border:none;margin:0}
 input[type=range].gray-range{accent-color:#64748b;opacity:.45}
 input:disabled{opacity:.45;color:#94a3b8}
 
 .trig-scale{position:relative;height:18px;margin:0 8px}
 .trig-mark80{position:absolute;left:27.27%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.trig-tick{width:2px;height:5px;background:var(--accent);border-radius:1px}
-.trig-num{font-size:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;color:#34d399;background:var(--accent-dim);border:1px solid var(--accent-line);padding:0 4px;border-radius:3px;line-height:1.25}
+.trig-tick{width:2px;height:5px;background:var(--accent)}
+.trig-num{font-size:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;color:#34d399;padding:0 3px}
 
-.vib-ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px;padding:0 2px}
-.vib-tick-btn{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:3px 2px;border-radius:5px;cursor:pointer;transition:background .15s var(--ease),color .15s var(--ease)}
-.vib-tick-btn.on{color:#34d399;background:var(--accent-dim)}
+.vib-ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
+.vib-tick-btn{text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:4px 2px;border-radius:999px;cursor:pointer;transition:background .22s var(--spring),color .18s var(--tap)}
+.vib-tick-btn.on{color:#34d399;background:var(--accent-soft)}
 .vib-ticks.disabled .vib-tick-btn{color:#64748b;background:transparent;opacity:.65;cursor:default}
 
-.lbl{font-size:11px;color:var(--muted);margin-bottom:5px;display:block;font-weight:600;letter-spacing:.2px}
-.sec-hd{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.lbl{font-size:11px;color:var(--muted);margin-bottom:6px;display:block;font-weight:600}
+.sec-hd{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
 
-.nav{position:fixed;bottom:0;left:0;right:0;background:#090a0df2;backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:10px 0 14px;z-index:50}
-.nitem{flex:1;text-align:center;font-size:12px;color:var(--muted);font-weight:700;cursor:pointer;padding:2px 0;transition:color .16s var(--ease),transform .12s var(--ease)}
-.nitem:active{transform:scale(.94)}
+/* 底部導覽：滑動指示條 */
+.nav{position:fixed;bottom:0;left:0;right:0;background:#090a0df0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0 14px;z-index:50}
+.nav::after{content:'';position:absolute;top:0;left:0;width:25%;height:2px;background:var(--accent);transform:translate3d(calc(var(--nav-i,0) * 100%),0,0);transition:transform .36s var(--spring);will-change:transform}
+.nitem{text-align:center;font-size:12px;color:var(--muted);font-weight:700;cursor:pointer;padding:3px 0;transition:color .2s var(--tap),transform .24s var(--spring)}
+.nitem:active{transform:scale(.92)}
 .nitem.active{color:#fff}
-.nitem.active::after{content:'';display:block;width:16px;height:2px;background:var(--accent);border-radius:2px;margin:4px auto 0}
 
-.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+/* 列表列：純橫線分隔 */
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);transition:opacity .18s var(--tap)}
 .row:last-child{border-bottom:none}
-.grp-box{background:var(--surface-3);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin:8px 0}
-.grp-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
-.grp-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0 7px 10px;border-left:2px solid var(--line-strong);margin-top:6px}
+.grp-box{padding:10px 0;margin:4px 0;border-bottom:1px solid var(--line)}
+.grp-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:8px}
+.grp-sub{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0 7px 12px;border-left:1.5px solid var(--line-strong);margin-top:4px}
 
-.man-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface-3);margin-top:6px;cursor:pointer;transition:border-color .15s var(--ease),background .15s var(--ease)}
-.man-item.picked{border-color:var(--accent);background:var(--accent-dim)}
-.man-item.dim{opacity:.35;pointer-events:none}
-.man-dist-box{background:var(--amber-dim);border:1px solid #f59e0b44;border-radius:8px;padding:10px 12px;margin-top:8px}
+.man-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:padding-left .24s var(--spring),color .18s var(--tap)}
+.man-item.picked{padding-left:10px;color:#34d399}
+.man-item.dim{opacity:.3;pointer-events:none}
+.man-dist-box{padding:10px 0;margin-top:6px;border-top:1px solid var(--line)}
 
-.pbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
-.pbbox{background:var(--surface-3);border:1px solid #f59e0b40;border-radius:8px;padding:9px 6px;text-align:center;cursor:pointer;transition:transform .12s var(--ease),border-color .16s var(--ease)}
-.pbbox:active{transform:scale(.95);border-color:var(--amber)}
-.pbd{font-size:10px;color:#fbbf24;font-weight:700;letter-spacing:.3px}
-.pbs{font-size:16px;font-weight:800;color:#fef3c7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:3px}
+/* PB 區：去方框感，改用底線與等寬字 */
+.pbgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pbbox{padding:11px 6px;text-align:center;cursor:pointer;border-right:1px solid var(--line);transition:background .2s var(--tap),transform .22s var(--spring)}
+.pbbox:nth-child(3n){border-right:none}
+.pbbox:active{transform:scale(.95);background:var(--surface-2)}
+.pbd{font-size:10px;color:#fbbf24;font-weight:700}
+.pbs{font-size:16px;font-weight:800;color:#fef3c7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px}
 .pbbadge{font-size:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:900;color:#110d02;background:var(--amber);padding:1px 5px;border-radius:3px;margin-left:5px;vertical-align:middle}
 
-.tag{font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:#cbd5e1;background:var(--surface-2);border:1px solid var(--line-strong);padding:2px 6px;border-radius:4px;white-space:nowrap}
-.sbtn{display:inline-block;background:var(--surface-2);color:#cbd5e1;border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform .12s var(--ease),border-color .15s var(--ease)}
-.sbtn:active{transform:scale(.95)}
-.sbtn.mint{background:var(--accent-dim);color:#34d399;border-color:var(--accent-line)}
-.chk{width:19px;height:19px;border-radius:5px;border:1.5px solid #4b5563;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#04150f;flex-shrink:0;transition:background .15s var(--ease),border-color .15s var(--ease)}
-.chk.on{background:var(--accent);border-color:var(--accent)}
+.tag{font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:var(--muted);white-space:nowrap}
+.sbtn{display:inline-block;background:var(--surface-2);color:#cbd5e1;border:none;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:transform .22s var(--spring),background .18s var(--tap)}
+.sbtn:active{transform:scale(.93)}
+.sbtn.mint{background:var(--accent-soft);color:#34d399}
+.chk{width:19px;height:19px;border-radius:999px;border:1.5px solid #4b5563;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#04150f;flex-shrink:0;transition:transform .24s var(--spring),background .18s var(--tap),border-color .18s var(--tap)}
+.chk.on{background:var(--accent);border-color:var(--accent);transform:scale(1.05)}
 
-.mbar{position:fixed;bottom:52px;left:0;right:0;background:#111318f5;backdrop-filter:blur(8px);border-top:1px solid var(--line-strong);padding:9px 14px;display:none;grid-template-columns:1fr 1.25fr .85fr;gap:6px;z-index:55;animation:pageIn .18s var(--ease) both}
-.mbar .btn{margin:0;padding:10px 4px;font-size:12px}
+.mbar{position:fixed;bottom:54px;left:0;right:0;background:#0f1116f5;backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:9px 14px;display:none;grid-template-columns:1fr 1.25fr .85fr;gap:6px;z-index:55;animation:sheetEnter .26s var(--spring) both}
+.mbar .btn{margin:0;padding:10px 6px;font-size:12px}
 
-.modal-bg{display:none;position:fixed;inset:0;background:#000000b8;backdrop-filter:blur(4px);z-index:90;align-items:center;justify-content:center;padding:20px}
-.modal-bg.open{display:flex;animation:fadeIn .18s var(--ease) both}
+.modal-bg{display:none;position:fixed;inset:0;background:#000000b8;backdrop-filter:blur(6px);z-index:90;align-items:flex-end;justify-content:center;padding:0}
+.modal-bg.open{display:flex;animation:backdropEnter .22s var(--tap) both}
 #shareCardModal{z-index:150}
-.modal{background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:18px;width:100%;max-width:340px;animation:modalIn .22s var(--ease) both}
-.share-modal{max-width:360px;max-height:92vh;display:flex;flex-direction:column}
-.share-ratio-seg{margin-bottom:8px}
+.modal{background:var(--surface);border-top:1px solid var(--line-strong);border-radius:18px 18px 0 0;padding:20px 18px 26px;width:100%;max-width:520px;animation:sheetEnter .34s var(--spring) both}
+.share-modal{max-height:92vh;display:flex;flex-direction:column}
+.share-ratio-seg{margin-bottom:10px}
 .share-preview{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:10px}
-.share-preview svg{width:auto;height:auto;max-width:100%;max-height:54vh;display:block;border-radius:10px;border:1px solid var(--line)}
+.share-preview svg{width:auto;height:auto;max-width:100%;max-height:54vh;display:block;border-radius:8px}
 
+/* 自訂下拉：純清單浮層 */
 .csel{position:relative;width:100%}
-.csel-btn{background:var(--surface-3);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:7px;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:border-color .16s var(--ease)}
-.csel.open .csel-btn{border-color:var(--accent)}
-.csel-arr{color:var(--muted);font-size:9px;transition:transform .16s var(--ease)}
+.csel-btn{background:var(--surface-2);border:none;border-bottom:1.5px solid var(--line-strong);color:var(--text);padding:11px 10px;border-radius:4px 4px 0 0;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:border-color .22s var(--spring)}
+.csel.open .csel-btn{border-bottom-color:var(--accent)}
+.csel-arr{color:var(--muted);font-size:9px;transition:transform .28s var(--spring)}
 .csel.open .csel-arr{transform:rotate(180deg);color:var(--accent)}
-.csel-list{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--surface);border:1px solid var(--line-strong);border-radius:8px;z-index:80;overflow:hidden;max-height:240px;overflow-y:auto;box-shadow:0 12px 28px #000a}
-.csel.open .csel-list{display:block;animation:pageIn .16s var(--ease) both}
-.csel-opt{padding:11px 12px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);cursor:pointer;transition:background .12s var(--ease)}
+.csel-list{display:none;position:absolute;top:calc(100% + 2px);left:0;right:0;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:8px;z-index:80;overflow:hidden;max-height:240px;overflow-y:auto;box-shadow:0 16px 36px #000c}
+.csel.open .csel-list{display:block;animation:sheetEnter .24s var(--spring) both}
+.csel-opt{padding:12px 14px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#cbd5e1;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);cursor:pointer;transition:background .16s var(--tap)}
 .csel-opt:last-child{border-bottom:none}
-.csel-opt.on{background:var(--accent-dim);color:#34d399;font-weight:800}
+.csel-opt.on{background:var(--accent-soft);color:#34d399;font-weight:800}
 
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface-3);padding:3px;border-radius:8px;border:1px solid var(--line)}
+/* Segmented 膠囊滑軌 */
+.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--surface-2);padding:3px;border-radius:999px}
 .seg.seg-3{grid-template-columns:repeat(3,1fr)}
-.seg-btn{padding:8px;text-align:center;border-radius:5px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;border:1px solid transparent;transition:background .16s var(--ease),color .16s var(--ease),border-color .16s var(--ease)}
-.seg-btn:active{transform:scale(.97)}
-.seg-btn.on{background:var(--surface-2);color:#fff;border-color:var(--line-strong)}
-.seg-btn.gray-on{background:#64748b;color:#8b95a5;border:1px solid #475569;cursor:default}
-.seg-btn.gray-off{background:transparent;color:#8b95a5;border:1px solid transparent;cursor:default}
+.seg-btn{padding:8px 6px;text-align:center;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;transition:background .28s var(--spring),color .2s var(--tap),transform .2s var(--spring)}
+.seg-btn:active{transform:scale(.96)}
+.seg-btn.on{background:#252a36;color:#fff}
+.seg-btn.gray-on{background:#64748b;color:#8b95a5;cursor:default}
+.seg-btn.gray-off{background:transparent;color:#8b95a5;cursor:default}
 
-.dpick{display:inline-flex;gap:4px;margin-top:4px}
-.dpill{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:3px 8px;border-radius:5px;border:1px solid var(--line-strong);background:var(--surface-2);color:#94a3b8;cursor:pointer}
-.dpill.on{border-color:var(--accent);background:var(--accent-dim);color:#34d399;font-weight:800}
+.dpick{display:inline-flex;gap:6px;margin-top:6px}
+.dpill{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:#94a3b8;cursor:pointer}
+.dpill.on{background:var(--accent-soft);color:#34d399;font-weight:800}
 
-.dcat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.dcat-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--surface-3);border:1px solid var(--line);border-radius:7px;padding:8px 9px;font-size:12px;font-weight:700;color:#cbd5e1;cursor:pointer;transition:border-color .15s var(--ease),background .15s var(--ease)}
-.dcat-btn.on{border-color:var(--line-strong);background:var(--surface-2);color:#fff}
-.dcat-box{width:15px;height:15px;border-radius:3px;border:1.5px solid #4b5563;background:var(--surface-3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.dcat-btn.on .dcat-box{border-color:var(--accent);background:var(--accent-dim)}
-.dcat-dot{width:7px;height:7px;border-radius:1px;background:var(--accent)}
+.dcat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dcat-btn{display:flex;align-items:center;justify-content:space-between;gap:6px;background:var(--surface-2);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700;color:#cbd5e1;cursor:pointer;transition:background .24s var(--spring),color .2s var(--tap)}
+.dcat-btn.on{background:#222733;color:#fff}
+.dcat-box{width:14px;height:14px;border-radius:999px;border:1.5px solid #4b5563;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.dcat-btn.on .dcat-box{border-color:var(--accent)}
+.dcat-dot{width:6px;height:6px;border-radius:999px;background:var(--accent)}
 
-.int-sw-row{display:flex;justify-content:space-between;align-items:center;background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-top:10px;cursor:pointer;transition:border-color .16s var(--ease),background .16s var(--ease)}
-.int-sw-row.on{border-color:var(--accent-line);background:var(--accent-dim)}
-.int-panel{display:none;background:var(--surface-3);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}
-.int-panel.open{display:block;animation:pageIn .18s var(--ease) both}
+.int-sw-row{display:flex;justify-content:space-between;align-items:center;padding:12px 2px;margin-top:8px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;font-weight:700}
+.int-sw-row.on{color:#34d399}
+.int-panel{display:none;padding:10px 0 4px}
+.int-panel.open{display:block;animation:sheetEnter .26s var(--spring) both}
 
-#pbMedalLayer{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;align-items:center;justify-content:center;background:#090a0dec;backdrop-filter:blur(8px);padding:20px;cursor:pointer}
-#pbMedalLayer.show{display:flex;animation:fadeIn .22s var(--ease) both}
+#pbMedalLayer{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;align-items:center;justify-content:center;background:#090a0df0;backdrop-filter:blur(10px);padding:20px;cursor:pointer}
+#pbMedalLayer.show{display:flex;animation:backdropEnter .28s var(--tap) both}
 .pb-medal-canvas{width:300px;height:300px;max-width:82vw;max-height:52vh;display:block;pointer-events:none}
-.pb-medal-info{text-align:center;margin-top:8px;opacity:0;transform:translate3d(0,12px,0);transition:opacity .32s var(--ease),transform .32s var(--ease);pointer-events:none}
+.pb-medal-info{text-align:center;margin-top:8px;opacity:0;transform:translate3d(0,14px,0);transition:opacity .38s var(--spring),transform .38s var(--spring);pointer-events:none}
 .pb-medal-info.show{opacity:1;transform:translate3d(0,0,0)}
-.pb-medal-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.6px;color:#110d02;background:var(--amber);padding:3px 10px;border-radius:4px;margin-bottom:6px}
+.pb-medal-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.6px;color:#110d02;background:var(--amber);padding:3px 10px;border-radius:999px;margin-bottom:6px}
 .pb-medal-time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:38px;font-weight:900;color:#fef3c7}
 .pb-medal-sub{font-size:12px;color:#cbd5e1;margin-top:4px}
 .pb-medal-tap{font-size:11px;color:var(--muted);margin-top:8px}
-.pb-medal-share-btn{position:fixed;left:18px;bottom:18px;z-index:125;border:1px solid #d97706;background:var(--amber);color:#110d02;font-size:12px;font-weight:900;padding:8px 14px;border-radius:7px;cursor:pointer;transition:transform .12s var(--ease)}
-.pb-medal-share-btn:active{transform:scale(.95)}
-.pb-medal-date{position:fixed;right:18px;bottom:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;color:#fde68a;background:var(--surface);border:1px solid #f59e0b55;padding:5px 9px;border-radius:6px;pointer-events:none}
+.pb-medal-share-btn{position:fixed;left:18px;bottom:18px;z-index:125;border:none;background:var(--amber);color:#110d02;font-size:12px;font-weight:900;padding:8px 16px;border-radius:999px;cursor:pointer;transition:transform .24s var(--spring)}
+.pb-medal-share-btn:active{transform:scale(.93)}
+.pb-medal-date{position:fixed;right:18px;bottom:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;color:#fde68a;padding:5px 0;pointer-events:none}
 
-#toast{position:fixed;bottom:100px;left:50%;transform:translate3d(-50%,12px,0);background:#171a21f5;color:#f3f4f6;border:1px solid var(--line-strong);box-shadow:0 8px 24px #000a;padding:9px 15px;border-radius:7px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s var(--ease),transform .22s var(--ease);z-index:160;white-space:nowrap}
+#toast{position:fixed;bottom:100px;left:50%;transform:translate3d(-50%,16px,0);background:#1b2029f5;color:#f3f4f6;border:1px solid var(--line-strong);box-shadow:0 10px 28px #000b;padding:9px 16px;border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .22s var(--tap),transform .32s var(--spring);z-index:160;white-space:nowrap}
 #toast.on{opacity:1;transform:translate3d(-50%,0,0)}
 </style>
 <script>
 (()=>{const c=document.createElement('canvas');c.width=c.height=512;const g=c.getContext('2d');g.fillStyle='#090a0d';g.fillRect(0,0,512,512);const p=(a,k)=>{g.fillStyle=k;g.beginPath();g.moveTo(a[0][0],a[0][1]);a.slice(1).forEach(x=>g.lineTo(x[0],x[1]));g.closePath();g.fill()};p([[120,128],[242,128],[228,168],[148,168],[134,212],[214,212],[174,344],[52,344],[66,304],[146,304],[162,252],[82,252]],'#fff');p([[264,128],[386,128],[372,168],[292,168],[278,212],[346,212],[332,252],[264,252],[236,344],[196,344]],'#fff');g.fillStyle='#10b981';g.fillRect(408,128,38,216);const u=c.toDataURL('image/png');document.getElementById('ml').href=URL.createObjectURL(new Blob([JSON.stringify({name:"SprintFAT Pro",short_name:"SprintFAT Pro",start_url:location.href.split('?')[0],display:"standalone",background_color:"#090a0d",theme_color:"#090a0d",icons:[{src:u,sizes:"192x192",type:"image/png"},{src:u,sizes:"512x512",type:"image/png",purpose:"any maskable"}]})],{type:'application/manifest+json'}))})();
 </script></head><body>
-<div class="top"><div class="brand"><svg width="22" height="22" viewBox="0 0 512 512" style="border-radius:5px;background:#111318;border:1px solid #232833"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#10b981"/></svg><b>Sprint<span style="color:#10b981">FAT Pro</span></b><span class="ver">4.1.0</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
-<div id="p1" class="page active"><div class="tabs"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
-<div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:24px;font-weight:800;color:#f3f4f6;letter-spacing:-.2px">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8a92a2;margin-top:8px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:#8a92a2;font-weight:600">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8a92a2">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
-<div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="sbtn mint" style="padding:8px" onclick="importGunToTimeline()">導入起跑時間</button><button class="sbtn" style="padding:8px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8a92a2;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">尚未導入起跑時間</div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="onRecBtnClick()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="intAct"><div id="gunDeltaLive" class="dt-live">未導入開槍時間 · 標記時間 0.00s</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span class="lbl" style="margin:0">點選或拖動標記／進度條調整衝線</span><div style="display:flex;gap:5px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標記</button><button class="sbtn" onclick="removeLongTag()">- 減少標記</button></div></div><div id="longTagChips" class="mchips"></div><button id="saveLongTagsBtn" class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div><div id="finHint" style="font-size:11px;color:#8a92a2;text-align:center;margin-top:10px">有匯入開槍時間直接存歷史紀錄；未匯入則存暫存</div></div></div></div>
-<div id="p4" class="page"><div class="tabs"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding:10px 14px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 同距離智能配對結算</button><button class="btn out" style="padding:11px" onclick="openManualMatch()">手動配對</button></div><div id="manualCard" class="card" style="display:none;border-color:#10b98166"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b id="manPromptTitle" style="color:#34d399;font-size:14px">請選擇一筆發令記錄</b><div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn mint" onclick="manualImportStep()">匯入</button><button id="manClearPickBtn" class="sbtn" onclick="clearManualCurrentPick()">取消選擇</button><button class="sbtn" onclick="closeManualMatch()">關閉</button></div></div><div id="manSelectedSummary" style="font-size:11px;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-bottom:6px"></div><div id="manList"></div><div id="manDistPickArea"></div><div id="manConfirmArea" style="margin-top:8px"></div></div><div id="matchCard" class="card" style="display:none;border-color:#10b98166"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#34d399">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
-<div id="p2" class="page"><div id="pbCard" class="card" style="display:none"><div style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:8px;letter-spacing:.3px">個人最佳紀錄 (PB) · 點選查看獎牌及分享</div><div id="pbs" class="pbgrid"></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>歷史紀錄</b><div id="logTools" style="display:flex;gap:6px"></div></div><div id="logs"></div></div></div>
+<div class="top"><div class="brand"><svg width="22" height="22" viewBox="0 0 512 512" style="border-radius:5px;background:#111318;border:1px solid #232833"><polygon fill="#fff" points="120,128 242,128 228,168 148,168 134,212 214,212 174,344 52,344 66,304 146,304 162,252 82,252"/><polygon fill="#fff" points="264,128 386,128 372,168 292,168 278,212 346,212 332,252 264,252 236,344 196,344"/><rect x="408" y="128" width="38" height="216" fill="#10b981"/></svg><b>Sprint<span style="color:#10b981">FAT Pro</span></b><span class="ver">4.2.0</span></div><div id="pill" class="pill" onclick="sync()">對時中...</div></div>
+<div id="p1" class="page active"><div class="tabs" style="--tab-i:0"><div id="t1" class="tab on" onclick="mode(1)">起點發令機</div><div id="t2" class="tab" onclick="mode(2)">終點錄影機</div></div>
+<div id="v1"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="lbl" style="margin:0">測試距離</span><span id="intTag" class="tag">單次發令</span></div><div id="dd1" class="csel"></div><div id="gunIntSw" class="int-sw-row" onclick="toggleGunInt()"><span>間歇訓練</span><div class="dcat-box"><div id="gunIntDot" class="dcat-dot" style="display:none"></div></div></div><div id="gunIntPanel" class="int-panel"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><span class="lbl">組數</span><input type="number" id="setsIn" min="2" max="50" oninput="saveInterval(false)" onblur="saveInterval(true)"></div><div><span class="lbl">組休時間 (秒)</span><input type="number" id="restIn" min="5" max="1800" oninput="saveInterval(false)" onblur="saveInterval(true)"></div></div></div><div class="box"><div id="st" style="font-size:26px;font-weight:800;color:#f3f4f6;letter-spacing:-.3px">準備就緒</div><div id="barWrap" class="bar-w"><div id="bar" class="bar"></div><div id="threshLine" class="thresh"></div></div><div id="hint" style="font-size:12px;color:#8790a0;margin-top:10px">各就位 → 預備 → 開始</div></div><button id="fbtn" class="btn mint biggun" onclick="onGunMainBtn()">開始倒數發令</button><button id="stopIntBtn" class="btn danger" style="display:none" onclick="askStopInterval()">停止間歇課表</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:#8790a0;font-weight:600">最新起跑同步短碼</span><span id="codeInfo" style="font-size:11px;color:#8790a0">尚未發令</span></div><div id="codeOut" class="ts" onclick="copyLatestCode()">------------</div><button id="copyCodeBtn" class="btn out" onclick="copyLatestCode()" disabled>複製同步短碼</button></div></div>
+<div id="v2" style="display:none"><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="lbl" style="margin:0">測試距離</span><span id="finIntTag" class="tag">單次錄影</span></div><div id="dd2" class="csel"></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="sbtn mint" style="padding:8px" onclick="importGunToTimeline()">導入起跑時間</button><button class="sbtn" style="padding:8px" onclick="clearGunPins()">清除槍點標示</button></div><div id="gunPinInfo" style="font-size:11px;color:#8790a0;margin-top:8px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">尚未導入起跑時間</div><div class="stage" style="margin-top:10px"><div id="recTag" class="rec-tag"></div><div id="fpsTag" class="fps-tag">-- FPS</div><div id="fline" class="line"></div><video id="pre" autoplay muted playsinline></video><video id="pb" playsinline style="display:none"></video></div><button id="rbtn" class="btn mint" onclick="onRecBtnClick()">開始終點錄影</button><div id="scrub" style="display:none;margin-top:8px"><div class="aplayer"><div class="aplayer-top"><button id="playToggleBtn" class="aplayer-play" onclick="togglePlay()">播放</button><div id="tlTimeLbl" class="aplayer-time">0.00s / 0.00s</div></div><div id="tlWrap" class="tl-wrap"><div id="tlFill" class="tl-fill"></div><div id="tlThumb" class="tl-thumb"></div></div></div><div class="fgrid"><button class="fbtn fast" onclick="step(-5)">-5幀</button><button class="fbtn" onclick="step(-1)">-1幀</button><button class="fbtn half" onclick="step(-0.5)">-0.5</button><button class="fbtn half" onclick="step(0.5)">+0.5</button><button class="fbtn" onclick="step(1)">+1幀</button><button class="fbtn fast" onclick="step(5)">+5幀</button></div><div id="intAct"><div id="gunDeltaLive" class="dt-live">未導入開槍時間 · 標記時間 0.00s</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="lbl" style="margin:0">點選或拖動標記／進度條調整衝線</span><div style="display:flex;gap:6px"><button class="sbtn mint" onclick="addLongTag()">+ 新增標記</button><button class="sbtn" onclick="removeLongTag()">- 減少標記</button></div></div><div id="longTagChips" class="mchips"></div><button id="saveLongTagsBtn" class="btn mint" onclick="commitLongTags()">全部存入暫存</button></div></div><div id="finHint" style="font-size:11px;color:#8790a0;text-align:center;margin-top:12px">有匯入開槍時間直接存歷史紀錄；未匯入則存暫存</div></div></div></div>
+<div id="p4" class="page"><div class="tabs" style="--tab-i:0"><div id="st1" class="tab on" onclick="subTab('guns')">起點發令紀錄</div><div id="st2" class="tab" onclick="subTab('fins')">終點衝線紀錄</div></div><div class="card" style="padding-bottom:12px"><button class="btn mint" style="margin:0;padding:11px" onclick="openMatch('')">起點＋終點 同距離智能配對結算</button><button class="btn out" style="padding:11px" onclick="openManualMatch()">手動配對</button></div><div id="manualCard" class="card" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px"><b id="manPromptTitle" style="color:#34d399;font-size:14px">請選擇一筆發令記錄</b><div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn mint" onclick="manualImportStep()">匯入</button><button id="manClearPickBtn" class="sbtn" onclick="clearManualCurrentPick()">取消選擇</button><button class="sbtn" onclick="closeManualMatch()">關閉</button></div></div><div id="manSelectedSummary" style="font-size:11px;color:#cbd5e1;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-bottom:6px"></div><div id="manList"></div><div id="manDistPickArea"></div><div id="manConfirmArea" style="margin-top:8px"></div></div><div id="matchCard" class="card" style="display:none"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b id="matchTitle" style="color:#34d399">配對結算預覽</b><div style="display:flex;gap:6px"><button id="matchAllBtn" class="sbtn mint" onclick="toggleAllMatch()">取消全選</button><button class="sbtn" onclick="closeMatch()">關閉</button></div></div><div id="matchList"></div><button id="commitMatchBtn" class="btn mint" onclick="commitMatch()">寫入所選成績 (0)</button></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b id="rawTitle">起點發令紀錄</b><div id="rawTools" style="display:flex;gap:6px"></div></div><div id="rawList"></div></div></div>
+<div id="p2" class="page"><div id="pbCard" class="card" style="display:none"><div style="font-size:11px;color:#fbbf24;font-weight:700;margin-bottom:8px">個人最佳紀錄 (PB) · 點選查看獎牌及分享</div><div id="pbs" class="pbgrid"></div></div><div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>歷史紀錄</b><div id="logTools" style="display:flex;gap:6px"></div></div><div id="logs"></div></div></div>
 
 <div id="p3" class="page">
-<div class="card"><div class="sec-hd">距離</div><div><span class="lbl">預設測試距離</span><div id="dd3" class="csel"></div></div><div style="margin-top:12px"><span class="lbl">距離列表包含類別</span><div class="dcat-row"><div id="catShort" class="dcat-btn on" onclick="toggleDistCat('short')"><span>短距離</span><div class="dcat-box"><div class="dcat-dot"></div></div></div><div id="catMid" class="dcat-btn" onclick="toggleDistCat('mid')"><span>中距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div><div id="catLong" class="dcat-btn" onclick="toggleDistCat('long')"><span>長距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div></div></div></div>
-<div class="card"><div class="sec-hd">時間</div><div><span class="lbl">時間格式</span><div class="seg"><div id="fmtByDist" class="seg-btn" onclick="setTimeFormatMode('byDistance')">根據距離</div><div id="fmtFull" class="seg-btn" onclick="setTimeFormatMode('fullPrecision')">全精準</div></div></div><div style="margin-top:12px"><span class="lbl">單位顯示</span><div class="seg seg-3"><div id="unitOff" class="seg-btn" onclick="setUnitMode('off')">關</div><div id="unitS" class="seg-btn" onclick="setUnitMode('s')">s</div><div id="unitZh" class="seg-btn" onclick="setUnitMode('zh')">秒</div></div></div></div>
+<div class="card"><div class="sec-hd">距離</div><div><span class="lbl">預設測試距離</span><div id="dd3" class="csel"></div></div><div style="margin-top:14px"><span class="lbl">距離列表包含類別</span><div class="dcat-row"><div id="catShort" class="dcat-btn on" onclick="toggleDistCat('short')"><span>短距離</span><div class="dcat-box"><div class="dcat-dot"></div></div></div><div id="catMid" class="dcat-btn" onclick="toggleDistCat('mid')"><span>中距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div><div id="catLong" class="dcat-btn" onclick="toggleDistCat('long')"><span>長距離</span><div class="dcat-box"><div class="dcat-dot" style="display:none"></div></div></div></div></div></div>
+<div class="card"><div class="sec-hd">時間</div><div><span class="lbl">時間格式</span><div class="seg"><div id="fmtByDist" class="seg-btn" onclick="setTimeFormatMode('byDistance')">根據距離</div><div id="fmtFull" class="seg-btn" onclick="setTimeFormatMode('fullPrecision')">全精準</div></div></div><div style="margin-top:14px"><span class="lbl">單位顯示</span><div class="seg seg-3"><div id="unitOff" class="seg-btn" onclick="setUnitMode('off')">關</div><div id="unitS" class="seg-btn" onclick="setUnitMode('s')">s</div><div id="unitZh" class="seg-btn" onclick="setUnitMode('zh')">秒</div></div></div></div>
 <div class="card"><div class="sec-hd">訓練</div><div><span class="lbl">間歇訓練開關</span><div class="seg"><div id="intSwOn" class="seg-btn" onclick="setTrainIntEnabled(true)">開啟</div><div id="intSwOff" class="seg-btn" onclick="setTrainIntEnabled(false)">關閉</div></div></div></div>
-<div class="card"><div class="sec-hd">起點發令</div><div><span class="lbl">準備階段緩衝 (秒)</span><input type="number" id="prepSet" min="0" max="60" oninput="savePrep(this.value)"></div><div style="margin-top:12px"><span class="lbl">槍響後自動複製同步短碼</span><div class="seg"><div id="cpOn" class="seg-btn" onclick="setAutoCopy(true)">開啟</div><div id="cpOff" class="seg-btn" onclick="setAutoCopy(false)">關閉</div></div></div><div style="margin-top:12px"><span class="lbl">麥克風聲學收音觸發 (關閉則開槍直接套用補償)</span><div class="seg"><div id="micTrigOn" class="seg-btn" onclick="setMicTrig(true)">開啟偵測</div><div id="micTrigOff" class="seg-btn" onclick="setMicTrig(false)">直接補償</div></div></div><div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">聲音觸發門檻 (20~240)</span><span id="trigValLbl" style="font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#34d399;font-weight:700">80</span></div><input type="range" id="trigRange" min="20" max="240" step="5" oninput="saveTrigThresh(this.value)"><div class="trig-scale"><div class="trig-mark80" onclick="snapTrig80()"><div class="trig-tick"></div><span class="trig-num">80</span></div></div></div><div style="margin-top:10px"><span class="lbl">時間補償 (ms)</span><div style="display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center"><div class="seg"><div id="mAuto" class="seg-btn" onclick="setCompMode('auto')">自動</div><div id="mCust" class="seg-btn" onclick="setCompMode('custom')">自訂</div></div><div style="position:relative"><input type="number" id="compVal" min="0" max="1000" oninput="saveCustomComp(this.value)" style="padding-right:32px;text-align:right"><span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#8a92a2;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">ms</span></div></div><div id="compHint" style="font-size:11px;color:#8a92a2;margin-top:8px;line-height:1.4"></div><button id="tbtn" class="btn out" onclick="testLatency()">測試本機音訊延遲</button></div></div>
+<div class="card"><div class="sec-hd">起點發令</div><div><span class="lbl">準備階段緩衝 (秒)</span><input type="number" id="prepSet" min="0" max="60" oninput="savePrep(this.value)"></div><div style="margin-top:14px"><span class="lbl">槍響後自動複製同步短碼</span><div class="seg"><div id="cpOn" class="seg-btn" onclick="setAutoCopy(true)">開啟</div><div id="cpOff" class="seg-btn" onclick="setAutoCopy(false)">關閉</div></div></div><div style="margin-top:14px"><span class="lbl">麥克風聲學收音觸發 (關閉則開槍直接套用補償)</span><div class="seg"><div id="micTrigOn" class="seg-btn" onclick="setMicTrig(true)">開啟偵測</div><div id="micTrigOff" class="seg-btn" onclick="setMicTrig(false)">直接補償</div></div></div><div style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">聲音觸發門檻 (20~240)</span><span id="trigValLbl" style="font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#34d399;font-weight:700">80</span></div><input type="range" id="trigRange" min="20" max="240" step="5" oninput="saveTrigThresh(this.value)"><div class="trig-scale"><div class="trig-mark80" onclick="snapTrig80()"><div class="trig-tick"></div><span class="trig-num">80</span></div></div></div><div style="margin-top:12px"><span class="lbl">時間補償 (ms)</span><div style="display:grid;grid-template-columns:1fr 110px;gap:8px;align-items:center"><div class="seg"><div id="mAuto" class="seg-btn" onclick="setCompMode('auto')">自動</div><div id="mCust" class="seg-btn" onclick="setCompMode('custom')">自訂</div></div><div style="position:relative"><input type="number" id="compVal" min="0" max="1000" oninput="saveCustomComp(this.value)" style="padding-right:32px;text-align:right"><span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:11px;color:#8790a0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">ms</span></div></div><div id="compHint" style="font-size:11px;color:#8790a0;margin-top:8px;line-height:1.4"></div><button id="tbtn" class="btn out" onclick="testLatency()">測試本機音訊延遲</button></div></div>
 <div class="card"><div class="sec-hd">終點錄影</div><div><span class="lbl">終點判定線位置</span><div id="ddLine" class="csel"></div></div></div>
 <div class="card"><div class="sec-hd">反饋</div>
 <div><span class="lbl">操作微震動反饋 (需開啟系統觸覺回饋)</span><div class="seg"><div id="vibOn" class="seg-btn" onclick="setVibEnabled(true)">開啟</div><div id="vibOff" class="seg-btn" onclick="setVibEnabled(false)">關閉</div></div></div>
-<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">震動強度 (關閉 / 弱 / 中 / 強)</span><span id="vibLvlLbl" style="font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#34d399;font-weight:700">中</span></div><input type="range" id="vibLvlRange" min="0" max="3" step="1" oninput="saveVibLevel(this.value)"><div id="vibTicks" class="vib-ticks"><div class="vib-tick-btn" data-lv="0" onclick="pickVibTick(0)">關閉</div><div class="vib-tick-btn" data-lv="1" onclick="pickVibTick(1)">弱</div><div class="vib-tick-btn" data-lv="2" onclick="pickVibTick(2)">中</div><div class="vib-tick-btn" data-lv="3" onclick="pickVibTick(3)">強</div></div></div>
-<div style="margin-top:12px"><span class="lbl">操作輕量提示音 (發令時自動靜音)</span><div class="seg"><div id="sndOn" class="seg-btn" onclick="setSndEnabled(true)">開啟</div><div id="sndOff" class="seg-btn" onclick="setSndEnabled(false)">關閉</div></div></div>
-<div style="margin-top:12px"><span class="lbl">個人最佳獎牌動畫</span><div class="seg"><div id="pbAnimOn" class="seg-btn" onclick="setPbAnimEnabled(true)">開啟</div><div id="pbAnimOff" class="seg-btn" onclick="setPbAnimEnabled(false)">關閉</div></div></div>
-<div style="margin-top:12px"><span class="lbl">動畫震動</span><div class="seg"><div id="pbVibOn" class="seg-btn" onclick="onPbSubVibClick(true)">開啟</div><div id="pbVibOff" class="seg-btn" onclick="onPbSubVibClick(false)">關閉</div></div></div>
-<div style="margin-top:12px"><span class="lbl">動畫音效</span><div class="seg"><div id="pbSndOn" class="seg-btn" onclick="onPbSubSndClick(true)">開啟</div><div id="pbSndOff" class="seg-btn" onclick="onPbSubSndClick(false)">關閉</div></div></div>
+<div style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl" style="margin:0">震動強度 (關閉 / 弱 / 中 / 強)</span><span id="vibLvlLbl" style="font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#34d399;font-weight:700">中</span></div><input type="range" id="vibLvlRange" min="0" max="3" step="1" oninput="saveVibLevel(this.value)"><div id="vibTicks" class="vib-ticks"><div class="vib-tick-btn" data-lv="0" onclick="pickVibTick(0)">關閉</div><div class="vib-tick-btn" data-lv="1" onclick="pickVibTick(1)">弱</div><div class="vib-tick-btn" data-lv="2" onclick="pickVibTick(2)">中</div><div class="vib-tick-btn" data-lv="3" onclick="pickVibTick(3)">強</div></div></div>
+<div style="margin-top:14px"><span class="lbl">操作輕量提示音 (發令時自動靜音)</span><div class="seg"><div id="sndOn" class="seg-btn" onclick="setSndEnabled(true)">開啟</div><div id="sndOff" class="seg-btn" onclick="setSndEnabled(false)">關閉</div></div></div>
+<div style="margin-top:14px"><span class="lbl">個人最佳獎牌動畫</span><div class="seg"><div id="pbAnimOn" class="seg-btn" onclick="setPbAnimEnabled(true)">開啟</div><div id="pbAnimOff" class="seg-btn" onclick="setPbAnimEnabled(false)">關閉</div></div></div>
+<div style="margin-top:14px"><span class="lbl">動畫震動</span><div class="seg"><div id="pbVibOn" class="seg-btn" onclick="onPbSubVibClick(true)">開啟</div><div id="pbVibOff" class="seg-btn" onclick="onPbSubVibClick(false)">關閉</div></div></div>
+<div style="margin-top:14px"><span class="lbl">動畫音效</span><div class="seg"><div id="pbSndOn" class="seg-btn" onclick="onPbSubSndClick(true)">開啟</div><div id="pbSndOff" class="seg-btn" onclick="onPbSubSndClick(false)">關閉</div></div></div>
 </div>
-<div class="card"><div class="sec-hd">資料</div><div style="font-size:12px;color:#8a92a2;margin-bottom:10px;line-height:1.4">匯出或還原全部起點、終點與歷史成績；也可刪除全部資料並恢復預設設定。</div><div class="bgrid" style="margin-bottom:8px"><button class="btn out" onclick="exportAllData()">全部匯出</button><button class="btn mint" onclick="pasteCodeDirect()">全部匯入</button></div><button class="btn danger" style="margin-top:0" onclick="askPurgeAll()">刪除全部資料並恢復預設設定</button></div>
+<div class="card"><div class="sec-hd">資料</div><div style="font-size:12px;color:#8790a0;margin-bottom:10px;line-height:1.4">匯出或還原全部起點、終點與歷史成績；也可刪除全部資料並恢復預設設定。</div><div class="bgrid" style="margin-bottom:8px"><button class="btn out" onclick="exportAllData()">全部匯出</button><button class="btn mint" onclick="pasteCodeDirect()">全部匯入</button></div><button class="btn danger" style="margin-top:0" onclick="askPurgeAll()">刪除全部資料並恢復預設設定</button></div>
 </div>
 
 <div id="pbMedalLayer" onclick="closePbMedalOverlay()">
@@ -253,10 +280,10 @@ input:disabled{opacity:.45;color:#94a3b8}
 <div id="shareCardModal" class="modal-bg" onclick="closeShareCardModal()"><div class="modal share-modal" onclick="event.stopPropagation()"><div style="font-size:15px;font-weight:800;color:#fbbf24;margin-bottom:8px">PB 獎牌分享卡預覽</div><div class="seg share-ratio-seg"><div id="ratio34Btn" class="seg-btn on" onclick="setShareRatio('3:4')">3 : 4</div><div id="ratio916Btn" class="seg-btn" onclick="setShareRatio('9:16')">9 : 16</div></div><div id="shareCardPreview" class="share-preview"></div><div class="bgrid"><button class="btn mint" onclick="exportPbShareImage()">下載</button><button class="btn" onclick="closeShareCardModal()">取消</button></div></div></div>
 
 <div id="mbar" class="mbar"><button id="mExp" class="btn out" onclick="exportSel(false)">複製代碼 (0)</button><button id="mExpDel" class="btn mint" onclick="exportSel(true)">複製並刪除 (0)</button><button id="mDel" class="btn danger" onclick="askDelSel()">刪除 (0)</button></div>
-<div id="confirmModal" class="modal-bg" onclick="closeConfirmModal()"><div class="modal" style="border-color:#f59e0b66" onclick="event.stopPropagation()"><div id="confTitle" style="font-size:15px;font-weight:800;color:#fbbf24;margin-bottom:6px"></div><div id="confDesc" style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5"></div><div class="bgrid"><button class="btn" onclick="closeConfirmModal()">取消</button><button id="confOkBtn" class="btn danger" onclick="runConfirmAction()">確認</button></div></div></div>
-<div id="codeModal" class="modal-bg" onclick="closeCodeModal()"><div class="modal" onclick="event.stopPropagation()"><div style="font-size:15px;font-weight:800;color:#34d399;margin-bottom:6px">貼上同步／備份代碼</div><div style="font-size:12px;color:#8a92a2;margin-bottom:10px">自動辨識 S2G / S2F / S2L 或純文字成績單</div><textarea id="codeBox" rows="3" placeholder="在此長按貼上 S2 代碼或成績單文字..."></textarea><div class="bgrid"><button class="btn" onclick="closeCodeModal()">取消</button><button class="btn mint" onclick="submitCodeModal()">確認匯入</button></div></div></div>
+<div id="confirmModal" class="modal-bg" onclick="closeConfirmModal()"><div class="modal" onclick="event.stopPropagation()"><div id="confTitle" style="font-size:15px;font-weight:800;color:#fbbf24;margin-bottom:6px"></div><div id="confDesc" style="font-size:13px;color:#cbd5e1;margin-bottom:14px;line-height:1.5"></div><div class="bgrid"><button class="btn" onclick="closeConfirmModal()">取消</button><button id="confOkBtn" class="btn danger" onclick="runConfirmAction()">確認</button></div></div></div>
+<div id="codeModal" class="modal-bg" onclick="closeCodeModal()"><div class="modal" onclick="event.stopPropagation()"><div style="font-size:15px;font-weight:800;color:#34d399;margin-bottom:6px">貼上同步／備份代碼</div><div style="font-size:12px;color:#8790a0;margin-bottom:10px">自動辨識 S2G / S2F / S2L 或純文字成績單</div><textarea id="codeBox" rows="3" placeholder="在此長按貼上 S2 代碼或成績單文字..."></textarea><div class="bgrid"><button class="btn" onclick="closeCodeModal()">取消</button><button class="btn mint" onclick="submitCodeModal()">確認匯入</button></div></div></div>
 <div id="toast"></div>
-<div class="nav"><div class="nitem active" onclick="nav('p1',this)">計時</div><div class="nitem" onclick="nav('p4',this)">起終暫存</div><div class="nitem" onclick="nav('p2',this)">成績紀錄</div><div class="nitem" onclick="nav('p3',this)">設定</div></div>
+<div class="nav" style="--nav-i:0"><div class="nitem active" onclick="nav('p1',this)">計時</div><div class="nitem" onclick="nav('p4',this)">起終暫存</div><div class="nitem" onclick="nav('p2',this)">成績紀錄</div><div class="nitem" onclick="nav('p3',this)">設定</div></div>
 
 <script>
 const B62='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',B62_RE=/^[0-9a-zA-Z]+$/;
@@ -502,7 +529,7 @@ function renderSettings(){
   applySubState('pbSndOff',!pbSndOn,pbSndEnabled);
   const vRange=document.getElementById('vibLvlRange'),vLbl=document.getElementById('vibLvlLbl'),vTicks=document.getElementById('vibTicks');
   if(vRange){vRange.value=lv;vRange.className=!vibOn?'gray-range':''}
-  if(vLbl){vLbl.innerText=VIB_NAMES[lv];vLbl.style.color=!vibOn?'#8b95a5':'#34d399'}
+  if(vLbl){vLbl.innerText=VIB_NAMES[lv];vLbl.style.color=!vibOn?'#8790a0':'#34d399'}
   if(vTicks){vTicks.className='vib-ticks'+(!vibOn?' disabled':'');vTicks.querySelectorAll('.vib-tick-btn').forEach(b=>b.className='vib-tick-btn'+(vibOn&&+b.dataset.lv===lv?' on':''))}
   const th=getTrigThresh(),tr=document.getElementById('trigRange'),tl=document.getElementById('trigValLbl');if(tr){tr.value=th;tr.disabled=!cfg.micTrig}if(tl)tl.innerText=cfg.micTrig?String(th):'停用';
   const inp=document.getElementById('compVal'),hint=document.getElementById('compHint');
@@ -560,7 +587,7 @@ function getShareDims(){return shareRatio==='9:16'?{w:1080,h:1920}:{w:1080,h:144
 function buildPbShareSvgMarkup(sec,distLabel,dateStamp){
   const m=safeMeters(distLabel),dText=m+'m',mainTime=fmtResultTime(sec,m),spText=fmtSplit(sec,m),pcText=fmtPace(sec,m),ymd=fmtDateYmd(dateStamp);
   const {w,h}=getShareDims(),yOff=shareRatio==='9:16'?210:0;
-  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="goldCoinGrad" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="${w}" height="${h}" fill="#090a0d"/><g transform="translate(88, ${76+yOff})"><rect x="0" y="0" width="60" height="60" rx="10" fill="#111318" stroke="#232833" stroke-width="2"/><polygon fill="#ffffff" points="14,15 28,15 26,20 17,20 15,25 24,25 20,40 6,40 8,35 17,35 19,29 10,29"/><polygon fill="#ffffff" points="31,15 45,15 43,20 34,20 32,25 40,25 38,29 31,29 27,40 22,40"/><rect x="48" y="15" width="5" height="25" fill="#10b981"/><text x="76" y="40" fill="#f3f4f6" font-size="32" font-weight="800" font-family="sans-serif">Sprint<tspan fill="#10b981">FAT Pro</tspan></text><text x="904" y="38" fill="#8a92a2" font-size="22" font-weight="700" font-family="monospace" text-anchor="end">${ymd}</text></g><g transform="translate(540, ${210+yOff})"><rect x="-168" y="-24" width="336" height="48" rx="6" fill="#f59e0b"/><text x="0" y="8" fill="#110d02" font-size="20" font-weight="900" letter-spacing="3" font-family="sans-serif" text-anchor="middle">NEW PERSONAL BEST</text></g><g transform="translate(540, ${520+yOff})"><circle cx="0" cy="0" r="226" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-width="6"/><circle cx="0" cy="0" r="192" fill="none" stroke="#fde68a" stroke-width="5" stroke-opacity="0.8"/><polygon fill="#fef3c7" points="0,-126 14,-97 47,-92 24,-70 29,-37 0,-52 -29,-37 -24,-70 -47,-92 -14,-97"/><text x="4" y="82" fill="#451a03" font-size="142" font-weight="900" font-family="sans-serif" text-anchor="middle">PB</text><text x="0" y="75" fill="#fffbeb" font-size="142" font-weight="900" font-family="sans-serif" text-anchor="middle">PB</text></g><g transform="translate(88, ${834+yOff})"><rect x="0" y="0" width="904" height="516" rx="18" fill="#111318" stroke="#232833" stroke-width="2"/><rect x="316" y="42" width="272" height="52" rx="6" fill="#f59e0b1f" stroke="#f59e0b88" stroke-width="2"/><text x="452" y="77" fill="#fde68a" font-size="28" font-weight="800" font-family="monospace" text-anchor="middle">${dText} 個人最佳</text><text x="452" y="232" fill="#fef3c7" font-size="126" font-weight="900" font-family="monospace" text-anchor="middle" textLength="${String(mainTime).length>7?'760':''}" lengthAdjust="spacingAndGlyphs">${mainTime}</text><line x1="72" y1="296" x2="832" y2="296" stroke="#232833" stroke-width="2"/><g transform="translate(72, 340)"><text x="0" y="28" fill="#8a92a2" font-size="22" font-weight="700" font-family="sans-serif">每 100m 分段</text><text x="0" y="82" fill="#f3f4f6" font-size="40" font-weight="800" font-family="monospace">${spText}</text><line x1="410" y1="8" x2="410" y2="104" stroke="#232833" stroke-width="2"/><text x="452" y="28" fill="#8a92a2" font-size="22" font-weight="700" font-family="sans-serif">平均配速</text><text x="452" y="82" fill="#f3f4f6" font-size="40" font-weight="800" font-family="monospace">${pcText}</text></g></g></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="goldCoinGrad" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="#fef3c7"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="${w}" height="${h}" fill="#090a0d"/><g transform="translate(88, ${76+yOff})"><rect x="0" y="0" width="60" height="60" rx="10" fill="#111318" stroke="#232833" stroke-width="2"/><polygon fill="#ffffff" points="14,15 28,15 26,20 17,20 15,25 24,25 20,40 6,40 8,35 17,35 19,29 10,29"/><polygon fill="#ffffff" points="31,15 45,15 43,20 34,20 32,25 40,25 38,29 31,29 27,40 22,40"/><rect x="48" y="15" width="5" height="25" fill="#10b981"/><text x="76" y="40" fill="#f3f4f6" font-size="32" font-weight="800" font-family="sans-serif">Sprint<tspan fill="#10b981">FAT Pro</tspan></text><text x="904" y="38" fill="#8790a0" font-size="22" font-weight="700" font-family="monospace" text-anchor="end">${ymd}</text></g><g transform="translate(540, ${210+yOff})"><rect x="-168" y="-24" width="336" height="48" rx="6" fill="#f59e0b"/><text x="0" y="8" fill="#110d02" font-size="20" font-weight="900" letter-spacing="3" font-family="sans-serif" text-anchor="middle">NEW PERSONAL BEST</text></g><g transform="translate(540, ${520+yOff})"><circle cx="0" cy="0" r="226" fill="url(#goldCoinGrad)" stroke="#fde68a" stroke-width="6"/><circle cx="0" cy="0" r="192" fill="none" stroke="#fde68a" stroke-width="5" stroke-opacity="0.8"/><polygon fill="#fef3c7" points="0,-126 14,-97 47,-92 24,-70 29,-37 0,-52 -29,-37 -24,-70 -47,-92 -14,-97"/><text x="4" y="82" fill="#451a03" font-size="142" font-weight="900" font-family="sans-serif" text-anchor="middle">PB</text><text x="0" y="75" fill="#fffbeb" font-size="142" font-weight="900" font-family="sans-serif" text-anchor="middle">PB</text></g><g transform="translate(88, ${834+yOff})"><rect x="0" y="0" width="904" height="516" rx="18" fill="#111318" stroke="#232833" stroke-width="2"/><rect x="316" y="42" width="272" height="52" rx="6" fill="#f59e0b1f" stroke="#f59e0b88" stroke-width="2"/><text x="452" y="77" fill="#fde68a" font-size="28" font-weight="800" font-family="monospace" text-anchor="middle">${dText} 個人最佳</text><text x="452" y="232" fill="#fef3c7" font-size="126" font-weight="900" font-family="monospace" text-anchor="middle" textLength="${String(mainTime).length>7?'760':''}" lengthAdjust="spacingAndGlyphs">${mainTime}</text><line x1="72" y1="296" x2="832" y2="296" stroke="#232833" stroke-width="2"/><g transform="translate(72, 340)"><text x="0" y="28" fill="#8790a0" font-size="22" font-weight="700" font-family="sans-serif">每 100m 分段</text><text x="0" y="82" fill="#f3f4f6" font-size="40" font-weight="800" font-family="monospace">${spText}</text><line x1="410" y1="8" x2="410" y2="104" stroke="#232833" stroke-width="2"/><text x="452" y="28" fill="#8790a0" font-size="22" font-weight="700" font-family="sans-serif">平均配速</text><text x="452" y="82" fill="#f3f4f6" font-size="40" font-weight="800" font-family="monospace">${pcText}</text></g></g></svg>`;
 }
 function renderSharePreview(){
   document.getElementById('ratio34Btn').className='seg-btn'+(shareRatio==='3:4'?' on':'');
@@ -605,8 +632,35 @@ async function testLatency(){
 async function wake(){try{if('wakeLock'in navigator&&!wl)wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wake()});
 async function sync(){const p=document.getElementById('pill');p.className='pill';p.innerText='對時中...';let s=[];for(let i=0;i<6;i++){try{const t0=performance.now(),r=await fetch('https://www.cloudflare.com/cdn-cgi/trace',{cache:'no-store'}),t1=performance.now(),m=(await r.text()).match(/ts=([\d.]+)/);if(m)s.push({o:(parseFloat(m[1])*1000+(t1-t0)/2)-Date.now(),rtt:t1-t0})}catch(e){}}if(!s.length){p.innerText='點擊重試';return}s.sort((a,b)=>a.rtt-b.rtt);const top=s.slice(0,Math.min(3,s.length));off=top.reduce((a,c)=>a+c.o,0)/top.length;p.className='pill ok';p.innerText=`已對時 (±${Math.round(top[0].rtt/2)}ms)`}
-function nav(id,el){closeDrops();exitSel();document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nitem').forEach(x=>x.classList.remove('active'));el.classList.add('active');if(id==='p2')render();if(id==='p3')renderSettings();if(id==='p4')renderRaw()}
-function mode(m){closeDrops();document.getElementById('t1').className='tab'+(m===1?' on':'');document.getElementById('t2').className='tab'+(m===2?' on':'');document.getElementById('v1').style.display=m===1?'block':'none';document.getElementById('v2').style.display=m===2?'block':'none';if(m===2)initCam()}
+function applyNavSwitch(id,el){
+  closeDrops();exitSel();
+  const navItems=[...document.querySelectorAll('.nitem')];
+  const idx=Math.max(0,navItems.indexOf(el));
+  const navBar=document.querySelector('.nav');
+  if(navBar)navBar.style.setProperty('--nav-i',String(idx));
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  navItems.forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  if(id==='p2')render();if(id==='p3')renderSettings();if(id==='p4')renderRaw();
+}
+function nav(id,el){
+  if(document.startViewTransition){
+    document.startViewTransition(()=>applyNavSwitch(id,el));
+  }else{
+    applyNavSwitch(id,el);
+  }
+}
+function mode(m){
+  closeDrops();
+  const bar=document.querySelector('#p1 .tabs');
+  if(bar)bar.style.setProperty('--tab-i',String(m===1?0:1));
+  document.getElementById('t1').className='tab'+(m===1?' on':'');
+  document.getElementById('t2').className='tab'+(m===2?' on':'');
+  document.getElementById('v1').style.display=m===1?'block':'none';
+  document.getElementById('v2').style.display=m===2?'block':'none';
+  if(m===2)initCam();
+}
 function tone(f,dur,dl=0,tp='sine',g=.9){const t=ctx.currentTime+dl,o=ctx.createOscillator(),gn=ctx.createGain();o.type=tp;o.frequency.setValueAtTime(f,t);gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(gn);gn.connect(ctx.destination);o.start(t);o.stop(t+dur)}
 function gun(){const t=ctx.currentTime,sr=ctx.sampleRate,len=Math.floor(sr*.22),buf=ctx.createBuffer(1,len,sr),bd=buf.getChannelData(0);for(let i=0;i<len;i++){const x=i/sr;bd[i]=(Math.random()*2-1)*Math.exp(-x*24)*(1+0.4*Math.sin(x*920))}const blast=ctx.createBufferSource();blast.buffer=buf;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1450,t);bp.Q.setValueAtTime(0.75,t);const bg=ctx.createGain();bg.gain.setValueAtTime(1.0,t);bg.gain.exponentialRampToValueAtTime(0.001,t+.22);blast.connect(bp);bp.connect(bg);bg.connect(ctx.destination);blast.start(t);const punch=ctx.createOscillator(),pg=ctx.createGain();punch.type='triangle';punch.frequency.setValueAtTime(115,t);punch.frequency.exponentialRampToValueAtTime(38,t+.16);pg.gain.setValueAtTime(1.0,t);pg.gain.exponentialRampToValueAtTime(0.001,t+.17);punch.connect(pg);pg.connect(ctx.destination);punch.start(t);punch.stop(t+.18);tone(3200,.06,0,'sawtooth',.85);tone(2400,.09,.012,'square',.75)}
 function addGunLog(ts,lbl,gid,dVal,slotIdx){const item={t:nowStamp(),d:String(safeMeters(dVal||cfg.gunDist||cfg.dist||'100')),ts:String(ts),lbl,gid:gid||'',slotIdx:slotIdx||0},g=getList('guns');if(!g.some(x=>String(x.ts)===item.ts)){g.unshift(item);if(g.length>100)g.pop();setList('guns',g)}return item}
@@ -786,7 +840,7 @@ function applyRatioTransform(ratio){
   const w=getTrackWidth(),px=clamped*w;
   const fill=document.getElementById('tlFill'),thumb=document.getElementById('tlThumb');
   if(fill)fill.style.transform=`scaleX(${clamped.toFixed(5)})`;
-  if(thumb)thumb.style.transform=`translate3d(${(px-1.5).toFixed(1)}px,0,0)`;
+  if(thumb)thumb.style.transform=`translate3d(${(px-1.25).toFixed(1)}px,0,0)`;
   return px;
 }
 function updateGunDeltaLive(curSec){
@@ -1060,7 +1114,14 @@ async function rec(){
 }
 function step(d){const pb=document.getElementById('pb');pb.pause();stopPlayLoop();setClampedTime(Math.max(0,(pb.currentTime||0)+d/fps),true)}
 
-function subTab(k){exitSel();rawCur=k;document.getElementById('st1').className='tab'+(k==='guns'?' on':'');document.getElementById('st2').className='tab'+(k==='fins'?' on':'');renderRaw()}
+function subTab(k){
+  exitSel();rawCur=k;
+  const bar=document.querySelector('#p4 .tabs');
+  if(bar)bar.style.setProperty('--tab-i',String(k==='guns'?0:1));
+  document.getElementById('st1').className='tab'+(k==='guns'?' on':'');
+  document.getElementById('st2').className='tab'+(k==='fins'?' on':'');
+  renderRaw();
+}
 function getWindowForMeters(m){if(m<=60)return [0.5,35];if(m<=200)return [1.5,90];if(m<=400)return [10,240];return [30,7200]}
 function getSlotNumber(item,fallbackIdx){const n=Number(item&&item.slotIdx);if(Number.isFinite(n)&&n>0)return Math.floor(n);const m=String(item&&item.lbl||'').match(/第\s*(\d+)\s*\//);return m?parseInt(m[1],10):fallbackIdx+1}
 function isIntervalBatch(list){if(!Array.isArray(list)||list.length<2)return false;if(list.some(x=>Number(x&&x.slotIdx)>0))return true;const gids=list.map(x=>x.gid).filter(Boolean);if(gids.length>=2&&gids.every(id=>id===gids[0]))return true;return list.every(x=>/組/.test(String(x.lbl||'')))}
@@ -1107,7 +1168,7 @@ function toggleMatch(i){matches[i].on=!matches[i].on;renderMatchList()}
 function toggleAllMatch(){const allOn=matches.every(x=>x.on);matches.forEach(x=>x.on=!allOn);renderMatchList()}
 function renderMatchList(){
   const cnt=matches.filter(x=>x.on).length,allOn=cnt===matches.length&&matches.length>0;document.getElementById('matchAllBtn').innerText=allOn?'取消全選':'全選';const cb=document.getElementById('commitMatchBtn');cb.innerText=`寫入所選成績 (${cnt})`;cb.disabled=!cnt;
-  document.getElementById('matchList').innerHTML=matches.map((x,i)=>{const picker=x.mismatch?`<div class="dpick" onclick="event.stopPropagation()"><span class="dpill ${x.m===x.gm?'on':''}" onclick="setMatchDist(${i},${x.gm})">起點 ${x.gm}m</span><span class="dpill ${x.m===x.fm?'on':''}" onclick="setMatchDist(${i},${x.fm})">終點 ${x.fm}m</span></div>`:'';return `<div class="row" onclick="toggleMatch(${i})" style="cursor:pointer;opacity:${x.on?1:.45}"><div style="display:flex;align-items:center;gap:10px"><div class="chk ${x.on?'on':''}">${x.on?'✓':''}</div><div><b>#${i+1} ${x.d}</b> <span style="color:#8a92a2;font-size:12px">${fmtTimeMs(x.st)} → ${fmtTimeMs(x.ft)}</span>${picker}<div style="color:#8a92a2;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px">每100m ${fmtSplit(x.s,x.m)} · ${fmtPace(x.s,x.m)}</div></div></div><b style="color:#34d399;font-size:19px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${fmtResultTime(x.s,x.m)}</b></div>`}).join('');
+  document.getElementById('matchList').innerHTML=matches.map((x,i)=>{const picker=x.mismatch?`<div class="dpick" onclick="event.stopPropagation()"><span class="dpill ${x.m===x.gm?'on':''}" onclick="setMatchDist(${i},${x.gm})">起點 ${x.gm}m</span><span class="dpill ${x.m===x.fm?'on':''}" onclick="setMatchDist(${i},${x.fm})">終點 ${x.fm}m</span></div>`:'';return `<div class="row" onclick="toggleMatch(${i})" style="cursor:pointer;opacity:${x.on?1:.42}"><div style="display:flex;align-items:center;gap:10px"><div class="chk ${x.on?'on':''}">${x.on?'✓':''}</div><div><b>#${i+1} ${x.d}</b> <span style="color:#8790a0;font-size:12px">${fmtTimeMs(x.st)} → ${fmtTimeMs(x.ft)}</span>${picker}<div style="color:#8790a0;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px">每100m ${fmtSplit(x.s,x.m)} · ${fmtPace(x.s,x.m)}</div></div></div><b style="color:#34d399;font-size:19px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${fmtResultTime(x.s,x.m)}</b></div>`}).join('');
 }
 function commitMatch(){
   tapVib(false);const picked=matches.filter(x=>x.on);if(!picked.length)return;
@@ -1164,7 +1225,7 @@ function renderManualMatch(){
   const gObj=gList.find(x=>String(x.ts)===String(manPickedGunTs)),fObj=fList.find(x=>String(x.ts)===String(manPickedFinTs));
   document.getElementById('manSelectedSummary').innerText=`已選發令：${gObj?(gObj.d+'m · '+fmtTimeMs(gObj.ts)):'尚未選擇'} | 已選衝線：${fObj?(fObj.d+'m · '+fmtTimeMs(fObj.ts)):'尚未選擇'}`;
   const pool=isGun?gList:fList,pickedTs=isGun?manPickedGunTs:manPickedFinTs;
-  document.getElementById('manList').innerHTML=!pool.length?`<div style="text-align:center;color:#8a92a2;padding:12px">尚無${isGun?'發令':'衝線'}記錄</div>`:pool.map(x=>{const tsStr=String(x.ts),isPicked=pickedTs===tsStr,isDim=!!pickedTs&&!isPicked;return `<div class="man-item ${isPicked?'picked':''} ${isDim?'dim':''}" onclick="pickManualItem('${tsStr}')"><div>${x.lbl?`<span class="tag">${x.lbl}</span> `:''}<b>${x.d}m</b> <span style="color:#8a92a2;font-size:11px">${x.t||''}</span><div style="color:#34d399;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;margin-top:2px">${fmtTimeMs(x.ts)}</div></div><span class="tag">${isPicked?'已選取':(isDim?'已鎖定':'點選')}</span></div>`}).join('');
+  document.getElementById('manList').innerHTML=!pool.length?`<div style="text-align:center;color:#8790a0;padding:12px">尚無${isGun?'發令':'衝線'}記錄</div>`:pool.map(x=>{const tsStr=String(x.ts),isPicked=pickedTs===tsStr,isDim=!!pickedTs&&!isPicked;return `<div class="man-item ${isPicked?'picked':''} ${isDim?'dim':''}" onclick="pickManualItem('${tsStr}')"><div>${x.lbl?`<span class="tag">${x.lbl}</span> `:''}<b>${x.d}m</b> <span style="color:#8790a0;font-size:11px">${x.t||''}</span><div style="color:#34d399;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;margin-top:2px">${fmtTimeMs(x.ts)}</div></div><span class="tag">${isPicked?'已選取':(isDim?'已鎖定':'點選')}</span></div>`}).join('');
   const distBox=document.getElementById('manDistPickArea');
   let mismatch=false;
   if(!isGun&&gObj&&fObj){
@@ -1209,11 +1270,11 @@ function copyGrpShort(sc,gid){const sub=getList(sc).filter(x=>x.gid===gid);if(su
 function renderRaw(){
   const sc=rawCur,l=getList(sc),isSel=selScope===sc;document.getElementById('rawTitle').innerText=sc==='guns'?'起點發令紀錄':'終點衝線紀錄';
   document.getElementById('rawTools').innerHTML=isSel?`<button onclick="toggleAll('${sc}')" class="sbtn">${selSet.size===l.length&&l.length?'取消全選':'全選'}</button><button onclick="exitSel()" class="sbtn mint">完成</button>`:`<button onclick="pasteCodeDirect()" class="sbtn">貼上代碼</button><button onclick="enterSel('${sc}')" class="sbtn mint" ${l.length?'':'disabled'}>選擇</button>`;
-  updateMbar();if(!l.length){document.getElementById('rawList').innerHTML=`<div style="text-align:center;color:#8a92a2;padding:16px">尚無${sc==='guns'?'發令':'衝線'}紀錄</div>`;return}
+  updateMbar();if(!l.length){document.getElementById('rawList').innerHTML=`<div style="text-align:center;color:#8790a0;padding:16px">尚無${sc==='guns'?'發令':'衝線'}紀錄</div>`;return}
   document.getElementById('rawList').innerHTML=groupItems(l).map(b=>{
-    if(b.gid&&b.items.length>=2){const allOn=b.idxs.every(i=>selSet.has(i)),chk=isSel?`<div class="chk ${allOn?'on':''}">${allOn?'✓':''}</div>`:'',sorted=b.items.slice().sort((a,c)=>+a.ts-+c.ts),first=sorted[0],hdAct=isSel?`<span style="color:#8a92a2;font-size:11px;white-space:nowrap">${first.t}</span>`:`<div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn" onclick="event.stopPropagation();copyGrpShort('${sc}','${b.gid}')">複製短碼</button><button class="sbtn mint" onclick="event.stopPropagation();openMatch('${b.gid}')">配對結算</button></div>`,subs=sorted.map((x,k)=>`<div class="grp-sub"><div><span style="color:#34d399;font-size:11px;font-weight:700">#${k+1}</span> <span style="color:#f3f4f6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700">${fmtTimeMs(x.ts)}</span></div><span style="color:#8a92a2;font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${encodeSyncCode(sc,[x])}</span></div>`).join('');return `<div class="grp-box" ${isSel?`onclick="toggleSel('${sc}',[${b.idxs.join(',')}])"`:''}><div class="grp-hd"><div style="display:flex;align-items:center;gap:6px;min-width:0">${chk}<span class="tag">間歇 ${sorted.length} 組</span><b style="white-space:nowrap">${first.d}m</b> <span style="color:#8a92a2;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${first.t}</span></div>${hdAct}</div>${subs}</div>`}
+    if(b.gid&&b.items.length>=2){const allOn=b.idxs.every(i=>selSet.has(i)),chk=isSel?`<div class="chk ${allOn?'on':''}">${allOn?'✓':''}</div>`:'',sorted=b.items.slice().sort((a,c)=>+a.ts-+c.ts),first=sorted[0],hdAct=isSel?`<span style="color:#8790a0;font-size:11px;white-space:nowrap">${first.t}</span>`:`<div style="display:flex;gap:5px;flex-shrink:0"><button class="sbtn" onclick="event.stopPropagation();copyGrpShort('${sc}','${b.gid}')">複製短碼</button><button class="sbtn mint" onclick="event.stopPropagation();openMatch('${b.gid}')">配對結算</button></div>`,subs=sorted.map((x,k)=>`<div class="grp-sub"><div><span style="color:#34d399;font-size:11px;font-weight:700">#${k+1}</span> <span style="color:#f3f4f6;font-size:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700">${fmtTimeMs(x.ts)}</span></div><span style="color:#8790a0;font-size:10px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${encodeSyncCode(sc,[x])}</span></div>`).join('');return `<div class="grp-box" ${isSel?`onclick="toggleSel('${sc}',[${b.idxs.join(',')}])"`:''}><div class="grp-hd"><div style="display:flex;align-items:center;gap:6px;min-width:0">${chk}<span class="tag">間歇 ${sorted.length} 組</span><b style="white-space:nowrap">${first.d}m</b> <span style="color:#8790a0;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${first.t}</span></div>${hdAct}</div>${subs}</div>`}
     const x=b.items[0],i=b.idxs[0],chk=isSel?`<div class="chk ${selSet.has(i)?'on':''}">${selSet.has(i)?'✓':''}</div>`:'',act=isSel?'':`<button class="sbtn mint" onclick="event.stopPropagation();copyItemShort('${sc}',${i})">複製短碼</button>`;
-    return `<div class="row" ${isSel?`onclick="toggleSel('${sc}',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><span class="tag">${sc==='guns'?(x.lbl||'單次'):('#'+(l.length-i))}</span> <b>${x.d}m</b> <span style="color:#8a92a2;font-size:11px">${x.t}</span><div style="color:#34d399;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;margin-top:3px">${fmtTimeMs(x.ts)}</div></div></div>${act}</div>`;
+    return `<div class="row" ${isSel?`onclick="toggleSel('${sc}',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><span class="tag">${sc==='guns'?(x.lbl||'單次'):('#'+(l.length-i))}</span> <b>${x.d}m</b> <span style="color:#8790a5;font-size:11px">${x.t}</span><div style="color:#34d399;font-size:15px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;margin-top:3px">${fmtTimeMs(x.ts)}</div></div></div>${act}</div>`;
   }).join('');
 }
 function render(){
@@ -1222,11 +1283,11 @@ function render(){
   const pbCard=document.getElementById('pbCard');if(keys.length){pbCard.style.display='block';document.getElementById('pbs').innerHTML=keys.map(k=>`<div class="pbbox" onclick="inspectPbMedal('${k}')"><div class="pbd">${k} PB</div><div class="pbs">${fmtResultTime(pbMap[k],safeMeters(k))}</div></div>`).join('')}else pbCard.style.display='none';
   document.getElementById('logTools').innerHTML=isSel?`<button onclick="toggleAll('logs')" class="sbtn">${selSet.size===l.length&&l.length?'取消全選':'全選'}</button><button onclick="exitSel()" class="sbtn mint">完成</button>`:`<button onclick="pasteCodeDirect()" class="sbtn">貼上代碼</button><button onclick="enterSel('logs')" class="sbtn mint" ${l.length?'':'disabled'}>選擇</button>`;
   updateMbar();
-  if(!l.length){document.getElementById('logs').innerHTML='<div style="text-align:center;color:#8a92a2;padding:16px">尚無紀錄</div>';return}
+  if(!l.length){document.getElementById('logs').innerHTML='<div style="text-align:center;color:#8790a0;padding:16px">尚無紀錄</div>';return}
   document.getElementById('logs').innerHTML=groupItems(l).map(b=>{
-    if(b.gid&&b.items.length>=2){const allOn=b.idxs.every(i=>selSet.has(i)),chk=isSel?`<div class="chk ${allOn?'on':''}">${allOn?'✓':''}</div>`:'',first=b.items[0],subs=b.items.map((x,idxPos)=>{const m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),isPb=x.s===pbMap[x.d];return `<div class="grp-sub"><div><b>${x.d}</b>${isPb?'<span class="pbbadge">PB</span>':''} <span style="color:#8a92a2;font-size:11px">${x.t}</span><div style="color:#8a92a2;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px">每100m ${sp} · ${pc}</div></div><b style="color:#34d399;font-size:17px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${fmtResultTime(x.s,m)}</b></div>`}).join('');return `<div class="grp-box" ${isSel?`onclick="toggleSel('logs',[${b.idxs.join(',')}])"`:''}><div class="grp-hd"><div style="display:flex;align-items:center;gap:6px;min-width:0">${chk}<span class="tag">間歇 ${b.items.length} 組</span><b style="white-space:nowrap">${first.d}</b> <span style="color:#8a92a2;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${first.t}</span></div></div>${subs}</div>`}
+    if(b.gid&&b.items.length>=2){const allOn=b.idxs.every(i=>selSet.has(i)),chk=isSel?`<div class="chk ${allOn?'on':''}">${allOn?'✓':''}</div>`:'',first=b.items[0],subs=b.items.map((x,idxPos)=>{const m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),isPb=x.s===pbMap[x.d];return `<div class="grp-sub"><div><b>${x.d}</b>${isPb?'<span class="pbbadge">PB</span>':''} <span style="color:#8790a0;font-size:11px">${x.t}</span><div style="color:#8790a0;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px">每100m ${sp} · ${pc}</div></div><b style="color:#34d399;font-size:17px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${fmtResultTime(x.s,m)}</b></div>`}).join('');return `<div class="grp-box" ${isSel?`onclick="toggleSel('logs',[${b.idxs.join(',')}])"`:''}><div class="grp-hd"><div style="display:flex;align-items:center;gap:6px;min-width:0">${chk}<span class="tag">間歇 ${b.items.length} 組</span><b style="white-space:nowrap">${first.d}</b> <span style="color:#8790a0;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${first.t}</span></div></div>${subs}</div>`}
     const x=b.items[0],i=b.idxs[0],m=safeMeters(x.d),sp=x.sp||fmtSplit(x.s,m),pc=x.p||fmtPace(x.s,m),isPb=x.s===pbMap[x.d],chk=isSel?`<div class="chk ${selSet.has(i)?'on':''}">${selSet.has(i)?'✓':''}</div>`:'';
-    return `<div class="row" ${isSel?`onclick="toggleSel('logs',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><b>${x.d}</b>${isPb?'<span class="pbbadge">PB</span>':''} <span style="color:#8a92a2;font-size:11px">${x.t}</span><div style="color:#8a92a2;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px">每100m ${sp} · ${pc}</div></div></div><b style="color:#34d399;font-size:19px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${fmtResultTime(x.s,m)}</b></div>`;
+    return `<div class="row" ${isSel?`onclick="toggleSel('logs',[${i}])"`:''}><div style="display:flex;align-items:center;gap:10px">${chk}<div><b>${x.d}</b>${isPb?'<span class="pbbadge">PB</span>':''} <span style="color:#8790a0;font-size:11px">${x.t}</span><div style="color:#8790a0;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;margin-top:2px">每100m ${sp} · ${pc}</div></div></div><b style="color:#34d399;font-size:19px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace">${fmtResultTime(x.s,m)}</b></div>`;
   }).join('');
 }
 renderDrops();renderSettings();sync();
